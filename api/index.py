@@ -20,6 +20,7 @@ import vitrina
 import cache_ee
 from copernicus_routes import copernicus_api
 from vision_api import vision_api
+from dots_agregados_api import dots_agregados_api
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
@@ -30,6 +31,7 @@ app.register_blueprint(enso_forecast_api)
 app.register_blueprint(agro_telemetry_api)
 app.register_blueprint(copernicus_api)
 app.register_blueprint(vision_api)
+app.register_blueprint(dots_agregados_api)
 if population_bp is not None:
     app.register_blueprint(population_bp)
 security.install(app)
