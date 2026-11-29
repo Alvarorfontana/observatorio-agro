@@ -107,8 +107,9 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
     points = validate_polygon(polygon)
     pixel_size_m = _number(pixel_size_m, "pixel_size_m")
     grid_size_m = _number(grid_size_m, "grid_size_m")
-    if pixel_size_m <= 0 or grid_size_m < pixel_size_m or grid_size_m > 5000:
-        raise ValueError("Resoluciones inválidas: grid_size_m debe ser >= pixel_size_m y <= 5000")
+    ratio = grid_size_m / pixel_size_m if pixel_size_m else 0
+    if pixel_size_m <= 0 or grid_size_m < pixel_size_m or grid_size_m > 5000 or abs(ratio - round(ratio)) > 1e-8:
+        raise ValueError("Resoluciones inválidas: grid_size_m debe ser múltiplo de pixel_size_m y <= 5000")
     if not isinstance(pixels, list) or not pixels or len(pixels) > 100000:
         raise ValueError("pixels debe contener entre 1 y 100000 muestras")
     ring, origin = _project(points)
@@ -125,6 +126,8 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
         try:
             lat = _number(item.get("lat"), "lat")
             lon = _number(item.get("lon"), "lon")
+            if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+                raise ValueError("coordenadas fuera de rango")
             ndvi = _number(item.get("ndvi"), "ndvi")
             scl = int(item.get("scl"))
         except (ValueError, TypeError):
@@ -165,6 +168,10 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
     zone_counts = defaultdict(int)
     weak_pixels = 0
     pixel_area_ha = pixel_size_m * pixel_size_m / 10000.0
+    lat0, lon0, lat0_rad = origin
+
+    def local_to_lonlat(x, y):
+        return [lon0 + x / (111320.0 * cos(lat0_rad)), lat0 + y / 110540.0]
 
     for (gx, gy), rows in sorted(cells.items()):
         values = [p["_ndvi"] for p in rows]
@@ -185,8 +192,12 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
                     continue
             if vals:
                 extra[key] = _stats(vals)
+        x0, y0 = min_x + gx * grid_size_m, min_y + gy * grid_size_m
+        x1, y1 = x0 + grid_size_m, y0 + grid_size_m
+        ring_geo = [local_to_lonlat(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0))]
         cell_rows.append({
             "grid": [gx, gy],
+            "geometry": {"type": "Polygon", "coordinates": [ring_geo]},
             "bounds_local_m": [
                 round(min_x + gx * grid_size_m, 2), round(min_y + gy * grid_size_m, 2),
                 round(min_x + (gx + 1) * grid_size_m, 2), round(min_y + (gy + 1) * grid_size_m, 2)
@@ -207,7 +218,9 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
         "acquired_at": acquired_at,
         "sensor_resolution_m": pixel_size_m,
         "grid_size_m": grid_size_m,
-        "pixels_per_full_cell_max": int((grid_size_m / pixel_size_m) ** 2),
+        "grid_origin": {"lat": round(origin[0], 7), "lon": round(origin[1], 7),
+                        "coordinate_model": "equirectangular local; suitable only for compact lots"},
+        "pixels_per_full_cell_max": int(round((grid_size_m / pixel_size_m) ** 2)),
         "valid_pixels": total,
         "observed_area_ha": round(total * pixel_area_ha, 4),
         "field_ndvi": _stats(all_ndvi),
