@@ -253,7 +253,7 @@ def _parse_date(value):
 def _slope_per_day(rows):
     if len(rows) < 2:
         return None
-    x = [(r["date_obj"] - rows[0]["date_obj"]).days for r in rows]
+    parsed = [date.fromisoformat(r["date"]) for r in rows]\n    x = [(d - parsed[0]).days for d in parsed]
     y = [r["ndvi"] for r in rows]
     xm, ym = sum(x) / len(x), sum(y) / len(y)
     den = sum((v - xm) ** 2 for v in x)
