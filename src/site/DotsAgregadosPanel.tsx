@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Point = [number, number];
 type Data = Record<string, any>;
@@ -12,6 +12,12 @@ export function DotsAgregadosPanel({ vertices }: { vertices: Point[] }) {
   const [result, setResult] = useState<Data | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const lotKey = JSON.stringify(vertices);
+
+  useEffect(() => {
+    setResult(null);
+    setError("");
+  }, [lotKey]);
 
   const analyze = async () => {
     setBusy(true);
