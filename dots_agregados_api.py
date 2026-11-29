@@ -61,6 +61,8 @@ def series():
                 raise ValueError("rainfall_monthly debe ser un objeto YYYY-MM: mm")
             grouped = defaultdict(list)
             for row in observations:
+                if not isinstance(row, dict):
+                    continue
                 key = str(row.get("date") or row.get("datetime") or "")[:7]
                 if len(key) == 7:
                     grouped[key].append(float(row.get("ndvi_mean", row.get("ndvi"))))
