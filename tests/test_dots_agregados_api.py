@@ -48,3 +48,20 @@ def test_sentinel_series_reuses_existing_provider(monkeypatch):
 def test_sentinel_series_rejects_invalid_window():
     response = client().post("/api/dots/serie-sentinel", json={"polygon": LOT, "days": 9999})
     assert response.status_code == 400
+
+
+
+def test_series_endpoint_adds_optional_rainfall_lag_correlations():
+    observations = [
+        {"date": f"2026-{month:02d}-15", "ndvi_mean": month / 10}
+        for month in range(1, 7)
+    ]
+    rainfall = {f"2026-{month:02d}": float(month) for month in range(1, 7)}
+    response = client().post("/api/dots/serie", json={
+        "observations": observations,
+        "rainfall_monthly": rainfall,
+        "rainfall_lags": [0, 1]
+    })
+    assert response.status_code == 200
+    assert response.json["rainfall_lag_correlations"]["0"]["spearman_r"] == 1.0
+    assert response.json["rainfall_lag_correlations"]["1"]["n"] == 5
