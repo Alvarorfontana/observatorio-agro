@@ -194,10 +194,10 @@ def aggregate_pixels(polygon, pixels, pixel_size_m=10, grid_size_m=100, source=N
                 extra[key] = _stats(vals)
         x0, y0 = min_x + gx * grid_size_m, min_y + gy * grid_size_m
         x1, y1 = x0 + grid_size_m, y0 + grid_size_m
-        ring_geo = [local_to_lonlat(x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0))]
+        center_latlon = local_to_lonlat((x0 + x1) / 2, (y0 + y1) / 2)
         cell_rows.append({
             "grid": [gx, gy],
-            "geometry": {"type": "Polygon", "coordinates": [ring_geo]},
+            "center_lonlat": center_latlon,
             "bounds_local_m": [
                 round(min_x + gx * grid_size_m, 2), round(min_y + gy * grid_size_m, 2),
                 round(min_x + (gx + 1) * grid_size_m, 2), round(min_y + (gy + 1) * grid_size_m, 2)
