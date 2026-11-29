@@ -1,4 +1,7 @@
 """API para DOTS Observatorio Agregados. No descarga ni inventa muestras raster."""
+from collections import defaultdict
+from statistics import median
+
 from flask import Blueprint, jsonify, request
 
 import dots_agregados as da
@@ -46,11 +49,25 @@ def aggregate():
 def series():
     data = request.get_json(silent=True) or {}
     try:
+        observations = data.get("observations")
         result = da.analyze_timeseries(
-            data.get("observations"),
+            observations,
             wet_months=data.get("wet_months", (11, 12, 1, 2, 3)),
             dry_months=data.get("dry_months", (6, 7, 8, 9))
         )
+        rainfall = data.get("rainfall_monthly")
+        if rainfall is not None:
+            if not isinstance(rainfall, dict):
+                raise ValueError("rainfall_monthly debe ser un objeto YYYY-MM: mm")
+            grouped = defaultdict(list)
+            for row in observations:
+                key = str(row.get("date") or row.get("datetime") or "")[:7]
+                if len(key) == 7:
+                    grouped[key].append(float(row.get("ndvi_mean", row.get("ndvi"))))
+            ndvi_monthly = {key: median(values) for key, values in grouped.items()}
+            result["rainfall_lag_correlations"] = da.spearman_lag_correlations(
+                ndvi_monthly, rainfall, lags=data.get("rainfall_lags", (0, 1, 2, 3))
+            )
         result["module"] = "DOTS Observatorio Agregados"
         result["source"] = str(data.get("source") or "no_especificada")[:120]
         return jsonify(result)
