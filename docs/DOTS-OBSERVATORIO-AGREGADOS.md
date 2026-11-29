@@ -80,7 +80,7 @@ Esta implementación utiliza patrones metodológicos generales de cuatro proyect
 - CropWatch: umbral absoluto + relativo al lote, áreas en hectáreas, control de límites parcelarios y advertencia sobre resolución espacial. No se copió código; no se encontró una licencia de reutilización en la raíz consultada.
 - SAF Monitor (MIT): control robusto de valores atípicos mediante mediana/MAD, métricas estacionales y correlaciones retardadas con lluvia. No se incorporó su detector DeepForest porque requiere imágenes de dron y validación específica.
 - CropSense (MIT): separación entre rutas, orquestación, pasarela de datos y métricas numéricas puras; advertencias de calidad y prohibición de convertir un cambio de NDVI en diagnóstico causal.
-- QuantAg (sin licencia de reutilización identificada en la raíz consultada): conceptos de velocidad espectral, composiciones temporales y anomalías históricas. No se copió código ni se incorporó su motor de señales de trading.
+- QuantAgri: el repositorio incluye una licencia propietaria que prohíbe copiar, modificar, adaptar algoritmos o crear obras derivadas sin permiso escrito. Por eso no se utilizó como fuente de código, algoritmos ni modelos y no se incorporó ninguna parte de su implementación. Sólo se lo evaluó como referencia descriptiva de una arquitectura de pipelines históricos/diarios; las funciones temporales de este módulo son implementaciones independientes y generales.
 
 ## Límites y trabajo pendiente
 
