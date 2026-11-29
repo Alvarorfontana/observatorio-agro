@@ -57,7 +57,7 @@ El ejemplo es ilustrativo del contrato, no un conjunto de datos observado. En op
 
 ### `POST /api/dots/serie`
 
-Recibe observaciones reales con `date` y `ndvi_mean`. Permite indicar `wet_months` y `dry_months` según región y cultivo.
+Recibe observaciones reales con `date` y `ndvi_mean`. Permite indicar `wet_months` y `dry_months` según región y cultivo. Opcionalmente recibe `rainfall_monthly` como objeto `YYYY-MM: milímetros`; la serie NDVI se agrega por mes y se calcula Spearman para los retardos solicitados en `rainfall_lags`. La lluvia debe provenir de una fuente meteorológica real; no se rellena ningún mes ausente.
 
 ### `POST /api/dots/serie-sentinel`
 
