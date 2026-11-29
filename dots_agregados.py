@@ -305,6 +305,7 @@ def analyze_timeseries(observations, wet_months=(11, 12, 1, 2, 3), dry_months=(6
             (row["ndvi"] - rows[i - 1]["ndvi"]) /
             max(1, (row["date_obj"] - rows[i - 1]["date_obj"]).days), 6
         )
+    for row in rows:
         row.pop("date_obj")
 
     clean = [r for r in rows if not r["outlier"]]
