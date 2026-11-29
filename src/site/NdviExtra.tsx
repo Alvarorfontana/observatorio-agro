@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import * as echarts from "echarts/core";
+import { DotsAgregadosPanel } from "./DotsAgregadosPanel";
 import L from "leaflet";
 
 type Data = Record<string, any>;
@@ -90,5 +91,7 @@ export function NdviExtra({ point, vertices, map }: { point: Point; vertices: Po
       </div>)}</div>
       <p className="footnote">Total del producto con estas dosis: {nf(totalN)} kg para {nf(zon.area_ha, 1)} ha. Escena del {String(zon.datetime).slice(0, 10)}, {nf(zon.clear_fraction_lot * 100)} % del lote despejado. Las zonas salen de agrupar el NDVI del lote en tres niveles (k-medias). <b>Antes de variar la dosis, recorré cada zona</b>: el vigor bajo puede venir de falta de nitrógeno, pero también de anegamiento, malezas o suelo, y cada causa pide otro manejo.</p>
     </>}
+
+    <DotsAgregadosPanel vertices={vertices} />
   </div>;
 }
