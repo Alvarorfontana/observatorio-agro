@@ -1,6 +1,51 @@
 {
  "items": [
   {
+   "id": "uruguay-montecaseros",
+   "place": "Monte Caseros",
+   "river": "Uruguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 5.51,
+   "alert": 7.5,
+   "evac": 8.5,
+   "date": "2026-12-01",
+   "trend_m_day": 0.259,
+   "text": "Monte Caseros (río Uruguay): el nivel sube de Normal a Atención. Altura 5,51 m el 2026-12-01; alerta 7,50 m, evacuación 8,50 m. Tendencia +0,26 m por día.",
+   "at": "2026-12-01T22:46+00:00"
+  },
+  {
+   "id": "paraguay-asuncion",
+   "place": "Asunción",
+   "river": "Paraguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 4.47,
+   "alert": 5.35,
+   "evac": 6,
+   "date": "2026-12-01",
+   "trend_m_day": 0.255,
+   "text": "Asunción (río Paraguay): el nivel sube de Normal a Atención. Altura 4,47 m el 2026-12-01; alerta 5,35 m, evacuación 6,00 m. Tendencia +0,26 m por día.",
+   "at": "2026-12-01T22:46+00:00"
+  },
+  {
+   "id": "parana-reconquista",
+   "place": "Reconquista",
+   "river": "Paraná",
+   "from": "Alerta",
+   "to": "Atención",
+   "up": false,
+   "height": 5.07,
+   "alert": 5.1,
+   "evac": 5.3,
+   "date": "2026-12-01",
+   "trend_m_day": -0.036,
+   "text": "Reconquista (río Paraná): el nivel baja de Alerta a Atención. Altura 5,07 m el 2026-12-01; alerta 5,10 m, evacuación 5,30 m. Tendencia -0,04 m por día.",
+   "at": "2026-12-01T22:46+00:00"
+  },
+  {
    "id": "uruguay-libres",
    "place": "Paso de los Libres",
    "river": "Uruguay",
@@ -1276,5 +1321,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-01T02:27+00:00"
+ "updated": "2026-12-01T22:46+00:00"
 }
