@@ -23,13 +23,10 @@
  "parana-rosario": {
   "level": "Atención"
  },
- "parana-bellavista": {
-  "level": "Atención"
- },
  "parana-corrientes": {
   "level": "Atención"
  },
- "iguazu-cataratas": {
+ "parana-bellavista": {
   "level": "Atención"
  },
  "parana-posadas": {
@@ -41,9 +38,6 @@
  "parana-sannicolas": {
   "level": "Atención"
  },
- "uruguay-santotome": {
-  "level": "Atención"
- },
  "paraguay-asuncion": {
   "level": "Atención"
  },
@@ -53,19 +47,25 @@
  "uruguay-montecaseros": {
   "level": "Atención"
  },
+ "uruguay-cdeluruguay": {
+  "level": "Atención"
+ },
  "parana-zarate": {
   "level": "Atención"
  },
- "uruguay-cdeluruguay": {
-  "level": "Atención"
+ "iguazu-cataratas": {
+  "level": "Normal"
  },
  "paraguay-humaita": {
   "level": "Normal"
  },
- "parana-eldorado": {
+ "uruguay-santotome": {
   "level": "Normal"
  },
  "uruguay-concordia": {
+  "level": "Normal"
+ },
+ "parana-eldorado": {
   "level": "Normal"
  },
  "paraguay-formosa": {
