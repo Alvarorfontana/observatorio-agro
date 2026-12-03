@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-25T20:10:19.702928Z",
+ "generado": "2026-12-03T12:51:42.919561Z",
  "fuente": "Sentinel-1 RTC (ESA Copernicus, procesado por Microsoft Planetary Computer), polarización VV",
  "tipo": "medición satelital procesada; clasificación orientativa sin validar en terreno",
  "metodo": "Filtro Lee 5×5 · fondo por píxel con recorte sigma (3σ, mediana y MAD) sobre pasadas de la misma órbita, excluidos los últimos 30 días · desvío z · umbral de agua Otsu · apertura 3×3 · regiones conectadas (8 vecinos), mínimo 1 ha · Hampel sobre la serie de % de agua",
@@ -37,16 +37,16 @@
    "orbita": "descending/141",
    "fecha_actual": "2026-11-18T09:20:39.241214Z",
    "fondo_fechas": [
-    "2025-10-23",
-    "2025-11-16",
-    "2025-12-22",
-    "2026-01-15",
-    "2026-02-08",
+    "2025-11-04",
+    "2025-11-28",
+    "2026-01-03",
+    "2026-01-27",
+    "2026-02-20",
     "2026-03-16",
-    "2026-04-09",
-    "2026-05-03",
+    "2026-04-21",
+    "2026-05-15",
     "2026-05-27",
-    "2026-06-08",
+    "2026-06-09",
     "2026-06-27",
     "2026-07-21",
     "2026-08-14",
@@ -57,9 +57,9 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1089176,
+    "pixeles_validos": 1089223,
     "agua_hoy_ha": 160.0,
-    "agua_habitual_ha": 834.8,
+    "agua_habitual_ha": 2903.3,
     "agua_nueva_ha": 3.2,
     "manchas": 2
    },
@@ -68,8 +68,8 @@
      "id": 4,
      "pixeles": 49,
      "superficie_ha": 1.96,
-     "z_medio": -11.83,
-     "z_pico": -14.45,
+     "z_medio": -11.14,
+     "z_pico": -13.83,
      "intensidad": "fuerte",
      "centroide": [
       -58.8537,
@@ -80,8 +80,8 @@
      "id": 3,
      "pixeles": 31,
      "superficie_ha": 1.24,
-     "z_medio": -8.62,
-     "z_pico": -10.22,
+     "z_medio": -8.74,
+     "z_pico": -10.34,
      "intensidad": "fuerte",
      "centroide": [
       -58.77866,
@@ -92,43 +92,43 @@
    "manchas_total": 2,
    "serie": [
     {
-     "fecha": "2025-10-23",
-     "agua_pct": 3.44,
+     "fecha": "2025-11-04",
+     "agua_pct": 13.11,
      "rara": false
     },
     {
-     "fecha": "2025-11-16",
-     "agua_pct": 0.67,
+     "fecha": "2025-11-28",
+     "agua_pct": 5.98,
      "rara": false
     },
     {
-     "fecha": "2025-12-22",
-     "agua_pct": 1.44,
+     "fecha": "2026-01-03",
+     "agua_pct": 5.08,
      "rara": false
     },
     {
-     "fecha": "2026-01-15",
-     "agua_pct": 1.85,
+     "fecha": "2026-01-27",
+     "agua_pct": 8.46,
      "rara": false
     },
     {
-     "fecha": "2026-02-08",
-     "agua_pct": 2.24,
+     "fecha": "2026-02-20",
+     "agua_pct": 4.93,
      "rara": false
     },
     {
      "fecha": "2026-03-16",
      "agua_pct": 7.71,
-     "rara": true
-    },
-    {
-     "fecha": "2026-04-09",
-     "agua_pct": 2.79,
      "rara": false
     },
     {
-     "fecha": "2026-05-03",
-     "agua_pct": 1.83,
+     "fecha": "2026-04-21",
+     "agua_pct": 14.64,
+     "rara": true
+    },
+    {
+     "fecha": "2026-05-15",
+     "agua_pct": 3.45,
      "rara": false
     },
     {
@@ -137,8 +137,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-06-08",
-     "agua_pct": 0.82,
+     "fecha": "2026-06-09",
+     "agua_pct": 6.44,
      "rara": false
     },
     {
@@ -189,17 +189,17 @@
    "orbita": "descending/68",
    "fecha_actual": "2026-11-19T09:13:19.192082Z",
    "fondo_fechas": [
-    "2025-10-24",
-    "2025-11-23",
-    "2025-12-17",
-    "2026-01-10",
+    "2025-10-30",
+    "2025-11-29",
+    "2025-12-23",
+    "2026-01-16",
     "2026-02-09",
     "2026-03-05",
     "2026-03-29",
     "2026-04-22",
-    "2026-05-23",
-    "2026-06-16",
-    "2026-07-10",
+    "2026-05-28",
+    "2026-06-21",
+    "2026-07-16",
     "2026-08-09",
     "2026-09-02",
     "2026-09-26",
@@ -209,130 +209,166 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1015854,
-    "agua_hoy_ha": 1302.4,
-    "agua_habitual_ha": 986.2,
-    "agua_nueva_ha": 15.5,
-    "manchas": 8
+    "pixeles_validos": 1013913,
+    "agua_hoy_ha": 1254.1,
+    "agua_habitual_ha": 917.4,
+    "agua_nueva_ha": 37.4,
+    "manchas": 11
    },
    "manchas": [
     {
-     "id": 16,
-     "pixeles": 100,
-     "superficie_ha": 4.0,
-     "z_medio": -7.4,
-     "z_pico": -9.17,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.18326,
-      -28.99601
-     ]
-    },
-    {
-     "id": 17,
-     "pixeles": 78,
-     "superficie_ha": 3.12,
-     "z_medio": -7.37,
-     "z_pico": -8.79,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.18181,
-      -28.99892
-     ]
-    },
-    {
-     "id": 4,
-     "pixeles": 45,
-     "superficie_ha": 1.8,
-     "z_medio": -5.93,
-     "z_pico": -8.25,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.1782,
-      -28.95718
-     ]
-    },
-    {
      "id": 3,
-     "pixeles": 42,
-     "superficie_ha": 1.68,
-     "z_medio": -6.18,
-     "z_pico": -8.98,
+     "pixeles": 199,
+     "superficie_ha": 7.96,
+     "z_medio": -6.07,
+     "z_pico": -9.61,
      "intensidad": "fuerte",
      "centroide": [
-      -59.17741,
-      -28.95541
+      -59.17766,
+      -28.95664
      ]
     },
     {
-     "id": 15,
-     "pixeles": 34,
-     "superficie_ha": 1.36,
-     "z_medio": -5.34,
-     "z_pico": -7.05,
+     "id": 22,
+     "pixeles": 155,
+     "superficie_ha": 6.2,
+     "z_medio": -7.82,
+     "z_pico": -9.95,
      "intensidad": "fuerte",
      "centroide": [
-      -59.18836,
-      -28.99457
+      -59.18137,
+      -28.9985
      ]
     },
     {
-     "id": 10,
-     "pixeles": 33,
-     "superficie_ha": 1.32,
-     "z_medio": -7.57,
-     "z_pico": -9.26,
+     "id": 13,
+     "pixeles": 122,
+     "superficie_ha": 4.88,
+     "z_medio": -8.46,
+     "z_pico": -10.64,
      "intensidad": "fuerte",
      "centroide": [
-      -59.18586,
-      -28.97053
+      -59.18404,
+      -28.97592
      ]
     },
     {
-     "id": 11,
-     "pixeles": 29,
-     "superficie_ha": 1.16,
-     "z_medio": -4.61,
-     "z_pico": -5.85,
-     "intensidad": "moderada",
+     "id": 21,
+     "pixeles": 113,
+     "superficie_ha": 4.52,
+     "z_medio": -7.21,
+     "z_pico": -9.33,
+     "intensidad": "fuerte",
      "centroide": [
-      -59.17684,
-      -28.97136
+      -59.1833,
+      -28.99618
+     ]
+    },
+    {
+     "id": 2,
+     "pixeles": 77,
+     "superficie_ha": 3.08,
+     "z_medio": -6.22,
+     "z_pico": -9.32,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.17599,
+      -28.95187
+     ]
+    },
+    {
+     "id": 20,
+     "pixeles": 66,
+     "superficie_ha": 2.64,
+     "z_medio": -6.55,
+     "z_pico": -9.61,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.18864,
+      -28.99489
+     ]
+    },
+    {
+     "id": 24,
+     "pixeles": 56,
+     "superficie_ha": 2.24,
+     "z_medio": -6.95,
+     "z_pico": -10.16,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.18754,
+      -29.0048
      ]
     },
     {
      "id": 18,
-     "pixeles": 26,
-     "superficie_ha": 1.04,
-     "z_medio": -6.78,
-     "z_pico": -8.41,
+     "pixeles": 44,
+     "superficie_ha": 1.76,
+     "z_medio": -5.74,
+     "z_pico": -9.63,
      "intensidad": "fuerte",
      "centroide": [
-      -59.18761,
-      -29.00481
+      -59.1838,
+      -28.99187
+     ]
+    },
+    {
+     "id": 16,
+     "pixeles": 40,
+     "superficie_ha": 1.6,
+     "z_medio": -8.15,
+     "z_pico": -10.48,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.18773,
+      -28.98324
+     ]
+    },
+    {
+     "id": 11,
+     "pixeles": 35,
+     "superficie_ha": 1.4,
+     "z_medio": -7.36,
+     "z_pico": -9.6,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.18593,
+      -28.97108
+     ]
+    },
+    {
+     "id": 12,
+     "pixeles": 29,
+     "superficie_ha": 1.16,
+     "z_medio": -6.2,
+     "z_pico": -8.55,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.17684,
+      -28.97136
      ]
     }
    ],
-   "manchas_total": 8,
+   "manchas_total": 11,
    "serie": [
     {
-     "fecha": "2025-10-24",
-     "agua_pct": 0.38,
-     "rara": true
-    },
-    {
-     "fecha": "2025-11-23",
-     "agua_pct": 2.29,
-     "rara": false
-    },
-    {
-     "fecha": "2025-12-17",
-     "agua_pct": 3.22,
-     "rara": false
-    },
-    {
-     "fecha": "2026-01-10",
+     "fecha": "2025-10-30",
      "agua_pct": 2.97,
+     "rara": false
+    },
+    {
+     "fecha": "2025-11-29",
+     "agua_pct": 1.89,
+     "rara": false
+    },
+    {
+     "fecha": "2025-12-23",
+     "agua_pct": 2.82,
+     "rara": false
+    },
+    {
+     "fecha": "2026-01-16",
+     "agua_pct": 0.0,
      "rara": false
     },
     {
@@ -356,18 +392,18 @@
      "rara": false
     },
     {
-     "fecha": "2026-05-23",
-     "agua_pct": 2.17,
+     "fecha": "2026-05-28",
+     "agua_pct": 1.99,
      "rara": false
     },
     {
-     "fecha": "2026-06-16",
-     "agua_pct": 2.05,
+     "fecha": "2026-06-21",
+     "agua_pct": 2.19,
      "rara": false
     },
     {
-     "fecha": "2026-07-10",
-     "agua_pct": 3.19,
+     "fecha": "2026-07-16",
+     "agua_pct": 2.21,
      "rara": false
     },
     {
@@ -413,16 +449,16 @@
    "orbita": "descending/141",
    "fecha_actual": "2026-11-18T09:21:04.240765Z",
    "fondo_fechas": [
-    "2025-10-23",
-    "2025-11-16",
-    "2025-12-22",
-    "2026-01-15",
-    "2026-02-08",
+    "2025-11-04",
+    "2025-11-28",
+    "2026-01-03",
+    "2026-01-27",
+    "2026-02-20",
     "2026-03-16",
-    "2026-04-09",
-    "2026-05-03",
+    "2026-04-21",
+    "2026-05-15",
     "2026-05-27",
-    "2026-06-08",
+    "2026-06-09",
     "2026-06-27",
     "2026-07-21",
     "2026-08-14",
@@ -433,43 +469,43 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1078749,
-    "agua_hoy_ha": 2137.4,
-    "agua_habitual_ha": 503.6,
-    "agua_nueva_ha": 299.7,
-    "manchas": 86
+    "pixeles_validos": 1078715,
+    "agua_hoy_ha": 2138.1,
+    "agua_habitual_ha": 776.9,
+    "agua_nueva_ha": 274.1,
+    "manchas": 82
    },
    "manchas": [
     {
-     "id": 83,
-     "pixeles": 498,
-     "superficie_ha": 19.92,
-     "z_medio": -4.21,
-     "z_pico": -7.2,
+     "id": 61,
+     "pixeles": 544,
+     "superficie_ha": 21.76,
+     "z_medio": -4.23,
+     "z_pico": -7.93,
      "intensidad": "moderada",
      "centroide": [
-      -59.11249,
-      -28.57733
+      -59.1119,
+      -28.57747
      ]
     },
     {
-     "id": 36,
-     "pixeles": 307,
-     "superficie_ha": 12.28,
-     "z_medio": -4.85,
-     "z_pico": -7.79,
+     "id": 26,
+     "pixeles": 350,
+     "superficie_ha": 14.0,
+     "z_medio": -4.86,
+     "z_pico": -7.75,
      "intensidad": "moderada",
      "centroide": [
-      -59.10219,
-      -28.55807
+      -59.10213,
+      -28.55809
      ]
     },
     {
-     "id": 38,
+     "id": 29,
      "pixeles": 265,
      "superficie_ha": 10.6,
-     "z_medio": -9.08,
-     "z_pico": -13.42,
+     "z_medio": -9.14,
+     "z_pico": -13.82,
      "intensidad": "fuerte",
      "centroide": [
       -59.07192,
@@ -477,107 +513,59 @@
      ]
     },
     {
-     "id": 80,
-     "pixeles": 227,
-     "superficie_ha": 9.08,
-     "z_medio": -9.9,
-     "z_pico": -15.9,
+     "id": 59,
+     "pixeles": 232,
+     "superficie_ha": 9.28,
+     "z_medio": -9.77,
+     "z_pico": -14.99,
      "intensidad": "fuerte",
      "centroide": [
-      -59.07316,
-      -28.57708
+      -59.07315,
+      -28.57714
      ]
     },
     {
-     "id": 20,
-     "pixeles": 224,
-     "superficie_ha": 8.96,
-     "z_medio": -4.3,
-     "z_pico": -6.2,
-     "intensidad": "moderada",
-     "centroide": [
-      -58.99644,
-      -28.54688
-     ]
-    },
-    {
-     "id": 113,
-     "pixeles": 217,
-     "superficie_ha": 8.68,
-     "z_medio": -4.1,
-     "z_pico": -5.33,
-     "intensidad": "moderada",
-     "centroide": [
-      -59.10169,
-      -28.58579
-     ]
-    },
-    {
-     "id": 87,
-     "pixeles": 215,
-     "superficie_ha": 8.6,
-     "z_medio": -4.4,
-     "z_pico": -6.15,
-     "intensidad": "moderada",
-     "centroide": [
-      -59.10725,
-      -28.57759
-     ]
-    },
-    {
-     "id": 101,
-     "pixeles": 208,
-     "superficie_ha": 8.32,
-     "z_medio": -8.07,
-     "z_pico": -12.37,
+     "id": 81,
+     "pixeles": 218,
+     "superficie_ha": 8.72,
+     "z_medio": -8.13,
+     "z_pico": -13.07,
      "intensidad": "fuerte",
      "centroide": [
-      -59.06878,
-      -28.58226
+      -59.0689,
+      -28.58228
      ]
     },
     {
-     "id": 14,
+     "id": 98,
      "pixeles": 198,
      "superficie_ha": 7.92,
-     "z_medio": -4.2,
-     "z_pico": -5.64,
+     "z_medio": -7.06,
+     "z_pico": -9.86,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.06851,
+      -28.58889
+     ]
+    },
+    {
+     "id": 12,
+     "pixeles": 184,
+     "superficie_ha": 7.36,
+     "z_medio": -4.61,
+     "z_pico": -5.77,
      "intensidad": "moderada",
      "centroide": [
-      -58.99829,
-      -28.53839
+      -58.99518,
+      -28.54757
      ]
     },
     {
-     "id": 122,
-     "pixeles": 195,
-     "superficie_ha": 7.8,
-     "z_medio": -6.78,
-     "z_pico": -9.7,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.0685,
-      -28.58884
-     ]
-    },
-    {
-     "id": 77,
-     "pixeles": 186,
-     "superficie_ha": 7.44,
-     "z_medio": -5.06,
-     "z_pico": -8.07,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.09136,
-      -28.57532
-     ]
-    },
-    {
-     "id": 32,
+     "id": 23,
      "pixeles": 183,
      "superficie_ha": 7.32,
-     "z_medio": -8.33,
-     "z_pico": -11.09,
+     "z_medio": -7.77,
+     "z_pico": -10.66,
      "intensidad": "fuerte",
      "centroide": [
       -59.09491,
@@ -585,35 +573,47 @@
      ]
     },
     {
-     "id": 65,
-     "pixeles": 164,
-     "superficie_ha": 6.56,
-     "z_medio": -7.48,
-     "z_pico": -10.5,
+     "id": 47,
+     "pixeles": 169,
+     "superficie_ha": 6.76,
+     "z_medio": -8.09,
+     "z_pico": -10.34,
      "intensidad": "fuerte",
      "centroide": [
-      -59.07345,
-      -28.57099
+      -59.07349,
+      -28.57092
      ]
     },
     {
-     "id": 54,
-     "pixeles": 156,
-     "superficie_ha": 6.24,
-     "z_medio": -4.74,
-     "z_pico": -9.75,
-     "intensidad": "moderada",
+     "id": 58,
+     "pixeles": 157,
+     "superficie_ha": 6.28,
+     "z_medio": -5.19,
+     "z_pico": -8.07,
+     "intensidad": "fuerte",
      "centroide": [
-      -59.09406,
-      -28.56765
+      -59.09148,
+      -28.57553
      ]
     },
     {
-     "id": 129,
+     "id": 62,
+     "pixeles": 154,
+     "superficie_ha": 6.16,
+     "z_medio": -5.29,
+     "z_pico": -9.01,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.10074,
+      -28.57654
+     ]
+    },
+    {
+     "id": 105,
      "pixeles": 148,
      "superficie_ha": 5.92,
-     "z_medio": -10.55,
-     "z_pico": -13.17,
+     "z_medio": -11.01,
+     "z_pico": -13.37,
      "intensidad": "fuerte",
      "centroide": [
       -59.08474,
@@ -621,11 +621,11 @@
      ]
     },
     {
-     "id": 70,
+     "id": 50,
      "pixeles": 143,
      "superficie_ha": 5.72,
-     "z_medio": -9.01,
-     "z_pico": -11.86,
+     "z_medio": -9.17,
+     "z_pico": -11.87,
      "intensidad": "fuerte",
      "centroide": [
       -59.08366,
@@ -633,11 +633,23 @@
      ]
     },
     {
-     "id": 146,
+     "id": 6,
+     "pixeles": 142,
+     "superficie_ha": 5.68,
+     "z_medio": -4.45,
+     "z_pico": -6.55,
+     "intensidad": "moderada",
+     "centroide": [
+      -58.99783,
+      -28.53832
+     ]
+    },
+    {
+     "id": 120,
      "pixeles": 137,
      "superficie_ha": 5.48,
-     "z_medio": -11.47,
-     "z_pico": -14.23,
+     "z_medio": -11.69,
+     "z_pico": -14.53,
      "intensidad": "fuerte",
      "centroide": [
       -59.13164,
@@ -645,11 +657,35 @@
      ]
     },
     {
-     "id": 115,
+     "id": 71,
+     "pixeles": 132,
+     "superficie_ha": 5.28,
+     "z_medio": -6.01,
+     "z_pico": -13.71,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.09955,
+      -28.57883
+     ]
+    },
+    {
+     "id": 66,
+     "pixeles": 124,
+     "superficie_ha": 4.96,
+     "z_medio": -4.51,
+     "z_pico": -6.67,
+     "intensidad": "moderada",
+     "centroide": [
+      -59.10704,
+      -28.57735
+     ]
+    },
+    {
+     "id": 90,
      "pixeles": 123,
      "superficie_ha": 4.92,
-     "z_medio": -9.27,
-     "z_pico": -12.85,
+     "z_medio": -9.98,
+     "z_pico": -13.06,
      "intensidad": "fuerte",
      "centroide": [
       -59.07305,
@@ -657,11 +693,11 @@
      ]
     },
     {
-     "id": 125,
+     "id": 101,
      "pixeles": 117,
      "superficie_ha": 4.68,
-     "z_medio": -8.53,
-     "z_pico": -12.8,
+     "z_medio": -8.91,
+     "z_pico": -12.31,
      "intensidad": "fuerte",
      "centroide": [
       -59.07382,
@@ -669,11 +705,11 @@
      ]
     },
     {
-     "id": 68,
+     "id": 49,
      "pixeles": 116,
      "superficie_ha": 4.64,
-     "z_medio": -7.75,
-     "z_pico": -10.18,
+     "z_medio": -6.59,
+     "z_pico": -10.27,
      "intensidad": "fuerte",
      "centroide": [
       -59.06492,
@@ -681,35 +717,11 @@
      ]
     },
     {
-     "id": 92,
-     "pixeles": 116,
-     "superficie_ha": 4.64,
-     "z_medio": -5.38,
-     "z_pico": -13.75,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.09956,
-      -28.5789
-     ]
-    },
-    {
-     "id": 85,
-     "pixeles": 115,
-     "superficie_ha": 4.6,
-     "z_medio": -5.14,
-     "z_pico": -8.85,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.10067,
-      -28.57666
-     ]
-    },
-    {
-     "id": 88,
+     "id": 65,
      "pixeles": 105,
      "superficie_ha": 4.2,
-     "z_medio": -7.87,
-     "z_pico": -10.01,
+     "z_medio": -7.79,
+     "z_pico": -10.08,
      "intensidad": "fuerte",
      "centroide": [
       -59.07855,
@@ -717,11 +729,11 @@
      ]
     },
     {
-     "id": 117,
+     "id": 93,
      "pixeles": 99,
      "superficie_ha": 3.96,
-     "z_medio": -7.52,
-     "z_pico": -11.17,
+     "z_medio": -7.79,
+     "z_pico": -11.45,
      "intensidad": "fuerte",
      "centroide": [
       -59.09682,
@@ -729,11 +741,11 @@
      ]
     },
     {
-     "id": 165,
+     "id": 137,
      "pixeles": 97,
      "superficie_ha": 3.88,
-     "z_medio": -13.0,
-     "z_pico": -15.25,
+     "z_medio": -12.89,
+     "z_pico": -15.32,
      "intensidad": "fuerte",
      "centroide": [
       -59.13527,
@@ -741,35 +753,11 @@
      ]
     },
     {
-     "id": 86,
-     "pixeles": 95,
-     "superficie_ha": 3.8,
-     "z_medio": -3.91,
-     "z_pico": -5.16,
-     "intensidad": "leve",
-     "centroide": [
-      -59.11931,
-      -28.57613
-     ]
-    },
-    {
-     "id": 167,
-     "pixeles": 87,
-     "superficie_ha": 3.48,
-     "z_medio": -4.88,
-     "z_pico": -6.37,
-     "intensidad": "moderada",
-     "centroide": [
-      -59.06598,
-      -28.60933
-     ]
-    },
-    {
-     "id": 44,
+     "id": 33,
      "pixeles": 85,
      "superficie_ha": 3.4,
-     "z_medio": -8.32,
-     "z_pico": -9.83,
+     "z_medio": -8.56,
+     "z_pico": -9.95,
      "intensidad": "fuerte",
      "centroide": [
       -59.07887,
@@ -777,11 +765,23 @@
      ]
     },
     {
-     "id": 158,
+     "id": 39,
+     "pixeles": 84,
+     "superficie_ha": 3.36,
+     "z_medio": -6.04,
+     "z_pico": -11.07,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.10132,
+      -28.56652
+     ]
+    },
+    {
+     "id": 131,
      "pixeles": 81,
      "superficie_ha": 3.24,
-     "z_medio": -6.93,
-     "z_pico": -10.75,
+     "z_medio": -7.57,
+     "z_pico": -10.91,
      "intensidad": "fuerte",
      "centroide": [
       -59.08327,
@@ -789,43 +789,79 @@
      ]
     },
     {
-     "id": 51,
-     "pixeles": 80,
-     "superficie_ha": 3.2,
-     "z_medio": -5.69,
-     "z_pico": -9.2,
+     "id": 108,
+     "pixeles": 79,
+     "superficie_ha": 3.16,
+     "z_medio": -9.27,
+     "z_pico": -11.54,
      "intensidad": "fuerte",
      "centroide": [
-      -59.10106,
-      -28.5664
+      -59.07599,
+      -28.59377
+     ]
+    },
+    {
+     "id": 112,
+     "pixeles": 76,
+     "superficie_ha": 3.04,
+     "z_medio": -11.53,
+     "z_pico": -15.53,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.13886,
+      -28.594
+     ]
+    },
+    {
+     "id": 135,
+     "pixeles": 76,
+     "superficie_ha": 3.04,
+     "z_medio": -7.32,
+     "z_pico": -8.89,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.08105,
+      -28.60925
+     ]
+    },
+    {
+     "id": 110,
+     "pixeles": 75,
+     "superficie_ha": 3.0,
+     "z_medio": -6.85,
+     "z_pico": -9.76,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.07006,
+      -28.59441
      ]
     }
    ],
-   "manchas_total": 86,
+   "manchas_total": 82,
    "serie": [
     {
-     "fecha": "2025-10-23",
-     "agua_pct": 1.54,
+     "fecha": "2025-11-04",
+     "agua_pct": 1.26,
      "rara": false
     },
     {
-     "fecha": "2025-11-16",
-     "agua_pct": 4.46,
-     "rara": false
-    },
-    {
-     "fecha": "2025-12-22",
-     "agua_pct": 6.04,
-     "rara": false
-    },
-    {
-     "fecha": "2026-01-15",
-     "agua_pct": 1.15,
+     "fecha": "2025-11-28",
+     "agua_pct": 13.68,
      "rara": true
     },
     {
-     "fecha": "2026-02-08",
-     "agua_pct": 4.55,
+     "fecha": "2026-01-03",
+     "agua_pct": 0.86,
+     "rara": false
+    },
+    {
+     "fecha": "2026-01-27",
+     "agua_pct": 1.32,
+     "rara": false
+    },
+    {
+     "fecha": "2026-02-20",
+     "agua_pct": 0.36,
      "rara": false
     },
     {
@@ -834,14 +870,14 @@
      "rara": false
     },
     {
-     "fecha": "2026-04-09",
-     "agua_pct": 4.0,
+     "fecha": "2026-04-21",
+     "agua_pct": 6.59,
      "rara": false
     },
     {
-     "fecha": "2026-05-03",
-     "agua_pct": 0.5,
-     "rara": true
+     "fecha": "2026-05-15",
+     "agua_pct": 3.01,
+     "rara": false
     },
     {
      "fecha": "2026-05-27",
@@ -849,8 +885,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-06-08",
-     "agua_pct": 2.58,
+     "fecha": "2026-06-09",
+     "agua_pct": 9.48,
      "rara": false
     },
     {
@@ -901,16 +937,16 @@
    "orbita": "descending/141",
    "fecha_actual": "2026-11-18T09:21:04.240765Z",
    "fondo_fechas": [
-    "2025-10-23",
-    "2025-11-16",
-    "2025-12-22",
-    "2026-01-15",
-    "2026-02-08",
+    "2025-11-04",
+    "2025-11-28",
+    "2026-01-03",
+    "2026-01-27",
+    "2026-02-20",
     "2026-03-16",
-    "2026-04-09",
-    "2026-05-03",
+    "2026-04-21",
+    "2026-05-15",
     "2026-05-27",
-    "2026-06-08",
+    "2026-06-09",
     "2026-06-27",
     "2026-07-21",
     "2026-08-14",
@@ -921,19 +957,19 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1071490,
-    "agua_hoy_ha": 1387.7,
-    "agua_habitual_ha": 1589.6,
-    "agua_nueva_ha": 215.9,
-    "manchas": 61
+    "pixeles_validos": 1071525,
+    "agua_hoy_ha": 1387.5,
+    "agua_habitual_ha": 2811.9,
+    "agua_nueva_ha": 218.8,
+    "manchas": 63
    },
    "manchas": [
     {
      "id": 14,
      "pixeles": 414,
      "superficie_ha": 16.56,
-     "z_medio": -5.95,
-     "z_pico": -9.17,
+     "z_medio": -7.07,
+     "z_pico": -9.41,
      "intensidad": "fuerte",
      "centroide": [
       -59.30013,
@@ -942,22 +978,22 @@
     },
     {
      "id": 20,
-     "pixeles": 332,
-     "superficie_ha": 13.28,
-     "z_medio": -9.59,
-     "z_pico": -14.96,
+     "pixeles": 325,
+     "superficie_ha": 13.0,
+     "z_medio": -10.03,
+     "z_pico": -15.51,
      "intensidad": "fuerte",
      "centroide": [
-      -59.32932,
-      -29.04769
+      -59.32935,
+      -29.04777
      ]
     },
     {
      "id": 11,
      "pixeles": 301,
      "superficie_ha": 12.04,
-     "z_medio": -8.92,
-     "z_pico": -13.37,
+     "z_medio": -9.49,
+     "z_pico": -14.25,
      "intensidad": "fuerte",
      "centroide": [
       -59.31494,
@@ -965,23 +1001,23 @@
      ]
     },
     {
-     "id": 76,
-     "pixeles": 278,
-     "superficie_ha": 11.12,
-     "z_medio": -5.66,
-     "z_pico": -9.29,
+     "id": 77,
+     "pixeles": 280,
+     "superficie_ha": 11.2,
+     "z_medio": -6.15,
+     "z_pico": -9.47,
      "intensidad": "fuerte",
      "centroide": [
       -59.3369,
-      -29.06345
+      -29.06344
      ]
     },
     {
-     "id": 80,
+     "id": 81,
      "pixeles": 189,
      "superficie_ha": 7.56,
-     "z_medio": -9.19,
-     "z_pico": -12.1,
+     "z_medio": -9.72,
+     "z_pico": -12.31,
      "intensidad": "fuerte",
      "centroide": [
       -59.32139,
@@ -992,8 +1028,8 @@
      "id": 60,
      "pixeles": 178,
      "superficie_ha": 7.12,
-     "z_medio": -9.53,
-     "z_pico": -14.11,
+     "z_medio": -9.74,
+     "z_pico": -13.98,
      "intensidad": "fuerte",
      "centroide": [
       -59.30628,
@@ -1004,7 +1040,7 @@
      "id": 63,
      "pixeles": 175,
      "superficie_ha": 7.0,
-     "z_medio": -10.65,
+     "z_medio": -11.61,
      "z_pico": -13.97,
      "intensidad": "fuerte",
      "centroide": [
@@ -1014,22 +1050,22 @@
     },
     {
      "id": 37,
-     "pixeles": 164,
-     "superficie_ha": 6.56,
-     "z_medio": -5.2,
-     "z_pico": -10.91,
+     "pixeles": 165,
+     "superficie_ha": 6.6,
+     "z_medio": -6.12,
+     "z_pico": -10.59,
      "intensidad": "fuerte",
      "centroide": [
-      -59.27634,
+      -59.27633,
       -29.05012
      ]
     },
     {
-     "id": 70,
+     "id": 71,
      "pixeles": 154,
      "superficie_ha": 6.16,
-     "z_medio": -7.0,
-     "z_pico": -10.69,
+     "z_medio": -6.88,
+     "z_pico": -9.94,
      "intensidad": "fuerte",
      "centroide": [
       -59.33175,
@@ -1040,8 +1076,8 @@
      "id": 47,
      "pixeles": 150,
      "superficie_ha": 6.0,
-     "z_medio": -7.78,
-     "z_pico": -10.2,
+     "z_medio": -8.11,
+     "z_pico": -10.26,
      "intensidad": "fuerte",
      "centroide": [
       -59.3256,
@@ -1049,11 +1085,23 @@
      ]
     },
     {
+     "id": 23,
+     "pixeles": 135,
+     "superficie_ha": 5.4,
+     "z_medio": -8.42,
+     "z_pico": -13.23,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.33667,
+      -29.04516
+     ]
+    },
+    {
      "id": 6,
      "pixeles": 133,
      "superficie_ha": 5.32,
-     "z_medio": -10.87,
-     "z_pico": -13.61,
+     "z_medio": -11.29,
+     "z_pico": -13.36,
      "intensidad": "fuerte",
      "centroide": [
       -59.2626,
@@ -1061,23 +1109,11 @@
      ]
     },
     {
-     "id": 23,
-     "pixeles": 130,
-     "superficie_ha": 5.2,
-     "z_medio": -7.34,
-     "z_pico": -13.06,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.33672,
-      -29.04515
-     ]
-    },
-    {
-     "id": 113,
+     "id": 118,
      "pixeles": 124,
      "superficie_ha": 4.96,
-     "z_medio": -9.42,
-     "z_pico": -12.56,
+     "z_medio": -8.37,
+     "z_pico": -12.6,
      "intensidad": "fuerte",
      "centroide": [
       -59.33266,
@@ -1088,8 +1124,8 @@
      "id": 2,
      "pixeles": 115,
      "superficie_ha": 4.6,
-     "z_medio": -6.13,
-     "z_pico": -9.91,
+     "z_medio": -6.6,
+     "z_pico": -9.73,
      "intensidad": "fuerte",
      "centroide": [
       -59.31618,
@@ -1100,8 +1136,8 @@
      "id": 19,
      "pixeles": 114,
      "superficie_ha": 4.56,
-     "z_medio": -7.23,
-     "z_pico": -10.06,
+     "z_medio": -7.65,
+     "z_pico": -11.08,
      "intensidad": "fuerte",
      "centroide": [
       -59.30596,
@@ -1109,11 +1145,11 @@
      ]
     },
     {
-     "id": 107,
+     "id": 112,
      "pixeles": 113,
      "superficie_ha": 4.52,
-     "z_medio": -8.3,
-     "z_pico": -10.52,
+     "z_medio": -8.26,
+     "z_pico": -10.05,
      "intensidad": "fuerte",
      "centroide": [
       -59.30769,
@@ -1124,8 +1160,8 @@
      "id": 59,
      "pixeles": 111,
      "superficie_ha": 4.44,
-     "z_medio": -7.03,
-     "z_pico": -11.63,
+     "z_medio": -7.72,
+     "z_pico": -12.26,
      "intensidad": "fuerte",
      "centroide": [
       -59.32202,
@@ -1136,21 +1172,21 @@
      "id": 26,
      "pixeles": 109,
      "superficie_ha": 4.36,
-     "z_medio": -4.83,
-     "z_pico": -7.16,
-     "intensidad": "moderada",
+     "z_medio": -6.09,
+     "z_pico": -9.36,
+     "intensidad": "fuerte",
      "centroide": [
       -59.33299,
       -29.04669
      ]
     },
     {
-     "id": 87,
+     "id": 88,
      "pixeles": 102,
      "superficie_ha": 4.08,
-     "z_medio": -5.44,
-     "z_pico": -9.6,
-     "intensidad": "fuerte",
+     "z_medio": -4.69,
+     "z_pico": -7.28,
+     "intensidad": "moderada",
      "centroide": [
       -59.21581,
       -29.07108
@@ -1160,8 +1196,8 @@
      "id": 32,
      "pixeles": 101,
      "superficie_ha": 4.04,
-     "z_medio": -6.85,
-     "z_pico": -11.03,
+     "z_medio": -7.24,
+     "z_pico": -11.13,
      "intensidad": "fuerte",
      "centroide": [
       -59.31697,
@@ -1169,11 +1205,11 @@
      ]
     },
     {
-     "id": 71,
+     "id": 72,
      "pixeles": 97,
      "superficie_ha": 3.88,
-     "z_medio": -8.76,
-     "z_pico": -13.33,
+     "z_medio": -8.66,
+     "z_pico": -12.81,
      "intensidad": "fuerte",
      "centroide": [
       -59.3272,
@@ -1184,8 +1220,8 @@
      "id": 41,
      "pixeles": 90,
      "superficie_ha": 3.6,
-     "z_medio": -5.53,
-     "z_pico": -7.84,
+     "z_medio": -6.89,
+     "z_pico": -8.82,
      "intensidad": "fuerte",
      "centroide": [
       -59.31237,
@@ -1193,11 +1229,11 @@
      ]
     },
     {
-     "id": 74,
+     "id": 75,
      "pixeles": 86,
      "superficie_ha": 3.44,
-     "z_medio": -7.88,
-     "z_pico": -10.51,
+     "z_medio": -8.51,
+     "z_pico": -10.73,
      "intensidad": "fuerte",
      "centroide": [
       -59.31892,
@@ -1208,8 +1244,8 @@
      "id": 17,
      "pixeles": 82,
      "superficie_ha": 3.28,
-     "z_medio": -9.52,
-     "z_pico": -11.63,
+     "z_medio": -9.35,
+     "z_pico": -11.21,
      "intensidad": "fuerte",
      "centroide": [
       -59.24788,
@@ -1217,11 +1253,11 @@
      ]
     },
     {
-     "id": 97,
+     "id": 99,
      "pixeles": 77,
      "superficie_ha": 3.08,
-     "z_medio": -11.86,
-     "z_pico": -14.33,
+     "z_medio": -11.85,
+     "z_pico": -13.99,
      "intensidad": "fuerte",
      "centroide": [
       -59.32651,
@@ -1232,8 +1268,8 @@
      "id": 67,
      "pixeles": 74,
      "superficie_ha": 2.96,
-     "z_medio": -7.2,
-     "z_pico": -10.19,
+     "z_medio": -8.13,
+     "z_pico": -10.79,
      "intensidad": "fuerte",
      "centroide": [
       -59.32371,
@@ -1244,8 +1280,8 @@
      "id": 8,
      "pixeles": 68,
      "superficie_ha": 2.72,
-     "z_medio": -8.48,
-     "z_pico": -11.76,
+     "z_medio": -9.01,
+     "z_pico": -11.48,
      "intensidad": "fuerte",
      "centroide": [
       -59.27501,
@@ -1253,11 +1289,11 @@
      ]
     },
     {
-     "id": 109,
+     "id": 114,
      "pixeles": 65,
      "superficie_ha": 2.6,
-     "z_medio": -8.0,
-     "z_pico": -11.02,
+     "z_medio": -9.17,
+     "z_pico": -11.6,
      "intensidad": "fuerte",
      "centroide": [
       -59.31582,
@@ -1268,8 +1304,8 @@
      "id": 10,
      "pixeles": 62,
      "superficie_ha": 2.48,
-     "z_medio": -9.56,
-     "z_pico": -11.59,
+     "z_medio": -9.66,
+     "z_pico": -11.41,
      "intensidad": "fuerte",
      "centroide": [
       -59.32737,
@@ -1280,8 +1316,8 @@
      "id": 46,
      "pixeles": 61,
      "superficie_ha": 2.44,
-     "z_medio": -10.6,
-     "z_pico": -13.22,
+     "z_medio": -10.58,
+     "z_pico": -13.12,
      "intensidad": "fuerte",
      "centroide": [
       -59.3288,
@@ -1289,31 +1325,31 @@
      ]
     }
    ],
-   "manchas_total": 61,
+   "manchas_total": 63,
    "serie": [
     {
-     "fecha": "2025-10-23",
-     "agua_pct": 1.93,
+     "fecha": "2025-11-04",
+     "agua_pct": 4.69,
      "rara": false
     },
     {
-     "fecha": "2025-11-16",
-     "agua_pct": 0.31,
+     "fecha": "2025-11-28",
+     "agua_pct": 10.51,
      "rara": false
     },
     {
-     "fecha": "2025-12-22",
-     "agua_pct": 10.85,
+     "fecha": "2026-01-03",
+     "agua_pct": 0.38,
      "rara": false
     },
     {
-     "fecha": "2026-01-15",
-     "agua_pct": 0.65,
+     "fecha": "2026-01-27",
+     "agua_pct": 8.56,
      "rara": false
     },
     {
-     "fecha": "2026-02-08",
-     "agua_pct": 6.64,
+     "fecha": "2026-02-20",
+     "agua_pct": 1.24,
      "rara": false
     },
     {
@@ -1322,13 +1358,13 @@
      "rara": false
     },
     {
-     "fecha": "2026-04-09",
-     "agua_pct": 4.68,
+     "fecha": "2026-04-21",
+     "agua_pct": 10.33,
      "rara": false
     },
     {
-     "fecha": "2026-05-03",
-     "agua_pct": 2.44,
+     "fecha": "2026-05-15",
+     "agua_pct": 5.48,
      "rara": false
     },
     {
@@ -1337,8 +1373,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-06-08",
-     "agua_pct": 5.7,
+     "fecha": "2026-06-09",
+     "agua_pct": 6.97,
      "rara": false
     },
     {
@@ -1389,18 +1425,18 @@
    "orbita": "descending/141",
    "fecha_actual": "2026-11-24T09:21:52.787908Z",
    "fondo_fechas": [
-    "2025-10-23",
-    "2025-11-22",
-    "2025-12-16",
-    "2026-01-15",
-    "2026-02-14",
-    "2026-03-10",
-    "2026-04-09",
-    "2026-05-03",
-    "2026-05-27",
+    "2025-11-04",
+    "2025-11-28",
+    "2025-12-28",
+    "2026-01-27",
+    "2026-02-20",
+    "2026-03-16",
+    "2026-04-15",
+    "2026-05-15",
+    "2026-05-28",
     "2026-06-14",
-    "2026-07-03",
-    "2026-08-02",
+    "2026-07-09",
+    "2026-08-08",
     "2026-09-01",
     "2026-09-25",
     "2026-10-25"
@@ -1409,199 +1445,187 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1055537,
-    "agua_hoy_ha": 3534.6,
-    "agua_habitual_ha": 91.4,
-    "agua_nueva_ha": 700.6,
-    "manchas": 198
+    "pixeles_validos": 1058526,
+    "agua_hoy_ha": 3547.3,
+    "agua_habitual_ha": 678.3,
+    "agua_nueva_ha": 593.3,
+    "manchas": 163
    },
    "manchas": [
     {
-     "id": 360,
-     "pixeles": 916,
-     "superficie_ha": 36.64,
-     "z_medio": -3.91,
-     "z_pico": -6.36,
-     "intensidad": "leve",
-     "centroide": [
-      -59.57961,
-      -30.05099
-     ]
-    },
-    {
-     "id": 394,
-     "pixeles": 908,
-     "superficie_ha": 36.32,
-     "z_medio": -10.31,
-     "z_pico": -13.83,
+     "id": 337,
+     "pixeles": 955,
+     "superficie_ha": 38.2,
+     "z_medio": -9.79,
+     "z_pico": -13.53,
      "intensidad": "fuerte",
      "centroide": [
-      -59.57475,
-      -30.06848
+      -59.57478,
+      -30.06861
      ]
     },
     {
-     "id": 317,
-     "pixeles": 885,
-     "superficie_ha": 35.4,
-     "z_medio": -10.58,
-     "z_pico": -15.75,
+     "id": 292,
+     "pixeles": 902,
+     "superficie_ha": 36.08,
+     "z_medio": -10.16,
+     "z_pico": -15.55,
      "intensidad": "fuerte",
      "centroide": [
-      -59.5527,
-      -30.03217
+      -59.55268,
+      -30.03214
      ]
     },
     {
-     "id": 67,
-     "pixeles": 511,
-     "superficie_ha": 20.44,
-     "z_medio": -7.04,
-     "z_pico": -14.3,
+     "id": 104,
+     "pixeles": 688,
+     "superficie_ha": 27.52,
+     "z_medio": -8.06,
+     "z_pico": -13.34,
      "intensidad": "fuerte",
      "centroide": [
-      -59.50707,
-      -29.94803
+      -59.55476,
+      -29.95926
      ]
     },
     {
-     "id": 300,
-     "pixeles": 415,
-     "superficie_ha": 16.6,
-     "z_medio": -4.98,
-     "z_pico": -11.58,
-     "intensidad": "moderada",
-     "centroide": [
-      -59.56936,
-      -30.02464
-     ]
-    },
-    {
-     "id": 106,
-     "pixeles": 402,
-     "superficie_ha": 16.08,
-     "z_medio": -7.82,
-     "z_pico": -12.67,
+     "id": 125,
+     "pixeles": 387,
+     "superficie_ha": 15.48,
+     "z_medio": -5.93,
+     "z_pico": -9.16,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55486,
-      -29.95781
+      -59.54568,
+      -29.96688
      ]
     },
     {
-     "id": 126,
-     "pixeles": 376,
-     "superficie_ha": 15.04,
-     "z_medio": -6.5,
-     "z_pico": -9.96,
+     "id": 76,
+     "pixeles": 332,
+     "superficie_ha": 13.28,
+     "z_medio": -7.45,
+     "z_pico": -13.6,
      "intensidad": "fuerte",
      "centroide": [
-      -59.54569,
-      -29.96684
+      -59.50857,
+      -29.94951
      ]
     },
     {
-     "id": 74,
-     "pixeles": 300,
-     "superficie_ha": 12.0,
-     "z_medio": -6.42,
-     "z_pico": -8.86,
+     "id": 70,
+     "pixeles": 304,
+     "superficie_ha": 12.16,
+     "z_medio": -6.72,
+     "z_pico": -9.01,
      "intensidad": "fuerte",
      "centroide": [
       -59.54071,
-      -29.94678
+      -29.94681
      ]
     },
     {
-     "id": 85,
-     "pixeles": 258,
-     "superficie_ha": 10.32,
-     "z_medio": -6.63,
-     "z_pico": -9.48,
+     "id": 187,
+     "pixeles": 303,
+     "superficie_ha": 12.12,
+     "z_medio": -6.66,
+     "z_pico": -11.86,
      "intensidad": "fuerte",
      "centroide": [
-      -59.56481,
-      -29.95073
+      -59.54451,
+      -29.98777
      ]
     },
     {
-     "id": 191,
-     "pixeles": 248,
-     "superficie_ha": 9.92,
-     "z_medio": -7.94,
-     "z_pico": -13.12,
+     "id": 155,
+     "pixeles": 276,
+     "superficie_ha": 11.04,
+     "z_medio": -8.25,
+     "z_pico": -13.83,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55731,
-      -29.98694
+      -59.53195,
+      -29.97892
      ]
     },
     {
-     "id": 192,
-     "pixeles": 242,
-     "superficie_ha": 9.68,
-     "z_medio": -7.09,
-     "z_pico": -12.48,
+     "id": 184,
+     "pixeles": 268,
+     "superficie_ha": 10.72,
+     "z_medio": -5.85,
+     "z_pico": -13.46,
      "intensidad": "fuerte",
      "centroide": [
-      -59.54412,
-      -29.98709
+      -59.55733,
+      -29.98685
      ]
     },
     {
-     "id": 164,
-     "pixeles": 220,
-     "superficie_ha": 8.8,
-     "z_medio": -9.67,
-     "z_pico": -15.56,
+     "id": 81,
+     "pixeles": 260,
+     "superficie_ha": 10.4,
+     "z_medio": -5.66,
+     "z_pico": -9.53,
      "intensidad": "fuerte",
      "centroide": [
-      -59.53188,
-      -29.97932
+      -59.56479,
+      -29.95072
      ]
     },
     {
-     "id": 117,
-     "pixeles": 219,
-     "superficie_ha": 8.76,
-     "z_medio": -7.79,
-     "z_pico": -12.72,
+     "id": 316,
+     "pixeles": 257,
+     "superficie_ha": 10.28,
+     "z_medio": -4.18,
+     "z_pico": -6.05,
+     "intensidad": "moderada",
+     "centroide": [
+      -59.54964,
+      -30.04866
+     ]
+    },
+    {
+     "id": 327,
+     "pixeles": 230,
+     "superficie_ha": 9.2,
+     "z_medio": -12.03,
+     "z_pico": -14.05,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55515,
-      -29.96268
+      -59.57072,
+      -30.05594
      ]
     },
     {
-     "id": 377,
-     "pixeles": 216,
-     "superficie_ha": 8.64,
-     "z_medio": -12.14,
-     "z_pico": -14.12,
+     "id": 311,
+     "pixeles": 227,
+     "superficie_ha": 9.08,
+     "z_medio": -11.56,
+     "z_pico": -14.87,
      "intensidad": "fuerte",
      "centroide": [
-      -59.57066,
-      -30.05595
+      -59.559,
+      -30.04399
      ]
     },
     {
-     "id": 350,
-     "pixeles": 212,
-     "superficie_ha": 8.48,
-     "z_medio": -12.13,
-     "z_pico": -15.31,
+     "id": 236,
+     "pixeles": 198,
+     "superficie_ha": 7.92,
+     "z_medio": -9.07,
+     "z_pico": -12.58,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55903,
-      -30.04393
+      -59.57539,
+      -30.00522
      ]
     },
     {
-     "id": 200,
+     "id": 194,
      "pixeles": 195,
      "superficie_ha": 7.8,
-     "z_medio": -8.16,
-     "z_pico": -11.66,
+     "z_medio": -7.56,
+     "z_pico": -11.43,
      "intensidad": "fuerte",
      "centroide": [
       -59.53596,
@@ -1609,83 +1633,71 @@
      ]
     },
     {
-     "id": 172,
-     "pixeles": 188,
-     "superficie_ha": 7.52,
-     "z_medio": -11.3,
-     "z_pico": -13.9,
+     "id": 166,
+     "pixeles": 185,
+     "superficie_ha": 7.4,
+     "z_medio": -11.68,
+     "z_pico": -13.83,
      "intensidad": "fuerte",
      "centroide": [
-      -59.5272,
-      -29.98211
+      -59.5271,
+      -29.98193
      ]
     },
     {
-     "id": 248,
-     "pixeles": 180,
-     "superficie_ha": 7.2,
-     "z_medio": -3.95,
-     "z_pico": -10.73,
+     "id": 288,
+     "pixeles": 181,
+     "superficie_ha": 7.24,
+     "z_medio": -3.65,
+     "z_pico": -4.75,
      "intensidad": "leve",
      "centroide": [
-      -59.58522,
-      -30.00521
+      -59.59795,
+      -30.02773
      ]
     },
     {
-     "id": 226,
-     "pixeles": 178,
-     "superficie_ha": 7.12,
-     "z_medio": -5.43,
-     "z_pico": -9.52,
+     "id": 73,
+     "pixeles": 176,
+     "superficie_ha": 7.04,
+     "z_medio": -5.82,
+     "z_pico": -10.02,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55564,
-      -29.99901
+      -59.54558,
+      -29.94784
      ]
     },
     {
-     "id": 247,
-     "pixeles": 175,
-     "superficie_ha": 7.0,
-     "z_medio": -9.84,
-     "z_pico": -12.18,
+     "id": 182,
+     "pixeles": 176,
+     "superficie_ha": 7.04,
+     "z_medio": -8.12,
+     "z_pico": -14.2,
      "intensidad": "fuerte",
      "centroide": [
-      -59.57532,
-      -30.005
+      -59.53082,
+      -29.98688
      ]
     },
     {
-     "id": 183,
-     "pixeles": 174,
-     "superficie_ha": 6.96,
-     "z_medio": -5.62,
-     "z_pico": -11.01,
+     "id": 270,
+     "pixeles": 166,
+     "superficie_ha": 6.64,
+     "z_medio": -5.23,
+     "z_pico": -11.86,
      "intensidad": "fuerte",
      "centroide": [
-      -59.52359,
-      -29.98598
+      -59.56862,
+      -30.02392
      ]
     },
     {
-     "id": 315,
-     "pixeles": 162,
-     "superficie_ha": 6.48,
-     "z_medio": -3.98,
-     "z_pico": -6.15,
-     "intensidad": "leve",
-     "centroide": [
-      -59.59553,
-      -30.02778
-     ]
-    },
-    {
-     "id": 415,
+     "id": 347,
      "pixeles": 158,
      "superficie_ha": 6.32,
-     "z_medio": -8.38,
-     "z_pico": -12.01,
+     "z_medio": -9.08,
+     "z_pico": -12.95,
      "intensidad": "fuerte",
      "centroide": [
       -59.57994,
@@ -1693,126 +1705,155 @@
      ]
     },
     {
-     "id": 43,
-     "pixeles": 154,
-     "superficie_ha": 6.16,
-     "z_medio": -6.43,
-     "z_pico": -10.99,
+     "id": 150,
+     "pixeles": 155,
+     "superficie_ha": 6.2,
+     "z_medio": -6.06,
+     "z_pico": -10.81,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55252,
-      -29.93887
+      -59.55295,
+      -29.97603
      ]
     },
     {
-     "id": 307,
-     "pixeles": 154,
-     "superficie_ha": 6.16,
-     "z_medio": -7.61,
-     "z_pico": -12.62,
+     "id": 42,
+     "pixeles": 147,
+     "superficie_ha": 5.88,
+     "z_medio": -6.13,
+     "z_pico": -8.82,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55354,
-      -30.02504
+      -59.55251,
+      -29.93889
      ]
     },
     {
-     "id": 344,
-     "pixeles": 151,
-     "superficie_ha": 6.04,
-     "z_medio": -6.51,
-     "z_pico": -12.69,
+     "id": 62,
+     "pixeles": 145,
+     "superficie_ha": 5.8,
+     "z_medio": -8.86,
+     "z_pico": -14.04,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55052,
-      -30.0408
+      -59.50418,
+      -29.9452
      ]
     },
     {
-     "id": 153,
-     "pixeles": 146,
-     "superficie_ha": 5.84,
-     "z_medio": -6.74,
-     "z_pico": -10.54,
+     "id": 191,
+     "pixeles": 144,
+     "superficie_ha": 5.76,
+     "z_medio": -6.93,
+     "z_pico": -11.29,
      "intensidad": "fuerte",
      "centroide": [
-      -59.55297,
-      -29.97608
+      -59.5501,
+      -29.98772
      ]
     },
     {
-     "id": 76,
-     "pixeles": 140,
-     "superficie_ha": 5.6,
-     "z_medio": -5.76,
-     "z_pico": -9.56,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.54559,
-      -29.94773
-     ]
-    },
-    {
-     "id": 193,
-     "pixeles": 138,
-     "superficie_ha": 5.52,
-     "z_medio": -8.38,
-     "z_pico": -14.24,
-     "intensidad": "fuerte",
-     "centroide": [
-      -59.53077,
-      -29.9867
-     ]
-    },
-    {
-     "id": 330,
+     "id": 298,
      "pixeles": 137,
      "superficie_ha": 5.48,
-     "z_medio": -7.72,
-     "z_pico": -10.28,
+     "z_medio": -8.34,
+     "z_pico": -10.13,
      "intensidad": "fuerte",
      "centroide": [
       -59.56916,
       -30.03155
      ]
+    },
+    {
+     "id": 221,
+     "pixeles": 129,
+     "superficie_ha": 5.16,
+     "z_medio": -5.02,
+     "z_pico": -7.89,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.55556,
+      -29.99942
+     ]
+    },
+    {
+     "id": 69,
+     "pixeles": 128,
+     "superficie_ha": 5.12,
+     "z_medio": -11.36,
+     "z_pico": -13.3,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.51246,
+      -29.94761
+     ]
+    },
+    {
+     "id": 214,
+     "pixeles": 127,
+     "superficie_ha": 5.08,
+     "z_medio": -3.64,
+     "z_pico": -4.75,
+     "intensidad": "leve",
+     "centroide": [
+      -59.57405,
+      -29.99637
+     ]
+    },
+    {
+     "id": 207,
+     "pixeles": 123,
+     "superficie_ha": 4.92,
+     "z_medio": -7.11,
+     "z_pico": -10.85,
+     "intensidad": "fuerte",
+     "centroide": [
+      -59.53709,
+      -29.99407
+     ]
     }
    ],
-   "manchas_total": 198,
+   "manchas_total": 163,
    "serie": [
     {
-     "fecha": "2025-10-23",
-     "agua_pct": 0.56,
+     "fecha": "2025-11-04",
+     "agua_pct": 3.23,
      "rara": false
     },
     {
-     "fecha": "2025-11-22",
-     "agua_pct": 0.13,
-     "rara": false
-    },
-    {
-     "fecha": "2025-12-16",
-     "agua_pct": 3.05,
+     "fecha": "2025-11-28",
+     "agua_pct": 8.75,
      "rara": true
     },
     {
-     "fecha": "2026-01-15",
-     "agua_pct": 1.09,
+     "fecha": "2025-12-28",
+     "agua_pct": 4.42,
      "rara": false
     },
     {
-     "fecha": "2026-02-14",
-     "agua_pct": 0.36,
+     "fecha": "2026-01-27",
+     "agua_pct": 3.26,
      "rara": false
     },
     {
-     "fecha": "2026-03-10",
-     "agua_pct": 0.78,
+     "fecha": "2026-02-20",
+     "agua_pct": 0.28,
      "rara": false
     },
     {
-     "fecha": "2026-04-09",
-     "agua_pct": 3.71,
+     "fecha": "2026-03-16",
+     "agua_pct": 4.14,
      "rara": false
+    },
+    {
+     "fecha": "2026-04-15",
+     "agua_pct": 0.01,
+     "rara": false
+    },
+    {
+     "fecha": "2026-05-28",
+     "agua_pct": 11.21,
+     "rara": true
     },
     {
      "fecha": "2026-06-14",
@@ -1820,8 +1861,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-07-03",
-     "agua_pct": 2.5,
+     "fecha": "2026-08-08",
+     "agua_pct": 2.72,
      "rara": false
     },
     {
@@ -1857,19 +1898,19 @@
    "orbita": "descending/68",
    "fecha_actual": "2026-11-13T09:12:39.051615Z",
    "fondo_fechas": [
-    "2025-10-24",
-    "2025-11-11",
+    "2025-10-30",
+    "2025-11-23",
     "2025-12-05",
-    "2025-12-17",
-    "2026-01-04",
-    "2026-01-22",
+    "2025-12-23",
+    "2026-01-10",
+    "2026-01-28",
     "2026-02-09",
     "2026-03-05",
-    "2026-03-17",
+    "2026-03-23",
     "2026-04-04",
     "2026-05-23",
     "2026-07-04",
-    "2026-07-28",
+    "2026-08-09",
     "2026-09-02",
     "2026-10-08"
    ],
@@ -1877,384 +1918,384 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1092497,
-    "agua_hoy_ha": 4152.0,
-    "agua_habitual_ha": 1921.1,
-    "agua_nueva_ha": 303.4,
-    "manchas": 65
+    "pixeles_validos": 1092589,
+    "agua_hoy_ha": 4154.2,
+    "agua_habitual_ha": 1701.0,
+    "agua_nueva_ha": 216.8,
+    "manchas": 38
    },
    "manchas": [
     {
-     "id": 127,
-     "pixeles": 1037,
-     "superficie_ha": 41.48,
-     "z_medio": -5.71,
-     "z_pico": -7.84,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.73736,
-      -27.59567
-     ]
-    },
-    {
-     "id": 126,
-     "pixeles": 929,
-     "superficie_ha": 37.16,
-     "z_medio": -5.5,
-     "z_pico": -10.29,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.74713,
-      -27.59512
-     ]
-    },
-    {
-     "id": 23,
-     "pixeles": 553,
-     "superficie_ha": 22.12,
-     "z_medio": -4.63,
-     "z_pico": -7.01,
+     "id": 1,
+     "pixeles": 1261,
+     "superficie_ha": 50.44,
+     "z_medio": -4.65,
+     "z_pico": -11.38,
      "intensidad": "moderada",
      "centroide": [
-      -56.62605,
-      -27.50169
-     ]
-    },
-    {
-     "id": 8,
-     "pixeles": 499,
-     "superficie_ha": 19.96,
-     "z_medio": -4.97,
-     "z_pico": -7.3,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.62406,
-      -27.49338
-     ]
-    },
-    {
-     "id": 11,
-     "pixeles": 429,
-     "superficie_ha": 17.16,
-     "z_medio": -5.18,
-     "z_pico": -11.61,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.77632,
-      -27.49388
-     ]
-    },
-    {
-     "id": 29,
-     "pixeles": 318,
-     "superficie_ha": 12.72,
-     "z_medio": -5.52,
-     "z_pico": -10.0,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.70288,
-      -27.50652
-     ]
-    },
-    {
-     "id": 106,
-     "pixeles": 219,
-     "superficie_ha": 8.76,
-     "z_medio": -5.92,
-     "z_pico": -11.83,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.71228,
-      -27.57902
-     ]
-    },
-    {
-     "id": 32,
-     "pixeles": 202,
-     "superficie_ha": 8.08,
-     "z_medio": -4.13,
-     "z_pico": -6.09,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.62264,
-      -27.50756
-     ]
-    },
-    {
-     "id": 7,
-     "pixeles": 186,
-     "superficie_ha": 7.44,
-     "z_medio": -4.79,
-     "z_pico": -7.49,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.717,
-      -27.49156
-     ]
-    },
-    {
-     "id": 55,
-     "pixeles": 164,
-     "superficie_ha": 6.56,
-     "z_medio": -5.01,
-     "z_pico": -8.37,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.69572,
-      -27.52427
-     ]
-    },
-    {
-     "id": 68,
-     "pixeles": 131,
-     "superficie_ha": 5.24,
-     "z_medio": -7.57,
-     "z_pico": -12.2,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.73328,
-      -27.54281
-     ]
-    },
-    {
-     "id": 116,
-     "pixeles": 126,
-     "superficie_ha": 5.04,
-     "z_medio": -5.82,
-     "z_pico": -8.67,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.71709,
-      -27.58388
-     ]
-    },
-    {
-     "id": 120,
-     "pixeles": 113,
-     "superficie_ha": 4.52,
-     "z_medio": -5.61,
-     "z_pico": -10.13,
-     "intensidad": "fuerte",
-     "centroide": [
-      -56.77749,
-      -27.58718
+      -56.77253,
+      -27.49394
      ]
     },
     {
      "id": 25,
-     "pixeles": 110,
-     "superficie_ha": 4.4,
-     "z_medio": -3.93,
-     "z_pico": -5.51,
-     "intensidad": "leve",
-     "centroide": [
-      -56.61903,
-      -27.50152
-     ]
-    },
-    {
-     "id": 124,
-     "pixeles": 110,
-     "superficie_ha": 4.4,
-     "z_medio": -4.81,
-     "z_pico": -7.65,
+     "pixeles": 535,
+     "superficie_ha": 21.4,
+     "z_medio": -4.42,
+     "z_pico": -7.13,
      "intensidad": "moderada",
      "centroide": [
-      -56.76981,
-      -27.59039
+      -56.62589,
+      -27.50154
      ]
     },
     {
-     "id": 119,
-     "pixeles": 104,
-     "superficie_ha": 4.16,
-     "z_medio": -6.52,
-     "z_pico": -9.91,
+     "id": 8,
+     "pixeles": 475,
+     "superficie_ha": 19.0,
+     "z_medio": -4.87,
+     "z_pico": -7.28,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.62369,
+      -27.49313
+     ]
+    },
+    {
+     "id": 66,
+     "pixeles": 306,
+     "superficie_ha": 12.24,
+     "z_medio": -5.67,
+     "z_pico": -11.98,
      "intensidad": "fuerte",
      "centroide": [
-      -56.78102,
-      -27.58441
+      -56.7125,
+      -27.57938
      ]
     },
     {
-     "id": 37,
-     "pixeles": 100,
-     "superficie_ha": 4.0,
-     "z_medio": -4.38,
-     "z_pico": -6.77,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.62725,
-      -27.51123
-     ]
-    },
-    {
-     "id": 19,
-     "pixeles": 98,
-     "superficie_ha": 3.92,
-     "z_medio": -3.82,
-     "z_pico": -5.65,
-     "intensidad": "leve",
-     "centroide": [
-      -56.75607,
-      -27.49473
-     ]
-    },
-    {
-     "id": 15,
-     "pixeles": 97,
-     "superficie_ha": 3.88,
-     "z_medio": -4.81,
-     "z_pico": -6.98,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.7682,
-      -27.49451
-     ]
-    },
-    {
-     "id": 35,
-     "pixeles": 88,
-     "superficie_ha": 3.52,
-     "z_medio": -4.77,
-     "z_pico": -6.71,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.70148,
-      -27.5105
-     ]
-    },
-    {
-     "id": 74,
-     "pixeles": 77,
-     "superficie_ha": 3.08,
-     "z_medio": -3.56,
-     "z_pico": -4.35,
-     "intensidad": "leve",
-     "centroide": [
-      -56.68514,
-      -27.5455
-     ]
-    },
-    {
-     "id": 13,
-     "pixeles": 74,
-     "superficie_ha": 2.96,
-     "z_medio": -4.74,
-     "z_pico": -7.47,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.76421,
-      -27.49226
-     ]
-    },
-    {
-     "id": 114,
-     "pixeles": 68,
-     "superficie_ha": 2.72,
-     "z_medio": -5.31,
-     "z_pico": -10.54,
+     "id": 81,
+     "pixeles": 297,
+     "superficie_ha": 11.88,
+     "z_medio": -5.76,
+     "z_pico": -10.95,
      "intensidad": "fuerte",
      "centroide": [
-      -56.75544,
-      -27.58281
+      -56.74842,
+      -27.59696
      ]
     },
     {
-     "id": 17,
-     "pixeles": 66,
-     "superficie_ha": 2.64,
-     "z_medio": -5.4,
-     "z_pico": -8.44,
-     "intensidad": "fuerte",
+     "id": 38,
+     "pixeles": 207,
+     "superficie_ha": 8.28,
+     "z_medio": -4.22,
+     "z_pico": -6.47,
+     "intensidad": "moderada",
      "centroide": [
-      -56.76522,
-      -27.49459
-     ]
-    },
-    {
-     "id": 2,
-     "pixeles": 63,
-     "superficie_ha": 2.52,
-     "z_medio": -3.61,
-     "z_pico": -5.0,
-     "intensidad": "leve",
-     "centroide": [
-      -56.77085,
-      -27.49158
+      -56.62568,
+      -27.51224
      ]
     },
     {
      "id": 30,
-     "pixeles": 62,
-     "superficie_ha": 2.48,
-     "z_medio": -4.21,
-     "z_pico": -5.99,
-     "intensidad": "moderada",
+     "pixeles": 196,
+     "superficie_ha": 7.84,
+     "z_medio": -6.34,
+     "z_pico": -11.46,
+     "intensidad": "fuerte",
      "centroide": [
-      -56.62393,
-      -27.50554
+      -56.70235,
+      -27.50582
      ]
     },
     {
-     "id": 44,
-     "pixeles": 60,
-     "superficie_ha": 2.4,
-     "z_medio": -4.15,
-     "z_pico": -6.15,
+     "id": 31,
+     "pixeles": 192,
+     "superficie_ha": 7.68,
+     "z_medio": -4.43,
+     "z_pico": -5.72,
      "intensidad": "moderada",
      "centroide": [
-      -56.62531,
-      -27.51395
+      -56.623,
+      -27.50736
      ]
     },
     {
      "id": 49,
-     "pixeles": 60,
-     "superficie_ha": 2.4,
-     "z_medio": -3.95,
-     "z_pico": -6.37,
-     "intensidad": "leve",
-     "centroide": [
-      -56.70403,
-      -27.51676
-     ]
-    },
-    {
-     "id": 71,
-     "pixeles": 60,
-     "superficie_ha": 2.4,
-     "z_medio": -4.64,
-     "z_pico": -6.58,
-     "intensidad": "moderada",
-     "centroide": [
-      -56.69983,
-      -27.54386
-     ]
-    },
-    {
-     "id": 75,
-     "pixeles": 60,
-     "superficie_ha": 2.4,
-     "z_medio": -5.38,
-     "z_pico": -8.34,
+     "pixeles": 174,
+     "superficie_ha": 6.96,
+     "z_medio": -5.55,
+     "z_pico": -9.47,
      "intensidad": "fuerte",
      "centroide": [
-      -56.7356,
-      -27.54689
+      -56.73309,
+      -27.54304
+     ]
+    },
+    {
+     "id": 43,
+     "pixeles": 157,
+     "superficie_ha": 6.28,
+     "z_medio": -4.96,
+     "z_pico": -8.8,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.69537,
+      -27.52456
+     ]
+    },
+    {
+     "id": 41,
+     "pixeles": 152,
+     "superficie_ha": 6.08,
+     "z_medio": -4.95,
+     "z_pico": -7.05,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.70107,
+      -27.51455
+     ]
+    },
+    {
+     "id": 6,
+     "pixeles": 141,
+     "superficie_ha": 5.64,
+     "z_medio": -4.98,
+     "z_pico": -7.67,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.71624,
+      -27.49204
+     ]
+    },
+    {
+     "id": 46,
+     "pixeles": 123,
+     "superficie_ha": 4.92,
+     "z_medio": -5.59,
+     "z_pico": -7.82,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.73164,
+      -27.53366
+     ]
+    },
+    {
+     "id": 72,
+     "pixeles": 89,
+     "superficie_ha": 3.56,
+     "z_medio": -5.59,
+     "z_pico": -9.06,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.71717,
+      -27.5839
+     ]
+    },
+    {
+     "id": 70,
+     "pixeles": 76,
+     "superficie_ha": 3.04,
+     "z_medio": -6.65,
+     "z_pico": -10.77,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.75528,
+      -27.58283
+     ]
+    },
+    {
+     "id": 27,
+     "pixeles": 72,
+     "superficie_ha": 2.88,
+     "z_medio": -4.29,
+     "z_pico": -5.86,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.62184,
+      -27.5014
+     ]
+    },
+    {
+     "id": 50,
+     "pixeles": 70,
+     "superficie_ha": 2.8,
+     "z_medio": -5.08,
+     "z_pico": -6.43,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.69978,
+      -27.54378
+     ]
+    },
+    {
+     "id": 48,
+     "pixeles": 67,
+     "superficie_ha": 2.68,
+     "z_medio": -5.88,
+     "z_pico": -8.46,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.69941,
+      -27.54085
+     ]
+    },
+    {
+     "id": 60,
+     "pixeles": 67,
+     "superficie_ha": 2.68,
+     "z_medio": -6.23,
+     "z_pico": -9.58,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.70385,
+      -27.56613
+     ]
+    },
+    {
+     "id": 13,
+     "pixeles": 62,
+     "superficie_ha": 2.48,
+     "z_medio": -5.18,
+     "z_pico": -7.67,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.76417,
+      -27.49219
+     ]
+    },
+    {
+     "id": 17,
+     "pixeles": 50,
+     "superficie_ha": 2.0,
+     "z_medio": -3.81,
+     "z_pico": -5.09,
+     "intensidad": "leve",
+     "centroide": [
+      -56.75707,
+      -27.49467
+     ]
+    },
+    {
+     "id": 58,
+     "pixeles": 49,
+     "superficie_ha": 1.96,
+     "z_medio": -5.18,
+     "z_pico": -8.26,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.70102,
+      -27.56307
+     ]
+    },
+    {
+     "id": 9,
+     "pixeles": 48,
+     "superficie_ha": 1.92,
+     "z_medio": -3.7,
+     "z_pico": -4.72,
+     "intensidad": "leve",
+     "centroide": [
+      -56.76669,
+      -27.49148
+     ]
+    },
+    {
+     "id": 76,
+     "pixeles": 47,
+     "superficie_ha": 1.88,
+     "z_medio": -7.01,
+     "z_pico": -9.98,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.78147,
+      -27.58417
+     ]
+    },
+    {
+     "id": 14,
+     "pixeles": 46,
+     "superficie_ha": 1.84,
+     "z_medio": -4.03,
+     "z_pico": -5.17,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.78148,
+      -27.49265
+     ]
+    },
+    {
+     "id": 45,
+     "pixeles": 44,
+     "superficie_ha": 1.76,
+     "z_medio": -3.67,
+     "z_pico": -4.64,
+     "intensidad": "leve",
+     "centroide": [
+      -56.72389,
+      -27.52659
+     ]
+    },
+    {
+     "id": 82,
+     "pixeles": 42,
+     "superficie_ha": 1.68,
+     "z_medio": -3.97,
+     "z_pico": -7.54,
+     "intensidad": "leve",
+     "centroide": [
+      -56.73943,
+      -27.59623
+     ]
+    },
+    {
+     "id": 22,
+     "pixeles": 41,
+     "superficie_ha": 1.64,
+     "z_medio": -3.65,
+     "z_pico": -4.63,
+     "intensidad": "leve",
+     "centroide": [
+      -56.76819,
+      -27.49835
+     ]
+    },
+    {
+     "id": 52,
+     "pixeles": 40,
+     "superficie_ha": 1.6,
+     "z_medio": -6.41,
+     "z_pico": -8.61,
+     "intensidad": "fuerte",
+     "centroide": [
+      -56.73581,
+      -27.54771
+     ]
+    },
+    {
+     "id": 2,
+     "pixeles": 38,
+     "superficie_ha": 1.52,
+     "z_medio": -4.52,
+     "z_pico": -6.67,
+     "intensidad": "moderada",
+     "centroide": [
+      -56.7742,
+      -27.49101
      ]
     }
    ],
-   "manchas_total": 65,
+   "manchas_total": 38,
    "serie": [
     {
-     "fecha": "2025-10-24",
-     "agua_pct": 0.46,
+     "fecha": "2025-10-30",
+     "agua_pct": 4.01,
      "rara": false
     },
     {
-     "fecha": "2025-11-11",
-     "agua_pct": 4.42,
+     "fecha": "2025-11-23",
+     "agua_pct": 0.66,
      "rara": false
     },
     {
@@ -2263,18 +2304,18 @@
      "rara": false
     },
     {
-     "fecha": "2025-12-17",
-     "agua_pct": 4.72,
+     "fecha": "2025-12-23",
+     "agua_pct": 4.2,
      "rara": false
     },
     {
-     "fecha": "2026-01-04",
-     "agua_pct": 3.21,
+     "fecha": "2026-01-10",
+     "agua_pct": 10.88,
      "rara": false
     },
     {
-     "fecha": "2026-01-22",
-     "agua_pct": 5.83,
+     "fecha": "2026-01-28",
+     "agua_pct": 9.99,
      "rara": false
     },
     {
@@ -2288,8 +2329,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-03-17",
-     "agua_pct": 0.02,
+     "fecha": "2026-03-23",
+     "agua_pct": 0.22,
      "rara": false
     },
     {
@@ -2308,8 +2349,8 @@
      "rara": false
     },
     {
-     "fecha": "2026-07-28",
-     "agua_pct": 10.93,
+     "fecha": "2026-08-09",
+     "agua_pct": 1.72,
      "rara": false
     },
     {
@@ -2320,7 +2361,7 @@
     {
      "fecha": "2026-10-08",
      "agua_pct": 0.36,
-     "rara": true
+     "rara": false
     },
     {
      "fecha": "2026-11-13",
@@ -2345,14 +2386,14 @@
    "orbita": "descending/170",
    "fecha_actual": "2026-11-20T09:05:13.411530Z",
    "fondo_fechas": [
-    "2025-10-25",
-    "2025-11-18",
-    "2025-12-12",
-    "2026-01-05",
-    "2026-01-29",
-    "2026-02-22",
-    "2026-03-18",
-    "2026-04-17",
+    "2025-10-31",
+    "2025-11-24",
+    "2025-12-18",
+    "2026-01-11",
+    "2026-02-04",
+    "2026-02-28",
+    "2026-03-24",
+    "2026-04-23",
     "2026-05-17",
     "2026-05-30",
     "2026-06-23",
@@ -2365,79 +2406,79 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1070038,
-    "agua_hoy_ha": 3513.1,
-    "agua_habitual_ha": 3580.0,
-    "agua_nueva_ha": 6.3,
+    "pixeles_validos": 1070059,
+    "agua_hoy_ha": 3514.9,
+    "agua_habitual_ha": 3542.1,
+    "agua_nueva_ha": 3.0,
     "manchas": 2
    },
    "manchas": [
     {
      "id": 1,
-     "pixeles": 90,
-     "superficie_ha": 3.6,
-     "z_medio": -6.98,
-     "z_pico": -8.4,
+     "pixeles": 46,
+     "superficie_ha": 1.84,
+     "z_medio": -6.68,
+     "z_pico": -8.86,
      "intensidad": "fuerte",
      "centroide": [
-      -57.01071,
-      -29.63243
+      -57.01047,
+      -29.63181
      ]
     },
     {
      "id": 2,
-     "pixeles": 68,
-     "superficie_ha": 2.72,
-     "z_medio": -7.36,
+     "pixeles": 28,
+     "superficie_ha": 1.12,
+     "z_medio": -7.79,
      "z_pico": -9.79,
      "intensidad": "fuerte",
      "centroide": [
-      -57.01218,
-      -29.63575
+      -57.01189,
+      -29.63536
      ]
     }
    ],
    "manchas_total": 2,
    "serie": [
     {
-     "fecha": "2025-10-25",
-     "agua_pct": 0.01,
+     "fecha": "2025-10-31",
+     "agua_pct": 8.37,
+     "rara": false
+    },
+    {
+     "fecha": "2025-11-24",
+     "agua_pct": 8.16,
+     "rara": false
+    },
+    {
+     "fecha": "2025-12-18",
+     "agua_pct": 8.28,
+     "rara": false
+    },
+    {
+     "fecha": "2026-01-11",
+     "agua_pct": 1.46,
      "rara": true
     },
     {
-     "fecha": "2025-11-18",
-     "agua_pct": 8.6,
-     "rara": false
-    },
-    {
-     "fecha": "2025-12-12",
-     "agua_pct": 8.45,
-     "rara": false
-    },
-    {
-     "fecha": "2026-01-05",
-     "agua_pct": 9.02,
-     "rara": false
-    },
-    {
-     "fecha": "2026-01-29",
-     "agua_pct": 8.36,
-     "rara": false
-    },
-    {
-     "fecha": "2026-02-22",
+     "fecha": "2026-02-04",
      "agua_pct": 8.22,
      "rara": false
     },
     {
-     "fecha": "2026-03-18",
-     "agua_pct": 7.95,
+     "fecha": "2026-02-28",
+     "agua_pct": 7.96,
      "rara": false
     },
     {
-     "fecha": "2026-04-17",
-     "agua_pct": 6.89,
-     "rara": true
+     "fecha": "2026-03-24",
+     "agua_pct": 7.59,
+     "rara": false
+    },
+    {
+     "fecha": "2026-04-23",
+     "agua_pct": 8.15,
+     "rara": false
     },
     {
      "fecha": "2026-05-17",
@@ -2497,17 +2538,17 @@
    "orbita": "descending/68",
    "fecha_actual": "2026-11-19T09:13:19.192082Z",
    "fondo_fechas": [
-    "2025-10-24",
-    "2025-11-23",
-    "2025-12-17",
-    "2026-01-10",
+    "2025-10-30",
+    "2025-11-29",
+    "2025-12-23",
+    "2026-01-16",
     "2026-02-09",
     "2026-03-05",
     "2026-03-29",
     "2026-04-22",
-    "2026-05-23",
-    "2026-06-16",
-    "2026-07-10",
+    "2026-05-28",
+    "2026-06-21",
+    "2026-07-16",
     "2026-08-09",
     "2026-09-02",
     "2026-09-26",
@@ -2517,9 +2558,9 @@
    "umbral_db": -18.0,
    "umbral_metodo": "fijo −18 dB (Otsu sin dos modos claros o fuera de −24 a −15 dB)",
    "resumen": {
-    "pixeles_validos": 1073364,
+    "pixeles_validos": 1073368,
     "agua_hoy_ha": 0.8,
-    "agua_habitual_ha": 2.5,
+    "agua_habitual_ha": 2.1,
     "agua_nueva_ha": 0,
     "manchas": 0
    },
@@ -2527,23 +2568,23 @@
    "manchas_total": 0,
    "serie": [
     {
-     "fecha": "2025-10-24",
-     "agua_pct": 0.0,
-     "rara": false
-    },
-    {
-     "fecha": "2025-11-23",
-     "agua_pct": 0.0,
-     "rara": false
-    },
-    {
-     "fecha": "2025-12-17",
+     "fecha": "2025-10-30",
      "agua_pct": 0.01,
      "rara": false
     },
     {
-     "fecha": "2026-01-10",
+     "fecha": "2025-11-29",
      "agua_pct": 0.01,
+     "rara": false
+    },
+    {
+     "fecha": "2025-12-23",
+     "agua_pct": 0.01,
+     "rara": false
+    },
+    {
+     "fecha": "2026-01-16",
+     "agua_pct": 0.0,
      "rara": false
     },
     {
@@ -2567,18 +2608,18 @@
      "rara": false
     },
     {
-     "fecha": "2026-05-23",
-     "agua_pct": 0.02,
+     "fecha": "2026-05-28",
+     "agua_pct": 0.01,
      "rara": false
     },
     {
-     "fecha": "2026-06-16",
-     "agua_pct": 0.02,
+     "fecha": "2026-06-21",
+     "agua_pct": 0.01,
      "rara": false
     },
     {
-     "fecha": "2026-07-10",
-     "agua_pct": 0.02,
+     "fecha": "2026-07-16",
+     "agua_pct": 0.01,
      "rara": false
     },
     {
