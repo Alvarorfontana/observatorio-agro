@@ -59,11 +59,13 @@ def expression(points):
              bandSelectors=_k(['DEM']))
     gem = _f('ImageCollection.mosaic', collection=_f('ImageCollection.load', id=_k(GEM15)))
     dtm = _f('Image.select', input=gem, bandSelectors=_k(['dtm']))
-    # terreno: GEM-15 (15 m) y, donde no hay, GLO-30
-    dem = _f('Image.rename', input=_f('Image.unmask', input=dtm, value=glo), names=_k(['dem']))
-    # 1 si el punto salió de GEM-15, 0 si de GLO-30
-    src = _f('Image.rename', input=_f('Image.unmask', input=_f('Image.gt', image1=_f('Image.mask', image=dtm), image2=_f('Image.constant', value=_k(0))),
-                                      value=_f('Image.constant', value=_k(0))), names=_k(['gem']))
+    # terreno: GEM-15 (15 m) encima de GLO-30; donde GEM-15 no tiene dato queda GLO-30
+    dtm_r = _f('Image.rename', input=_f('Image.toFloat', value=dtm), names=_k(['dem']))
+    glo_r = _f('Image.rename', input=_f('Image.toFloat', value=glo), names=_k(['dem']))
+    dem = _f('ImageCollection.mosaic', collection=_f('ImageCollection.fromImages', images={'arrayValue': {'values': [glo_r, dtm_r]}}))
+    # 1 si el punto salió de GEM-15 (se nota porque la banda 'sobre' existe solo ahí)
+    src = _f('Image.rename', input=_f('Image.add', image1=_f('Image.multiply', image1=dtm, image2=_f('Image.constant', value=_k(0))),
+                                      image2=_f('Image.constant', value=_k(1))), names=_k(['gem']))
     sobre = _f('Image.rename', input=_f('Image.subtract', image1=_f('Image.select', input=gem, bandSelectors=_k(['dsm'])), image2=dtm), names=_k(['sobre']))
     occ = _f('Image.rename', input=_f('Image.unmask', input=_f('Image.select', input=_f('Image.load', id=_k('JRC/GSW1_4/GlobalSurfaceWater')),
                                                                 bandSelectors=_k(['occurrence'])), value=_f('Image.constant', value=_k(0))), names=_k(['occ']))
