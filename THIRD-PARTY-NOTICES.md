@@ -51,3 +51,8 @@ Sentinel-1 GRD (colección COPERNICUS/S1_GRD de Earth Engine): banda VH, 10 m, m
 
 Sentinel-1 RTC (colección `sentinel-1-rtc` de Microsoft Planetary Computer, catálogo STAC público y gratuito, sin clave): banda VV con corrección radiométrica de terreno, 10 m remuestreado a 20 m, una pasada cada 6 a 12 días por órbita. Datos Copernicus de libre uso con la cita de arriba; procesamiento RTC de Microsoft con licencia CC BY 4.0. Se usa en Anegamientos (`scripts/anegamientos.py`).
 EarthAlign (MBZUAI · ADIA Lab · UC San Diego): descripciones y metadatos del dataset liberado; ERA5 de Copernicus (CC-BY). Revisar las licencias por fuente antes de un uso comercial.
+
+## Radiación solar satelital (GOES-19 vía Open-Meteo)
+- Fuente: Open-Meteo Satellite Radiation API, modelo `satellite_radiation_seamless` (NOAA GOES-19 en Sudamérica; respaldo EUMETSAT MSG/SARAH3).
+- Resolución: ~2-5 km; cada 10 min (GOES-19), ~20 min de demora; archivo GOES-19 desde el 7-abr-2025.
+- Licencia: uso no comercial gratuito, atribución «Open-Meteo» (open-meteo.com/en/terms). Estimación satelital, orientativa.

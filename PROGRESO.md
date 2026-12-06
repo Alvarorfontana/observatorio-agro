@@ -99,3 +99,9 @@ Las reglas de trabajo están en `CLAUDE.md`. El detalle de cada versión está e
   Paraguay, Uruguay y Brasil con cifras, organismo y enlace. DOTS no estima: un día sin parte queda sin dato.
 - El informe diario del Control suma la sección «Evacuados · partes oficiales».
 - Pendiente: página /evacuados con mapa y la lista de organismos que no publican; sumar fuentes provinciales directas.
+
+## 2026-12-06 · Radiación solar satelital GOES-19
+- Nuevo `radiacion_goes.py` y ruta `/api/fuentes/radiacion-satelital?lat=&lon=&dias=7`: radiación global diaria (MJ/m²), horas de sol y días nublados, sumando datos horarios de Open-Meteo (GOES-19). Rangos: despejado de verano 25-30 MJ/m², nublado < 10.
+- Probado en vivo (29-nov a 5-dic-2026): Corrientes 24,9 · Pergamino 26,9 · Mato Grosso 24,3 MJ/m² promedio.
+- Pendiente: mostrarlo en la ficha del lote con gráfico y rangos de lectura.
+- GEM-15 (relieve 15 m): probado en la rama `gem15-relieve`; Earth Engine devuelve error interno 500 al cargar el dataset (dic-2026). Queda en espera.

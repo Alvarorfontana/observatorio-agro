@@ -2,8 +2,6 @@
 name: Prueba radiacion GOES-19
 on:
   workflow_dispatch:
-  push:
-    paths: ['radiacion_goes.py', 'tools/prueba_radiacion.py']
 jobs:
   prueba:
     runs-on: ubuntu-latest
