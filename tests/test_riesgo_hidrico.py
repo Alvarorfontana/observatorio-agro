@@ -8,7 +8,7 @@ def test_grid_and_expression():
     pts, dlat, dlon, step = rh.grid_points(POLY)
     assert 100 < len(pts) <= rh.MAX_POINTS and step >= 30
     body = json.dumps(rh.expression(pts[:5]))
-    assert 'COPERNICUS/DEM/GLO30' in body and 'JRC/GSW1_4/GlobalSurfaceWater' in body and 'sampleRegions' in body
+    assert 'gem-15_v1' in body and 'COPERNICUS/DEM/GLO30' in body and 'JRC/GSW1_4/GlobalSurfaceWater' in body and 'sampleRegions' in body
 
 
 def test_classify_and_summary():

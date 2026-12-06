@@ -1,0 +1,25 @@
+# Prueba de GEM-15 (relieve de 15 m) en lotes de Sudamérica. Corre a mano o al tocar el módulo.
+name: Prueba GEM-15
+on:
+  workflow_dispatch:
+  push:
+    branches: [gem15-relieve]
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Probar
+        env:
+          GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }}
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
+        run: python -u tools/prueba_gem15.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prueba-gem15
+          path: data/prueba_gem15.json

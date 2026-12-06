@@ -1,6 +1,9 @@
 """riesgo_hidrico v1.0 — lomas, planos y bajos del lote, y dónde se vio agua, con Google Earth Engine.
 
-Relieve: modelo de elevación Copernicus GLO-30 (30 m). Dentro del lote se ordenan las alturas: el 20 % más bajo es
+Relieve: terreno pelado de GEM-15 (Google, 15 m, imágenes estéreo 2022-2024, experimental) en toda Sudamérica
+hasta los 60° S; donde GEM-15 no tiene dato se usa Copernicus GLO-30 (30 m). GEM-15 también da la altura de lo que
+está parado sobre el suelo (superficie menos terreno: árboles, galpones, montes). Bajo monte denso el terreno de
+GEM-15 es menos preciso, y su altura absoluta puede correrse algunos metros: sirve para comparar dentro del lote. Dentro del lote se ordenan las alturas: el 20 % más bajo es
 "bajo", el 30 % más alto es "loma" y el resto "plano". En llanuras muy chatas una diferencia de pocos decímetros
 decide por dónde corre y dónde se junta el agua, por eso la comparación es dentro del mismo campo.
 Agua observada: JRC Global Surface Water (Landsat, 1984-2021), porcentaje de las observaciones en que cada píxel de
@@ -17,6 +20,7 @@ import vegetation as veg
 CLASSES = [('loma', 'Loma', '#c9a227'), ('plano', 'Plano', '#9ccc65'), ('bajo', 'Bajo', '#4fa3d1'),
            ('anegable', 'Bajo anegable', '#1f5fa8'), ('laguna', 'Laguna o bañado', '#0b2f6b')]
 MAX_POINTS = 1800
+GEM15 = 'projects/climate-and-sustainability/assets/gem-15_v1'
 
 
 def _f(name, **args):
@@ -32,7 +36,7 @@ def grid_points(pts):
     lats = [p[0] for p in pts]; lons = [p[1] for p in pts]
     s, n, w, e = min(lats), max(lats), min(lons), max(lons)
     area = veg.area_ha(pts) * 1e4
-    step_m = max(30.0, math.sqrt(area / MAX_POINTS) * 1.03)
+    step_m = max(15.0, math.sqrt(area / MAX_POINTS) * 1.03)
     dlat = step_m / 111320.0
     dlon = step_m / (111320.0 * math.cos(math.radians((s + n) / 2)))
     out = []
@@ -51,13 +55,22 @@ def expression(points):
     feats = [_f('Feature', geometry=_f('GeometryConstructors.Point', coordinates=_k([lo, la])), metadata=_k({'i': i}))
              for i, (la, lo) in enumerate(points)]
     fc = _f('Collection', features={'arrayValue': {'values': feats}})
-    dem = _f('Image.rename', input=_f('Image.select', input=_f('ImageCollection.mosaic', collection=_f('ImageCollection.load', id=_k('COPERNICUS/DEM/GLO30'))),
-                                       bandSelectors=_k(['DEM'])), names=_k(['dem']))
+    glo = _f('Image.select', input=_f('ImageCollection.mosaic', collection=_f('ImageCollection.load', id=_k('COPERNICUS/DEM/GLO30'))),
+             bandSelectors=_k(['DEM']))
+    gem = _f('ImageCollection.mosaic', collection=_f('ImageCollection.load', id=_k(GEM15)))
+    dtm = _f('Image.select', input=gem, bandSelectors=_k(['dtm']))
+    # terreno: GEM-15 (15 m) y, donde no hay, GLO-30
+    dem = _f('Image.rename', input=_f('Image.unmask', input=dtm, value=glo), names=_k(['dem']))
+    # 1 si el punto salió de GEM-15, 0 si de GLO-30
+    src = _f('Image.rename', input=_f('Image.unmask', input=_f('Image.gt', image1=_f('Image.mask', image=dtm), image2=_f('Image.constant', value=_k(0))),
+                                      value=_f('Image.constant', value=_k(0))), names=_k(['gem']))
+    sobre = _f('Image.rename', input=_f('Image.subtract', image1=_f('Image.select', input=gem, bandSelectors=_k(['dsm'])), image2=dtm), names=_k(['sobre']))
     occ = _f('Image.rename', input=_f('Image.unmask', input=_f('Image.select', input=_f('Image.load', id=_k('JRC/GSW1_4/GlobalSurfaceWater')),
                                                                 bandSelectors=_k(['occurrence'])), value=_f('Image.constant', value=_k(0))), names=_k(['occ']))
     hand = _f('Image.rename', input=_f('Image.select', input=_f('Image.load', id=_k('MERIT/Hydro/v1_0_1')), bandSelectors=_k(['hnd'])), names=_k(['hand']))
     img = _f('Image.addBands', dstImg=_f('Image.addBands', dstImg=dem, srcImg=occ), srcImg=hand)
-    out = _f('Image.sampleRegions', image=img, collection=fc, properties=_k(['i']), scale=_k(30), geometries=_k(False))
+    img = _f('Image.addBands', dstImg=_f('Image.addBands', dstImg=img, srcImg=src), srcImg=sobre)
+    out = _f('Image.sampleRegions', image=img, collection=fc, properties=_k(['i']), scale=_k(15), geometries=_k(False))
     return {'expression': {'result': 'out', 'values': {'out': out}}}
 
 
@@ -133,9 +146,16 @@ def analyze(polygon):
             by[int(p['i'])] = p
     samples = [(la, lo, by.get(i, {}).get('dem'), by.get(i, {}).get('occ'), by.get(i, {}).get('hand')) for i, (la, lo) in enumerate(points)]
     cells, cuts = classify(samples)
+    gem_n = sum(1 for i in range(len(points)) if by.get(i, {}).get('gem'))
+    sobre = sorted(v for v in (by.get(i, {}).get('sobre') for i in range(len(points))) if v is not None)
     data = summarize(cells, area, cuts, [s[4] for s in samples if s[4] is not None], [s[3] for s in samples if s[2] is not None])
     data.update(grid={'cells': [[la, lo, k] for la, lo, k in cells], 'dlat': round(dlat, 7), 'dlon': round(dlon, 7), 'step_m': round(step)},
+                relieve_fuente={'gem15_pct': round(100 * gem_n / (len(points) or 1), 1),
+                                'texto': 'GEM-15 (15 m)' if gem_n >= len(points) * 0.9 else ('GLO-30 (30 m)' if gem_n == 0 else 'GEM-15 y GLO-30'),
+                                'atribucion': 'This dataset is produced by Google (GEM-15, CC-BY 4.0)'},
+                sobre_suelo_m={'mediana': round(sobre[len(sobre) // 2], 1), 'p90': round(sobre[int(len(sobre) * 0.9)], 1),
+                               'pct_mas_de_3m': round(100 * sum(1 for v in sobre if v > 3) / len(sobre), 1)} if sobre else None,
                 area_ha=area, classes=[{'key': k, 'name': n, 'color': col} for k, n, col in CLASSES],
                 method=__doc__.split('\n\n', 1)[1].strip())
     return c.envelope(data, url.replace(proj, '{PROJECT}'), 'riesgo hídrico del lote: lomas, planos y bajos',
-                      'Copernicus GLO-30 · JRC Global Surface Water · MERIT Hydro vía Google Earth Engine')
+                      'GEM-15 (Google, CC-BY 4.0) · Copernicus GLO-30 · JRC Global Surface Water · MERIT Hydro vía Google Earth Engine')
