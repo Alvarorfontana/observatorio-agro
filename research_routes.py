@@ -87,6 +87,20 @@ VEGETATION={
   'pasto-historia':lambda p,a:gpw.history(p),
 }
 
+@research_api.get('/radiacion-satelital')
+def radiacion_satelital():
+    """Radiación solar diaria estimada por satélite (GOES-19) en un punto de Sudamérica, últimos 7 días."""
+    try:
+        import radiacion_goes
+        lat=float(request.args.get('lat','')); lon=float(request.args.get('lon',''))
+        dias=int(request.args.get('dias','7'))
+        if not 1<=dias<=30: raise ValueError('dias fuera de rango (1-30)')
+        return jsonify({'status':'recibido','data':radiacion_goes.consultar(lat,lon,dias)})
+    except ValueError as e:
+        return jsonify({'status':'error','error':str(e)}),400
+    except Exception as e:
+        return jsonify({'status':'sin dato','error':f'{type(e).__name__}: {e}'[:200]}),502
+
 @research_api.get('/pronostico-crecidas')
 def forecast_flood_river():
     """Pronóstico hidrológico modelado, no extensión de inundación del lote.

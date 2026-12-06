@@ -1,0 +1,16 @@
+# Prueba de la radiación satelital GOES-19 (Open-Meteo). Corre a mano o al tocar el módulo.
+name: Prueba radiacion GOES-19
+on:
+  workflow_dispatch:
+  push:
+    paths: ['radiacion_goes.py', 'tools/prueba_radiacion.py']
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install requests && python -u tools/prueba_radiacion.py
