@@ -19,7 +19,7 @@ for nombre, (la, lo) in LOTES.items():
     try:
         r = rh.analyze(cuadro(la, lo))
         d = r.get('data') if isinstance(r, dict) else None
-        res[nombre] = {'error': r.get('note') or r.get('status')} if not d else {
+        res[nombre] = {'error': json.dumps(r, ensure_ascii=False)[:600]} if not d else {
             'fuente': d['relieve_fuente'], 'desnivel_m': d['relief_m'], 'sobre_suelo_m': d['sobre_suelo_m'],
             'puntos': len(d['grid']['cells']), 'paso_m': d['grid']['step_m'], 'lectura': d['reading']}
     except Exception as e:
