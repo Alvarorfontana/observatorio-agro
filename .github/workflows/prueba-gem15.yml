@@ -18,7 +18,7 @@ jobs:
         env:
           GOOGLE_CLOUD_PROJECT: ${{ secrets.GOOGLE_CLOUD_PROJECT }}
           GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.GOOGLE_APPLICATION_CREDENTIALS_JSON }}
-        run: python -u tools/prueba_gem15.py
+        run: python -u tools/diag_gem15.py; python -u tools/prueba_gem15.py
       - uses: actions/upload-artifact@v4
         with:
           name: prueba-gem15
