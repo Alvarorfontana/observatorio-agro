@@ -35,23 +35,20 @@
  "parana-sannicolas": {
   "level": "Atención"
  },
- "uruguay-libres": {
+ "paraguay-humaita": {
   "level": "Atención"
  },
  "parana-sanpedro": {
   "level": "Atención"
  },
- "uruguay-cdeluruguay": {
+ "uruguay-libres": {
   "level": "Atención"
  },
- "parana-ituzaingo": {
+ "uruguay-cdeluruguay": {
   "level": "Atención"
  },
  "parana-zarate": {
   "level": "Atención"
- },
- "paraguay-humaita": {
-  "level": "Normal"
  },
  "iguazu-cataratas": {
   "level": "Normal"
@@ -65,10 +62,13 @@
  "uruguay-colon": {
   "level": "Normal"
  },
- "uruguay-montecaseros": {
+ "parana-ituzaingo": {
   "level": "Normal"
  },
  "parana-eldorado": {
+  "level": "Normal"
+ },
+ "uruguay-montecaseros": {
   "level": "Normal"
  },
  "uruguay-santotome": {
