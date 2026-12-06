@@ -14,6 +14,22 @@ URL = 'https://satellite-api.open-meteo.com/v1/archive'
 FUENTE = 'Open-Meteo Satellite Radiation API (NOAA GOES-19 / EUMETSAT)'
 
 
+def diarios(d):
+    """Horas (W/m² medio de cada hora) → por día: MJ/m² y horas de sol. Un día cuenta si tiene al menos 20 horas."""
+    h = d.get('hourly') or {}
+    por = {}
+    for t, g, dr in zip(h.get('time') or [], h.get('shortwave_radiation') or [], h.get('direct_radiation') or [None] * 10**6):
+        dia = t[:10]
+        x = por.setdefault(dia, [0.0, 0, 0])
+        if g is not None:
+            x[0] += g * 3600 / 1e6; x[1] += 1
+        if dr is not None and dr > 120:
+            x[2] += 1
+    return {'daily': {'time': [k for k, v in sorted(por.items()) if v[1] >= 20],
+                      'shortwave_radiation_sum': [v[0] for k, v in sorted(por.items()) if v[1] >= 20],
+                      'sunshine_duration': [v[2] * 3600 for k, v in sorted(por.items()) if v[1] >= 20]}}
+
+
 def resumir(d):
     """Respuesta de Open-Meteo → días con radiación (MJ/m²) y horas de sol, más una lectura."""
     dd = d.get('daily') or {}
@@ -40,9 +56,9 @@ def consultar(lat, lon, dias=7):
     if not (-60 <= lat <= 15 and -95 <= lon <= -30):
         raise ValueError('Fuera de Sudamérica')
     r = requests.get(URL, params={'latitude': lat, 'longitude': lon, 'models': 'satellite_radiation_seamless',
-                                  'daily': 'shortwave_radiation_sum,sunshine_duration', 'past_days': dias,
+                                  'hourly': 'shortwave_radiation,direct_radiation', 'past_days': dias,
                                   'forecast_days': 1, 'timezone': 'America/Argentina/Buenos_Aires'}, timeout=20)
     r.raise_for_status()
-    out = resumir(r.json())
+    out = resumir(diarios(r.json()))
     out.update(fuente=FUENTE, tipo='estimacion_satelital', lat=lat, lon=lon)
     return out
