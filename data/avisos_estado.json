@@ -5,16 +5,16 @@
  "parana-diamante": {
   "level": "Evacuación"
  },
- "parana-goya": {
-  "level": "Alerta"
- },
  "paraguay-asuncion": {
   "level": "Alerta"
  },
- "parana-esquina": {
+ "parana-goya": {
   "level": "Alerta"
  },
  "parana-reconquista": {
+  "level": "Alerta"
+ },
+ "parana-esquina": {
   "level": "Alerta"
  },
  "parana-lapaz": {
@@ -41,9 +41,6 @@
  "parana-sanpedro": {
   "level": "Atención"
  },
- "uruguay-libres": {
-  "level": "Atención"
- },
  "uruguay-cdeluruguay": {
   "level": "Atención"
  },
@@ -56,13 +53,16 @@
  "paraguay-formosa": {
   "level": "Normal"
  },
- "uruguay-concordia": {
+ "parana-ituzaingo": {
+  "level": "Normal"
+ },
+ "uruguay-libres": {
   "level": "Normal"
  },
  "uruguay-colon": {
   "level": "Normal"
  },
- "parana-ituzaingo": {
+ "uruguay-concordia": {
   "level": "Normal"
  },
  "parana-eldorado": {
