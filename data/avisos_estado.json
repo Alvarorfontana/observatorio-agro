@@ -1,12 +1,12 @@
 {
+ "paraguay-asuncion": {
+  "level": "Evacuación"
+ },
  "parana-santafe": {
   "level": "Evacuación"
  },
  "parana-diamante": {
   "level": "Evacuación"
- },
- "paraguay-asuncion": {
-  "level": "Alerta"
  },
  "parana-goya": {
   "level": "Alerta"
@@ -18,6 +18,9 @@
   "level": "Alerta"
  },
  "parana-lapaz": {
+  "level": "Alerta"
+ },
+ "parana-zarate": {
   "level": "Alerta"
  },
  "parana-bellavista": {
@@ -44,9 +47,6 @@
  "uruguay-cdeluruguay": {
   "level": "Atención"
  },
- "parana-zarate": {
-  "level": "Atención"
- },
  "iguazu-cataratas": {
   "level": "Normal"
  },
@@ -56,16 +56,16 @@
  "parana-ituzaingo": {
   "level": "Normal"
  },
- "uruguay-libres": {
-  "level": "Normal"
- },
- "uruguay-colon": {
+ "parana-eldorado": {
   "level": "Normal"
  },
  "uruguay-concordia": {
   "level": "Normal"
  },
- "parana-eldorado": {
+ "uruguay-libres": {
+  "level": "Normal"
+ },
+ "uruguay-colon": {
   "level": "Normal"
  },
  "uruguay-montecaseros": {
