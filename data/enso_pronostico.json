@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T19:29Z",
+ "actualizado": "2026-12-08T00:46Z",
  "cpc": {
   "estado": "recibido",
   "fuente": "NOAA Climate Prediction Center",
@@ -77,15 +77,20 @@
   "sinopsis": "El Niño continues to strengthen, with a strong-to-very strong El Niño likely through January-March 2027 (remaining greater than a 79% chance)."
  },
  "ccsr_iri": {
-  "estado": "sin dato",
+  "estado": "recibido (texto)",
   "fuente": "CCSR/IRI · Universidad de Columbia",
   "url": "https://forecast.ccsr.columbia.edu/forecasts/enso/forecast",
   "probabilidades": [],
-  "emitido": null,
-  "motivo": "no se encontró la tabla de probabilidades",
+  "emitido": "2026-11",
+  "motivo": "Columbia publica las probabilidades en texto, no en tabla; se guarda el párrafo original.",
+  "resumen": "To generate the CCSR/IRI objective ENSO probability outlook, forecasts from the 26 currently available models (15 dynamical and 11 statistical) in the plume are combined into an equally weighted multi-model average of Niño 3.4 SST anomalies. A Gaussian error distribution is then applied to the ensemble-mean forecast, with its width determined by the expected forecast skill for each season and lead time. Higher skill produces a narrower distribution and greater confidence, while lower skill broadens the range of possible outcomes. Probabilities are calculated for the standard ENSO categories: El Niño (≥ +0.5°C), ENSO-neutral (−0.5°C to +0.5°C), and La Niña (≤ −0.5°C). The latest objective outlook assigns a 100% probability of El Niño from NDJ 2026/27 through MAM 2027, providing exceptionally high confidence that El Niño will persist throughout boreal winter and spring. Thereafter, the pro",
+  "modelos": {
+   "dinamicos": 15,
+   "estadisticos": 11
+  },
   "graficos": {
-   "probabilidades": "https://ensoforecast.iri.columbia.edu/figure3_plot/2026/12",
-   "intensidad": "https://ensoforecast.iri.columbia.edu/strength_plot/2026/12"
+   "probabilidades": "https://ensoforecast.iri.columbia.edu/figure3_plot/2026/11",
+   "intensidad": "https://ensoforecast.iri.columbia.edu/strength_plot/2026/11"
   }
  },
  "mei": {
@@ -93,15 +98,11 @@
   "fuente": "NOAA Physical Sciences Laboratory",
   "url": "https://psl.noaa.gov/enso/mei/data/meiv2.data",
   "ultimo": {
-   "bimestre": "2026-10",
-   "mei": 2.53,
-   "nombre": "SO 2026"
+   "bimestre": "2026-11",
+   "mei": 2.63,
+   "nombre": "ON 2026"
   },
   "serie": [
-   {
-    "bimestre": "2021-11",
-    "mei": -1.39
-   },
    {
     "bimestre": "2021-12",
     "mei": -1.2
@@ -337,6 +338,10 @@
    {
     "bimestre": "2026-10",
     "mei": 2.53
+   },
+   {
+    "bimestre": "2026-11",
+    "mei": 2.63
    }
   ],
   "nota": "MEI.v2: combina temperatura del mar, presión, vientos y nubosidad del Pacífico tropical. Valores de +0,5 o más indican condiciones de El Niño; -0,5 o menos, de La Niña."
