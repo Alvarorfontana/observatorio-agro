@@ -1,8 +1,30 @@
 {
- "actualizado": "2026-12-08T03:50Z",
+ "actualizado": "2026-12-09T01:00Z",
  "fuente": "OPS/PAHO · Monitoreo de Amenazas Naturales (resume partes oficiales de cada país)",
  "nota": "Cifras tal como las informó cada organismo. DOTS no estima evacuados; un día sin parte queda sin dato.",
  "ultimo_por_pais": {
+  "Argentina": {
+   "fecha_informe": "2026-12-08",
+   "pais": "Argentina",
+   "texto": "Argentina (Actualización) El 8 de diciembre del 2026, medios de comunicación, citando el boletín oficial provincial, informaron que 1.695 personas de 592 hogares permanecían evacuadas en la provincia de Chaco, de las cuales 121, pertenecientes a 38 familias, se encontraban alojadas en tres centros de contención provinciales.",
+   "cifras": [
+    {
+     "cantidad": 1695,
+     "unidad": "personas"
+    },
+    {
+     "cantidad": 592,
+     "unidad": "hogares"
+    },
+    {
+     "cantidad": 38,
+     "unidad": "familias"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-8-diciembre-2026"
+  },
   "Brasil": {
    "fecha_informe": "2026-12-03",
    "pais": "Brasil",
@@ -20,35 +42,45 @@
    "organismo": null,
    "fuente": "OPS · Monitoreo de Amenazas Naturales",
    "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-3-diciembre-2026"
-  },
-  "Argentina": {
-   "fecha_informe": "2026-11-18",
+  }
+ },
+ "partes": [
+  {
+   "fecha_informe": "2026-12-08",
    "pais": "Argentina",
-   "texto": "Un total de 2.047 personas de 586 hogares permanecían evacuadas, incluidas 164 personas de 62 familias alojadas en refugios provinciales.",
+   "texto": "Argentina (Actualización) El 8 de diciembre del 2026, medios de comunicación, citando el boletín oficial provincial, informaron que 1.695 personas de 592 hogares permanecían evacuadas en la provincia de Chaco, de las cuales 121, pertenecientes a 38 familias, se encontraban alojadas en tres centros de contención provinciales.",
    "cifras": [
     {
-     "cantidad": 2047,
+     "cantidad": 1695,
      "unidad": "personas"
     },
     {
-     "cantidad": 586,
+     "cantidad": 592,
      "unidad": "hogares"
     },
     {
-     "cantidad": 164,
-     "unidad": "personas"
-    },
-    {
-     "cantidad": 62,
+     "cantidad": 38,
      "unidad": "familias"
     }
    ],
    "organismo": null,
    "fuente": "OPS · Monitoreo de Amenazas Naturales",
-   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-18-noviembre-2026"
-  }
- },
- "partes": [
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-8-diciembre-2026"
+  },
+  {
+   "fecha_informe": "2026-12-08",
+   "pais": "Argentina",
+   "texto": "Sin embargo, 318 personas permanecían evacuadas y recibían asistencia en centros ubicados en los barrios Alto Verde y Colastiné Sur.",
+   "cifras": [
+    {
+     "cantidad": 318,
+     "unidad": "personas"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-8-diciembre-2026"
+  },
   {
    "fecha_informe": "2026-12-03",
    "pais": "Brasil",
@@ -354,6 +386,7 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-08",
   "2026-12-07",
   "2026-12-04",
   "2026-12-03",
@@ -363,7 +396,7 @@
  ],
  "dias_sin_parte": [
   {
-   "fecha": "2026-12-08",
+   "fecha": "2026-12-09",
    "motivo": "HTTP 404"
   },
   {
@@ -372,10 +405,6 @@
   },
   {
    "fecha": "2026-12-05",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-11-29",
    "motivo": "HTTP 404"
   }
  ]
