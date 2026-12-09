@@ -5,22 +5,19 @@
  "parana-santafe": {
   "level": "Evacuación"
  },
- "parana-diamante": {
-  "level": "Evacuación"
- },
  "parana-goya": {
   "level": "Alerta"
  },
- "parana-reconquista": {
+ "parana-diamante": {
   "level": "Alerta"
  },
  "parana-esquina": {
   "level": "Alerta"
  },
- "parana-lapaz": {
+ "parana-reconquista": {
   "level": "Alerta"
  },
- "parana-zarate": {
+ "parana-lapaz": {
   "level": "Alerta"
  },
  "parana-bellavista": {
@@ -44,6 +41,9 @@
  "parana-sanpedro": {
   "level": "Atención"
  },
+ "parana-zarate": {
+  "level": "Atención"
+ },
  "uruguay-cdeluruguay": {
   "level": "Atención"
  },
@@ -62,10 +62,10 @@
  "uruguay-concordia": {
   "level": "Normal"
  },
- "uruguay-libres": {
+ "uruguay-colon": {
   "level": "Normal"
  },
- "uruguay-colon": {
+ "uruguay-libres": {
   "level": "Normal"
  },
  "uruguay-montecaseros": {
