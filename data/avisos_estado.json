@@ -20,6 +20,9 @@
  "parana-lapaz": {
   "level": "Alerta"
  },
+ "iguazu-cataratas": {
+  "level": "Atención"
+ },
  "parana-bellavista": {
   "level": "Atención"
  },
@@ -29,16 +32,13 @@
  "parana-corrientes": {
   "level": "Atención"
  },
- "parana-posadas": {
+ "paraguay-humaita": {
   "level": "Atención"
  },
  "parana-sannicolas": {
   "level": "Atención"
  },
- "paraguay-humaita": {
-  "level": "Atención"
- },
- "parana-zarate": {
+ "paraguay-formosa": {
   "level": "Atención"
  },
  "parana-ituzaingo": {
@@ -47,19 +47,19 @@
  "parana-sanpedro": {
   "level": "Atención"
  },
- "iguazu-cataratas": {
-  "level": "Normal"
+ "parana-zarate": {
+  "level": "Atención"
  },
- "paraguay-formosa": {
+ "parana-posadas": {
   "level": "Normal"
  },
  "parana-eldorado": {
   "level": "Normal"
  },
- "uruguay-cdeluruguay": {
+ "uruguay-concordia": {
   "level": "Normal"
  },
- "uruguay-concordia": {
+ "uruguay-cdeluruguay": {
   "level": "Normal"
  },
  "uruguay-colon": {
