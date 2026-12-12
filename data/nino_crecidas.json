@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-11T23:45+00:00",
+ "updated": "2026-12-12T14:56+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 10,
-  "Atención": 9,
+  "Normal": 9,
+  "Atención": 10,
   "Alerta": 5,
   "Evacuación": 2
  },
@@ -13,7 +13,7 @@
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 6.55
+  "height": 6.86
  },
  "alertas": [
   {
@@ -65,9 +65,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-11T23:45+00:00",
+ "pdf_el": "2026-12-12T14:56+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 11/12/2026 23:45 UTC",
-  "bytes": 6537
+  "subject": "DOTS · El Niño y crecidas · 12/12/2026 14:56 UTC",
+  "bytes": 6538
  }
 }
