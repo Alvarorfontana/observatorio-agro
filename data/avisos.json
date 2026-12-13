@@ -1,6 +1,36 @@
 {
  "items": [
   {
+   "id": "parana-sannicolas",
+   "place": "San Nicolás",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Normal",
+   "up": false,
+   "height": 2.82,
+   "alert": 4.2,
+   "evac": 5,
+   "date": "2026-12-13",
+   "trend_m_day": -0.09,
+   "text": "San Nicolás (río Paraná): el nivel baja de Atención a Normal. Altura 2,82 m el 2026-12-13; alerta 4,20 m, evacuación 5,00 m. Tendencia -0,09 m por día.",
+   "at": "2026-12-13T23:52+00:00"
+  },
+  {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 25.4,
+   "alert": 25,
+   "evac": 28,
+   "date": "2026-12-13",
+   "trend_m_day": 0.71,
+   "text": "Puerto Iguazú · Cataratas (río Iguazú): el nivel sube de Atención a Alerta. Altura 25,40 m el 2026-12-13; alerta 25,00 m, evacuación 28,00 m. Tendencia +0,71 m por día.",
+   "at": "2026-12-13T23:52+00:00"
+  },
+  {
    "id": "parana-posadas",
    "place": "Posadas",
    "river": "Paraná",
@@ -1621,5 +1651,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-12T14:53+00:00"
+ "updated": "2026-12-13T23:52+00:00"
 }
