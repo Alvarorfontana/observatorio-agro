@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14T14:34+00:00",
+ "updated": "2026-12-15T12:51+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 10,
-  "Atención": 8,
-  "Alerta": 6,
+  "Atención": 7,
+  "Alerta": 7,
   "Evacuación": 2
  },
  "peor": {
@@ -13,7 +13,7 @@
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 6.86
+  "height": 7.28
  },
  "alertas": [
   {
@@ -35,8 +35,20 @@
    "level": "Alerta"
   },
   {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "level": "Alerta"
+  },
+  {
    "id": "parana-esquina",
    "place": "Esquina",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-lapaz",
+   "place": "La Paz",
    "river": "Paraná",
    "level": "Alerta"
   },
@@ -47,20 +59,14 @@
    "level": "Alerta"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
-   "level": "Alerta"
-  },
-  {
    "id": "parana-reconquista",
    "place": "Reconquista",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "parana-lapaz",
-   "place": "La Paz",
+   "id": "parana-ituzaingo",
+   "place": "Ituzaingó",
    "river": "Paraná",
    "level": "Alerta"
   }
@@ -71,9 +77,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-14T14:34+00:00",
+ "pdf_el": "2026-12-15T12:51+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 14/12/2026 14:34 UTC",
+  "subject": "DOTS · El Niño y crecidas · 15/12/2026 12:51 UTC",
   "bytes": 6550
  }
 }
