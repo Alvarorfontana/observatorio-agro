@@ -1,6 +1,51 @@
 {
  "items": [
   {
+   "id": "uruguay-santotome",
+   "place": "Santo Tomé",
+   "river": "Uruguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 10.65,
+   "alert": 11.5,
+   "evac": 12.5,
+   "date": "2026-12-16",
+   "trend_m_day": 0.642,
+   "text": "Santo Tomé (río Uruguay): el nivel sube de Normal a Atención. Altura 10,65 m el 2026-12-16; alerta 11,50 m, evacuación 12,50 m. Tendencia +0,64 m por día.",
+   "at": "2026-12-16T18:59+00:00"
+  },
+  {
+   "id": "paraguay-humaita",
+   "place": "Humaitá",
+   "river": "Paraguay",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 6.63,
+   "alert": 6.5,
+   "evac": 7,
+   "date": "2026-12-16",
+   "trend_m_day": 0.133,
+   "text": "Humaitá (río Paraguay): el nivel sube de Atención a Alerta. Altura 6,63 m el 2026-12-16; alerta 6,50 m, evacuación 7,00 m. Tendencia +0,13 m por día.",
+   "at": "2026-12-16T18:59+00:00"
+  },
+  {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 28.4,
+   "alert": 25,
+   "evac": 28,
+   "date": "2026-12-16",
+   "trend_m_day": 1.104,
+   "text": "Puerto Iguazú · Cataratas (río Iguazú): el nivel sube de Alerta a Evacuación. Altura 28,40 m el 2026-12-16; alerta 25,00 m, evacuación 28,00 m. Tendencia +1,10 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-16T18:59+00:00"
+  },
+  {
    "id": "parana-zarate",
    "place": "Zárate",
    "river": "Paraná",
@@ -1756,5 +1801,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-16T07:00+00:00"
+ "updated": "2026-12-16T18:59+00:00"
 }
