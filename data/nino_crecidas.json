@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-16T07:03+00:00",
+ "updated": "2026-12-16T19:00+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 8,
+  "Normal": 7,
   "Atención": 8,
   "Alerta": 7,
-  "Evacuación": 3
+  "Evacuación": 4
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 7.53
+  "height": 7.73
  },
  "alertas": [
   {
@@ -29,15 +29,21 @@
    "level": "Evacuación"
   },
   {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "level": "Evacuación"
+  },
+  {
    "id": "parana-santafe",
    "place": "Santa Fe · Paraná",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
+   "id": "parana-corrientes",
+   "place": "Corrientes",
+   "river": "Paraná",
    "level": "Alerta"
   },
   {
@@ -49,12 +55,6 @@
   {
    "id": "parana-esquina",
    "place": "Esquina",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
-   "id": "parana-corrientes",
-   "place": "Corrientes",
    "river": "Paraná",
    "level": "Alerta"
   },
@@ -75,6 +75,12 @@
    "place": "Reconquista",
    "river": "Paraná",
    "level": "Alerta"
+  },
+  {
+   "id": "paraguay-humaita",
+   "place": "Humaitá",
+   "river": "Paraguay",
+   "level": "Alerta"
   }
  ],
  "enso": {
@@ -83,9 +89,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-15T12:51+00:00",
+ "pdf_el": "2026-12-16T19:00+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 16/12/2026 07:03 UTC",
-  "bytes": 6547
+  "subject": "DOTS · El Niño y crecidas · 16/12/2026 19:00 UTC",
+  "bytes": 6556
  }
 }
