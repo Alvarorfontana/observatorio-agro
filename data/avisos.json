@@ -4,6 +4,66 @@
    "id": "parana-zarate",
    "place": "Zárate",
    "river": "Paraná",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 1.32,
+   "alert": 2,
+   "evac": 2.2,
+   "date": "2026-12-15",
+   "trend_m_day": -0.085,
+   "text": "Zárate (río Paraná): el nivel sube de Normal a Atención. Altura 1,32 m el 2026-12-15; alerta 2,00 m, evacuación 2,20 m. Tendencia -0,09 m por día.",
+   "at": "2026-12-16T07:00+00:00"
+  },
+  {
+   "id": "parana-posadas",
+   "place": "Posadas",
+   "river": "Paraná",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 10.35,
+   "alert": 11,
+   "evac": 12,
+   "date": "2026-12-15",
+   "trend_m_day": -0.016,
+   "text": "Posadas (río Paraná): el nivel sube de Normal a Atención. Altura 10,35 m el 2026-12-15; alerta 11,00 m, evacuación 12,00 m. Tendencia -0,02 m por día.",
+   "at": "2026-12-16T07:00+00:00"
+  },
+  {
+   "id": "parana-corrientes",
+   "place": "Corrientes",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 6.68,
+   "alert": 6.5,
+   "evac": 7,
+   "date": "2026-12-15",
+   "trend_m_day": 0.057,
+   "text": "Corrientes (río Paraná): el nivel sube de Atención a Alerta. Altura 6,68 m el 2026-12-15; alerta 6,50 m, evacuación 7,00 m. Tendencia +0,06 m por día.",
+   "at": "2026-12-16T07:00+00:00"
+  },
+  {
+   "id": "parana-ituzaingo",
+   "place": "Ituzaingó",
+   "river": "Paraná",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 4.35,
+   "alert": 3.5,
+   "evac": 4,
+   "date": "2026-12-15",
+   "trend_m_day": 0.241,
+   "text": "Ituzaingó (río Paraná): el nivel sube de Alerta a Evacuación. Altura 4,35 m el 2026-12-15; alerta 3,50 m, evacuación 4,00 m. Tendencia +0,24 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-16T07:00+00:00"
+  },
+  {
+   "id": "parana-zarate",
+   "place": "Zárate",
+   "river": "Paraná",
    "from": "Atención",
    "to": "Normal",
    "up": false,
@@ -1696,5 +1756,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-15T12:46+00:00"
+ "updated": "2026-12-16T07:00+00:00"
 }
