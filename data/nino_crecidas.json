@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-17T08:38+00:00",
+ "updated": "2026-12-17T16:44+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 7,
-  "Atención": 8,
+  "Normal": 5,
+  "Atención": 9,
   "Alerta": 7,
-  "Evacuación": 4
+  "Evacuación": 5
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 7.73
+  "height": 7.94
  },
  "alertas": [
   {
@@ -35,16 +35,16 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-santafe",
-   "place": "Santa Fe · Paraná",
+   "id": "parana-corrientes",
+   "place": "Corrientes",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "parana-corrientes",
-   "place": "Corrientes",
+   "id": "parana-santafe",
+   "place": "Santa Fe · Paraná",
    "river": "Paraná",
-   "level": "Alerta"
+   "level": "Evacuación"
   },
   {
    "id": "parana-goya",
@@ -55,6 +55,18 @@
   {
    "id": "parana-esquina",
    "place": "Esquina",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "paraguay-humaita",
+   "place": "Humaitá",
+   "river": "Paraguay",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-reconquista",
+   "place": "Reconquista",
    "river": "Paraná",
    "level": "Alerta"
   },
@@ -71,15 +83,9 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-reconquista",
-   "place": "Reconquista",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
-   "id": "paraguay-humaita",
-   "place": "Humaitá",
-   "river": "Paraguay",
+   "id": "uruguay-santotome",
+   "place": "Santo Tomé",
+   "river": "Uruguay",
    "level": "Alerta"
   }
  ],
@@ -91,7 +97,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-17T08:38+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 17/12/2026 08:38 UTC",
-  "bytes": 6546
+  "subject": "DOTS · El Niño y crecidas · 17/12/2026 16:44 UTC",
+  "bytes": 6544
  }
 }
