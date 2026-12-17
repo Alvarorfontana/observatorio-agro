@@ -32,13 +32,13 @@
  "parana-diamante": {
   "level": "Alerta"
  },
+ "paraguay-formosa": {
+  "level": "Alerta"
+ },
  "uruguay-santotome": {
   "level": "Alerta"
  },
  "parana-bellavista": {
-  "level": "Atención"
- },
- "paraguay-formosa": {
   "level": "Atención"
  },
  "parana-rosario": {

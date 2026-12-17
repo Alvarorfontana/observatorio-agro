@@ -1,6 +1,21 @@
 {
  "items": [
   {
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 7.94,
+   "alert": 7.8,
+   "evac": 8.3,
+   "date": "2026-12-17",
+   "trend_m_day": 0.198,
+   "text": "Formosa · Alberdi (río Paraguay): el nivel sube de Atención a Alerta. Altura 7,94 m el 2026-12-17; alerta 7,80 m, evacuación 8,30 m. Tendencia +0,20 m por día.",
+   "at": "2026-12-17T22:12+00:00"
+  },
+  {
    "id": "uruguay-cdeluruguay",
    "place": "Concepción del Uruguay",
    "river": "Uruguay",
@@ -1861,5 +1876,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-17T16:40+00:00"
+ "updated": "2026-12-17T22:12+00:00"
 }
