@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-16T22:24Z",
+ "actualizado": "2026-12-17T19:24Z",
  "fuente": "OPS/PAHO · Monitoreo de Amenazas Naturales (resume partes oficiales de cada país)",
  "nota": "Cifras tal como las informó cada organismo. DOTS no estima evacuados; un día sin parte queda sin dato.",
  "ultimo_por_pais": {
@@ -386,11 +386,15 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-11",
   "2026-12-09",
-  "2026-12-08",
-  "2026-12-07"
+  "2026-12-08"
  ],
  "dias_sin_parte": [
+  {
+   "fecha": "2026-12-17",
+   "motivo": "HTTP 404"
+  },
   {
    "fecha": "2026-12-16",
    "motivo": "HTTP 404"
@@ -409,10 +413,6 @@
   },
   {
    "fecha": "2026-12-12",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-12-11",
    "motivo": "HTTP 404"
   },
   {
