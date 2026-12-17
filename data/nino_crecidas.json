@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-17T16:44+00:00",
+ "updated": "2026-12-17T22:17+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 5,
-  "Atención": 9,
-  "Alerta": 7,
+  "Atención": 8,
+  "Alerta": 8,
   "Evacuación": 5
  },
  "peor": {
@@ -83,6 +83,12 @@
    "level": "Alerta"
   },
   {
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
+   "level": "Alerta"
+  },
+  {
    "id": "uruguay-santotome",
    "place": "Santo Tomé",
    "river": "Uruguay",
@@ -97,7 +103,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-17T08:38+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 17/12/2026 16:44 UTC",
+  "subject": "DOTS · El Niño y crecidas · 17/12/2026 22:17 UTC",
   "bytes": 6544
  }
 }
