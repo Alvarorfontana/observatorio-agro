@@ -17,40 +17,40 @@
  "parana-goya": {
   "level": "Alerta"
  },
- "parana-esquina": {
-  "level": "Alerta"
- },
  "paraguay-humaita": {
-  "level": "Alerta"
- },
- "parana-reconquista": {
-  "level": "Alerta"
- },
- "parana-lapaz": {
-  "level": "Alerta"
- },
- "parana-diamante": {
   "level": "Alerta"
  },
  "paraguay-formosa": {
   "level": "Alerta"
  },
- "uruguay-santotome": {
+ "parana-esquina": {
+  "level": "Alerta"
+ },
+ "parana-lapaz": {
   "level": "Alerta"
  },
  "parana-bellavista": {
+  "level": "Alerta"
+ },
+ "parana-reconquista": {
+  "level": "Alerta"
+ },
+ "parana-diamante": {
+  "level": "Alerta"
+ },
+ "uruguay-santotome": {
+  "level": "Alerta"
+ },
+ "uruguay-libres": {
+  "level": "Atención"
+ },
+ "parana-eldorado": {
   "level": "Atención"
  },
  "parana-rosario": {
   "level": "Atención"
  },
- "parana-posadas": {
-  "level": "Atención"
- },
  "parana-sannicolas": {
-  "level": "Atención"
- },
- "uruguay-libres": {
   "level": "Atención"
  },
  "parana-sanpedro": {
@@ -62,7 +62,7 @@
  "parana-zarate": {
   "level": "Atención"
  },
- "parana-eldorado": {
+ "parana-posadas": {
   "level": "Normal"
  },
  "uruguay-concordia": {

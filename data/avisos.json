@@ -1,6 +1,51 @@
 {
  "items": [
   {
+   "id": "parana-posadas",
+   "place": "Posadas",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Normal",
+   "up": false,
+   "height": 9.8,
+   "alert": 11,
+   "evac": 12,
+   "date": "2026-12-18",
+   "trend_m_day": 0.008,
+   "text": "Posadas (río Paraná): el nivel baja de Atención a Normal. Altura 9,80 m el 2026-12-18; alerta 11,00 m, evacuación 12,00 m. Tendencia +0,01 m por día.",
+   "at": "2026-12-18T16:20+00:00"
+  },
+  {
+   "id": "parana-eldorado",
+   "place": "Eldorado",
+   "river": "Paraná",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 22.48,
+   "alert": 23,
+   "evac": 25,
+   "date": "2026-12-18",
+   "trend_m_day": 0.886,
+   "text": "Eldorado (río Paraná): el nivel sube de Normal a Atención. Altura 22,48 m el 2026-12-18; alerta 23,00 m, evacuación 25,00 m. Tendencia +0,89 m por día.",
+   "at": "2026-12-18T16:20+00:00"
+  },
+  {
+   "id": "parana-bellavista",
+   "place": "Bella Vista",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 6.2,
+   "alert": 6,
+   "evac": 6.4,
+   "date": "2026-12-18",
+   "trend_m_day": 0.036,
+   "text": "Bella Vista (río Paraná): el nivel sube de Atención a Alerta. Altura 6,20 m el 2026-12-18; alerta 6,00 m, evacuación 6,40 m. Tendencia +0,04 m por día.",
+   "at": "2026-12-18T16:20+00:00"
+  },
+  {
    "id": "paraguay-formosa",
    "place": "Formosa · Alberdi",
    "river": "Paraguay",
@@ -1876,5 +1921,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-17T22:12+00:00"
+ "updated": "2026-12-18T16:20+00:00"
 }
