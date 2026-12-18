@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-18T08:30+00:00",
+ "updated": "2026-12-18T16:23+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 5,
-  "Atención": 8,
-  "Alerta": 8,
+  "Atención": 7,
+  "Alerta": 9,
   "Evacuación": 5
  },
  "peor": {
@@ -13,7 +13,7 @@
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 7.94
+  "height": 8.09
  },
  "alertas": [
   {
@@ -53,20 +53,20 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-esquina",
-   "place": "Esquina",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
    "id": "paraguay-humaita",
    "place": "Humaitá",
    "river": "Paraguay",
    "level": "Alerta"
   },
   {
-   "id": "parana-reconquista",
-   "place": "Reconquista",
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-esquina",
+   "place": "Esquina",
    "river": "Paraná",
    "level": "Alerta"
   },
@@ -77,15 +77,21 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-diamante",
-   "place": "Diamante",
+   "id": "parana-bellavista",
+   "place": "Bella Vista",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "paraguay-formosa",
-   "place": "Formosa · Alberdi",
-   "river": "Paraguay",
+   "id": "parana-reconquista",
+   "place": "Reconquista",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-diamante",
+   "place": "Diamante",
+   "river": "Paraná",
    "level": "Alerta"
   },
   {
@@ -103,7 +109,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-18T08:30+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 18/12/2026 08:30 UTC",
-  "bytes": 6544
+  "subject": "DOTS · El Niño y crecidas · 18/12/2026 16:23 UTC",
+  "bytes": 6543
  }
 }
