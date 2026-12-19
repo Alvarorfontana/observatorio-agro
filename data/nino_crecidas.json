@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-19T14:23+00:00",
+ "updated": "2026-12-19T19:53+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 5,
-  "Atención": 7,
-  "Alerta": 9,
-  "Evacuación": 5
+  "Normal": 2,
+  "Atención": 10,
+  "Alerta": 7,
+  "Evacuación": 7
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 8.09
+  "height": 8.39
  },
  "alertas": [
   {
@@ -41,9 +41,21 @@
    "level": "Evacuación"
   },
   {
+   "id": "paraguay-humaita",
+   "place": "Humaitá",
+   "river": "Paraguay",
+   "level": "Evacuación"
+  },
+  {
    "id": "parana-santafe",
    "place": "Santa Fe · Paraná",
    "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
    "level": "Evacuación"
   },
   {
@@ -53,27 +65,9 @@
    "level": "Alerta"
   },
   {
-   "id": "paraguay-humaita",
-   "place": "Humaitá",
-   "river": "Paraguay",
-   "level": "Alerta"
-  },
-  {
-   "id": "paraguay-formosa",
-   "place": "Formosa · Alberdi",
-   "river": "Paraguay",
-   "level": "Alerta"
-  },
-  {
-   "id": "parana-esquina",
-   "place": "Esquina",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
-   "id": "parana-lapaz",
-   "place": "La Paz",
-   "river": "Paraná",
+   "id": "uruguay-libres",
+   "place": "Paso de los Libres",
+   "river": "Uruguay",
    "level": "Alerta"
   },
   {
@@ -89,15 +83,21 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-diamante",
-   "place": "Diamante",
+   "id": "parana-esquina",
+   "place": "Esquina",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "uruguay-santotome",
-   "place": "Santo Tomé",
-   "river": "Uruguay",
+   "id": "parana-lapaz",
+   "place": "La Paz",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-diamante",
+   "place": "Diamante",
+   "river": "Paraná",
    "level": "Alerta"
   }
  ],
@@ -109,7 +109,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-19T08:10+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 19/12/2026 14:23 UTC",
-  "bytes": 6543
+  "subject": "DOTS · El Niño y crecidas · 19/12/2026 19:53 UTC",
+  "bytes": 6549
  }
 }
