@@ -1,6 +1,111 @@
 {
  "items": [
   {
+   "id": "uruguay-colon",
+   "place": "Colón",
+   "river": "Uruguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 5.2,
+   "alert": 7.1,
+   "evac": 7.9,
+   "date": "2026-12-19",
+   "trend_m_day": 0.242,
+   "text": "Colón (río Uruguay): el nivel sube de Normal a Atención. Altura 5,20 m el 2026-12-19; alerta 7,10 m, evacuación 7,90 m. Tendencia +0,24 m por día.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "uruguay-montecaseros",
+   "place": "Monte Caseros",
+   "river": "Uruguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 5.75,
+   "alert": 7.5,
+   "evac": 8.5,
+   "date": "2026-12-19",
+   "trend_m_day": 0.47,
+   "text": "Monte Caseros (río Uruguay): el nivel sube de Normal a Atención. Altura 5,75 m el 2026-12-19; alerta 7,50 m, evacuación 8,50 m. Tendencia +0,47 m por día.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "uruguay-concordia",
+   "place": "Concordia · Salto",
+   "river": "Uruguay",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 9.52,
+   "alert": 11,
+   "evac": 12.5,
+   "date": "2026-12-19",
+   "trend_m_day": 0.493,
+   "text": "Concordia · Salto (río Uruguay): el nivel sube de Normal a Atención. Altura 9,52 m el 2026-12-19; alerta 11,00 m, evacuación 12,50 m. Tendencia +0,49 m por día.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "uruguay-santotome",
+   "place": "Santo Tomé",
+   "river": "Uruguay",
+   "from": "Alerta",
+   "to": "Atención",
+   "up": false,
+   "height": 10.4,
+   "alert": 11.5,
+   "evac": 12.5,
+   "date": "2026-12-19",
+   "trend_m_day": 1.186,
+   "text": "Santo Tomé (río Uruguay): el nivel baja de Alerta a Atención. Altura 10,40 m el 2026-12-19; alerta 11,50 m, evacuación 12,50 m. Tendencia +1,19 m por día.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "uruguay-libres",
+   "place": "Paso de los Libres",
+   "river": "Uruguay",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 7.96,
+   "alert": 7.5,
+   "evac": 8.5,
+   "date": "2026-12-19",
+   "trend_m_day": 0.705,
+   "text": "Paso de los Libres (río Uruguay): el nivel sube de Atención a Alerta. Altura 7,96 m el 2026-12-19; alerta 7,50 m, evacuación 8,50 m. Tendencia +0,70 m por día.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 8.56,
+   "alert": 7.8,
+   "evac": 8.3,
+   "date": "2026-12-19",
+   "trend_m_day": 0.234,
+   "text": "Formosa · Alberdi (río Paraguay): el nivel sube de Alerta a Evacuación. Altura 8,56 m el 2026-12-19; alerta 7,80 m, evacuación 8,30 m. Tendencia +0,23 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
+   "id": "paraguay-humaita",
+   "place": "Humaitá",
+   "river": "Paraguay",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 7.31,
+   "alert": 6.5,
+   "evac": 7,
+   "date": "2026-12-19",
+   "trend_m_day": 0.203,
+   "text": "Humaitá (río Paraguay): el nivel sube de Alerta a Evacuación. Altura 7,31 m el 2026-12-19; alerta 6,50 m, evacuación 7,00 m. Tendencia +0,20 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-19T18:31+00:00"
+  },
+  {
    "id": "parana-posadas",
    "place": "Posadas",
    "river": "Paraná",
@@ -1921,5 +2026,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-18T16:20+00:00"
+ "updated": "2026-12-19T18:31+00:00"
 }
