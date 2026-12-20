@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-20T12:40+00:00",
+ "updated": "2026-12-20T18:39+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 2,
-  "Atención": 10,
+  "Atención": 9,
   "Alerta": 7,
-  "Evacuación": 7
+  "Evacuación": 8
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 8.39
+  "height": 8.66
  },
  "alertas": [
   {
@@ -47,15 +47,21 @@
    "level": "Evacuación"
   },
   {
+   "id": "paraguay-formosa",
+   "place": "Formosa · Alberdi",
+   "river": "Paraguay",
+   "level": "Evacuación"
+  },
+  {
    "id": "parana-santafe",
    "place": "Santa Fe · Paraná",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "paraguay-formosa",
-   "place": "Formosa · Alberdi",
-   "river": "Paraguay",
+   "id": "parana-reconquista",
+   "place": "Reconquista",
+   "river": "Paraná",
    "level": "Evacuación"
   },
   {
@@ -77,26 +83,26 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-reconquista",
-   "place": "Reconquista",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
    "id": "parana-esquina",
    "place": "Esquina",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "parana-lapaz",
-   "place": "La Paz",
+   "id": "parana-diamante",
+   "place": "Diamante",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "parana-diamante",
-   "place": "Diamante",
+   "id": "parana-eldorado",
+   "place": "Eldorado",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-lapaz",
+   "place": "La Paz",
    "river": "Paraná",
    "level": "Alerta"
   }
@@ -109,7 +115,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-20T12:40+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 20/12/2026 12:40 UTC",
-  "bytes": 6559
+  "subject": "DOTS · El Niño y crecidas · 20/12/2026 18:39 UTC",
+  "bytes": 6555
  }
 }
