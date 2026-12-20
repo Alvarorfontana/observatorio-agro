@@ -1,6 +1,36 @@
 {
  "items": [
   {
+   "id": "parana-eldorado",
+   "place": "Eldorado",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 23.6,
+   "alert": 23,
+   "evac": 25,
+   "date": "2026-12-20",
+   "trend_m_day": 0.842,
+   "text": "Eldorado (río Paraná): el nivel sube de Atención a Alerta. Altura 23,60 m el 2026-12-20; alerta 23,00 m, evacuación 25,00 m. Tendencia +0,84 m por día.",
+   "at": "2026-12-20T18:33+00:00"
+  },
+  {
+   "id": "parana-reconquista",
+   "place": "Reconquista",
+   "river": "Paraná",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 5.34,
+   "alert": 5.1,
+   "evac": 5.3,
+   "date": "2026-12-20",
+   "trend_m_day": 0.017,
+   "text": "Reconquista (río Paraná): el nivel sube de Alerta a Evacuación. Altura 5,34 m el 2026-12-20; alerta 5,10 m, evacuación 5,30 m. Tendencia +0,02 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-20T18:33+00:00"
+  },
+  {
    "id": "uruguay-colon",
    "place": "Colón",
    "river": "Uruguay",
@@ -2026,5 +2056,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-19T18:31+00:00"
+ "updated": "2026-12-20T18:33+00:00"
 }
