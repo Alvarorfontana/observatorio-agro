@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-21T05:56+00:00",
+ "updated": "2026-12-21T15:51+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 2,
-  "Atención": 9,
-  "Alerta": 7,
-  "Evacuación": 8
+  "Normal": 4,
+  "Atención": 7,
+  "Alerta": 6,
+  "Evacuación": 9
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 8.66
+  "height": 8.83
  },
  "alertas": [
   {
@@ -59,6 +59,12 @@
    "level": "Evacuación"
   },
   {
+   "id": "parana-bellavista",
+   "place": "Bella Vista",
+   "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
    "id": "parana-reconquista",
    "place": "Reconquista",
    "river": "Paraná",
@@ -77,26 +83,20 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-bellavista",
-   "place": "Bella Vista",
-   "river": "Paraná",
-   "level": "Alerta"
-  },
-  {
    "id": "parana-esquina",
    "place": "Esquina",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "parana-diamante",
-   "place": "Diamante",
+   "id": "parana-eldorado",
+   "place": "Eldorado",
    "river": "Paraná",
    "level": "Alerta"
   },
   {
-   "id": "parana-eldorado",
-   "place": "Eldorado",
+   "id": "parana-diamante",
+   "place": "Diamante",
    "river": "Paraná",
    "level": "Alerta"
   },
@@ -113,9 +113,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-20T12:40+00:00",
+ "pdf_el": "2026-12-21T15:51+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 21/12/2026 05:56 UTC",
-  "bytes": 6573
+  "subject": "DOTS · El Niño y crecidas · 21/12/2026 15:51 UTC",
+  "bytes": 6582
  }
 }
