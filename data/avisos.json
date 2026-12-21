@@ -1,6 +1,51 @@
 {
  "items": [
   {
+   "id": "parana-zarate",
+   "place": "Zárate",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Normal",
+   "up": false,
+   "height": 0.61,
+   "alert": 2,
+   "evac": 2.2,
+   "date": "2026-12-21",
+   "trend_m_day": -0.047,
+   "text": "Zárate (río Paraná): el nivel baja de Atención a Normal. Altura 0,61 m el 2026-12-21; alerta 2,00 m, evacuación 2,20 m. Tendencia -0,05 m por día.",
+   "at": "2026-12-21T15:40+00:00"
+  },
+  {
+   "id": "uruguay-santotome",
+   "place": "Santo Tomé",
+   "river": "Uruguay",
+   "from": "Atención",
+   "to": "Normal",
+   "up": false,
+   "height": 8.22,
+   "alert": 11.5,
+   "evac": 12.5,
+   "date": "2026-12-21",
+   "trend_m_day": 0.373,
+   "text": "Santo Tomé (río Uruguay): el nivel baja de Atención a Normal. Altura 8,22 m el 2026-12-21; alerta 11,50 m, evacuación 12,50 m. Tendencia +0,37 m por día.",
+   "at": "2026-12-21T15:40+00:00"
+  },
+  {
+   "id": "parana-bellavista",
+   "place": "Bella Vista",
+   "river": "Paraná",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 6.41,
+   "alert": 6,
+   "evac": 6.4,
+   "date": "2026-12-21",
+   "trend_m_day": 0.078,
+   "text": "Bella Vista (río Paraná): el nivel sube de Alerta a Evacuación. Altura 6,41 m el 2026-12-21; alerta 6,00 m, evacuación 6,40 m. Tendencia +0,08 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-21T15:40+00:00"
+  },
+  {
    "id": "parana-eldorado",
    "place": "Eldorado",
    "river": "Paraná",
@@ -2056,5 +2101,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-20T18:33+00:00"
+ "updated": "2026-12-21T15:40+00:00"
 }
