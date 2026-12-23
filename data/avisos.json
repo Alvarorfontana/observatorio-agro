@@ -1,6 +1,36 @@
 {
  "items": [
   {
+   "id": "parana-posadas",
+   "place": "Posadas",
+   "river": "Paraná",
+   "from": "Normal",
+   "to": "Atención",
+   "up": true,
+   "height": 10.05,
+   "alert": 11,
+   "evac": 12,
+   "date": "2026-12-23",
+   "trend_m_day": -0.027,
+   "text": "Posadas (río Paraná): el nivel sube de Normal a Atención. Altura 10,05 m el 2026-12-23; alerta 11,00 m, evacuación 12,00 m. Tendencia -0,03 m por día.",
+   "at": "2026-12-23T19:05+00:00"
+  },
+  {
+   "id": "parana-diamante",
+   "place": "Diamante",
+   "river": "Paraná",
+   "from": "Alerta",
+   "to": "Evacuación",
+   "up": true,
+   "height": 5.61,
+   "alert": 5.3,
+   "evac": 5.5,
+   "date": "2026-12-23",
+   "trend_m_day": 0.016,
+   "text": "Diamante (río Paraná): el nivel sube de Alerta a Evacuación. Altura 5,61 m el 2026-12-23; alerta 5,30 m, evacuación 5,50 m. Tendencia +0,02 m por día. Seguir las indicaciones de Defensa Civil.",
+   "at": "2026-12-23T19:05+00:00"
+  },
+  {
    "id": "parana-goya",
    "place": "Goya",
    "river": "Paraná",
@@ -2116,5 +2146,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-22T15:56+00:00"
+ "updated": "2026-12-23T19:05+00:00"
 }
