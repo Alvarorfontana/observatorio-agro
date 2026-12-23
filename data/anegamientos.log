@@ -1,29 +1,31 @@
 Zona Corrientes (capital)…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1089134, 'agua_hoy_ha': 3150.5, 'agua_habitual_ha': 442.8, 'agua_nueva_ha': 318.2, 'manchas': 94}
+  ok: {'pixeles_validos': 1089197, 'agua_hoy_ha': 3150.4, 'agua_habitual_ha': 1272.6, 'agua_nueva_ha': 111.2, 'manchas': 47}
 Zona Santa Lucía…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1015731, 'agua_hoy_ha': 1207.0, 'agua_habitual_ha': 1142.2, 'agua_nueva_ha': 11.0, 'manchas': 3}
+  ok: {'pixeles_validos': 1015731, 'agua_hoy_ha': 1313.6, 'agua_habitual_ha': 1142.2, 'agua_nueva_ha': 12.8, 'manchas': 5}
 Zona Bella Vista…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1078723, 'agua_hoy_ha': 2119.4, 'agua_habitual_ha': 315.0, 'agua_nueva_ha': 263.9, 'manchas': 64}
+  ok: {'pixeles_validos': 1078731, 'agua_hoy_ha': 2119.2, 'agua_habitual_ha': 472.8, 'agua_nueva_ha': 210.9, 'manchas': 44}
 Zona Goya…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1071470, 'agua_hoy_ha': 3366.8, 'agua_habitual_ha': 891.8, 'agua_nueva_ha': 539.6, 'manchas': 68}
+  ok: {'pixeles_validos': 1071525, 'agua_hoy_ha': 3367.0, 'agua_habitual_ha': 2381.0, 'agua_nueva_ha': 137.2, 'manchas': 48}
 Zona Esquina…
-  cobertura insuficiente: la última pasada cubre el 46% del recuadro (mínimo 60%)
+/home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
+  ok: {'pixeles_validos': 1048123, 'agua_hoy_ha': 1430.2, 'agua_habitual_ha': 209.2, 'agua_nueva_ha': 40.6, 'manchas': 21}
 Zona Ituzaingó…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1092639, 'agua_hoy_ha': 5217.6, 'agua_habitual_ha': 3447.4, 'agua_nueva_ha': 268.6, 'manchas': 19}
+  ok: {'pixeles_validos': 1092628, 'agua_hoy_ha': 1265.8, 'agua_habitual_ha': 736.4, 'agua_nueva_ha': 120.3, 'manchas': 43}
 Zona Paso de los Libres…
 /home/runner/work/observatorio-agro/observatorio-agro/scripts/anegamientos.py:231: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   g = stransform(a_wgs_xy, shape(geom)).simplify(0.0002, preserve_topology=True)
-  ok: {'pixeles_validos': 1070044, 'agua_hoy_ha': 2231.0, 'agua_habitual_ha': 3575.2, 'agua_nueva_ha': 12.9, 'manchas': 6}
+  ok: {'pixeles_validos': 1069887, 'agua_hoy_ha': 4150.1, 'agua_habitual_ha': 3200.8, 'agua_nueva_ha': 1293.2, 'manchas': 98}
 Zona Mercedes…
-  ok: {'pixeles_validos': 1073395, 'agua_hoy_ha': 0.1, 'agua_habitual_ha': 2.9, 'agua_nueva_ha': 0, 'manchas': 0}
-Listo: 7/8 zonas, 118 manchas en el mapa.
+  ok: {'pixeles_validos': 1073395, 'agua_hoy_ha': 4.3, 'agua_habitual_ha': 2.9, 'agua_nueva_ha': 0, 'manchas': 0}
+Listo: 8/8 zonas, 176 manchas en el mapa.
