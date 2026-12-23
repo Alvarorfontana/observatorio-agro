@@ -1,8 +1,22 @@
 {
- "actualizado": "2026-12-22T20:35Z",
+ "actualizado": "2026-12-23T20:15Z",
  "fuente": "OPS/PAHO · Monitoreo de Amenazas Naturales (resume partes oficiales de cada país)",
  "nota": "Cifras tal como las informó cada organismo. DOTS no estima evacuados; un día sin parte queda sin dato.",
  "ultimo_por_pais": {
+  "Paraguay": {
+   "fecha_informe": "2026-12-18",
+   "pais": "Paraguay",
+   "texto": "En el municipio de Nanawa, aproximadamente el 95% de sus 6.000 habitantes fueron evacuados debido a las inundaciones, trasladándose algunas familias a José Falcón y otras a Clorinda, Argentina.",
+   "cifras": [
+    {
+     "cantidad": 6000,
+     "unidad": "habitantes"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-18-diciembre-2026"
+  },
   "Argentina": {
    "fecha_informe": "2026-12-08",
    "pais": "Argentina",
@@ -45,6 +59,34 @@
   }
  },
  "partes": [
+  {
+   "fecha_informe": "2026-12-18",
+   "pais": "Paraguay",
+   "texto": "En el municipio de Nanawa, aproximadamente el 95% de sus 6.000 habitantes fueron evacuados debido a las inundaciones, trasladándose algunas familias a José Falcón y otras a Clorinda, Argentina.",
+   "cifras": [
+    {
+     "cantidad": 6000,
+     "unidad": "habitantes"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-18-diciembre-2026"
+  },
+  {
+   "fecha_informe": "2026-12-18",
+   "pais": "Paraguay",
+   "texto": "En Asunción, más de 6.000 familias fueron desplazadas.",
+   "cifras": [
+    {
+     "cantidad": 6000,
+     "unidad": "familias"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-18-diciembre-2026"
+  },
   {
    "fecha_informe": "2026-12-08",
    "pais": "Argentina",
@@ -385,14 +427,14 @@
    "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-9-noviembre-2026"
   }
  ],
- "dias_revisados": [],
+ "dias_revisados": [
+  "2026-12-22",
+  "2026-12-21",
+  "2026-12-18"
+ ],
  "dias_sin_parte": [
   {
-   "fecha": "2026-12-22",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-12-21",
+   "fecha": "2026-12-23",
    "motivo": "HTTP 404"
   },
   {
@@ -401,10 +443,6 @@
   },
   {
    "fecha": "2026-12-19",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-12-18",
    "motivo": "HTTP 404"
   },
   {
@@ -421,10 +459,6 @@
   },
   {
    "fecha": "2026-12-14",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-12-13",
    "motivo": "HTTP 404"
   }
  ]
