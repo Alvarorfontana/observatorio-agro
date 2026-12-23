@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T02:38+00:00",
+ "updated": "2026-12-23T11:40+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
@@ -113,9 +113,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-22T15:58+00:00",
+ "pdf_el": "2026-12-23T11:40+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 23/12/2026 02:38 UTC",
+  "subject": "DOTS · El Niño y crecidas · 23/12/2026 11:40 UTC",
   "bytes": 6581
  }
 }
