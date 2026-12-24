@@ -11,10 +11,10 @@
  "parana-corrientes": {
   "level": "Evacuación"
  },
- "paraguay-humaita": {
+ "paraguay-formosa": {
   "level": "Evacuación"
  },
- "paraguay-formosa": {
+ "paraguay-humaita": {
   "level": "Evacuación"
  },
  "parana-goya": {
@@ -42,7 +42,7 @@
   "level": "Alerta"
  },
  "uruguay-libres": {
-  "level": "Alerta"
+  "level": "Atención"
  },
  "parana-rosario": {
   "level": "Atención"
@@ -53,13 +53,13 @@
  "uruguay-cdeluruguay": {
   "level": "Atención"
  },
+ "uruguay-colon": {
+  "level": "Atención"
+ },
  "parana-posadas": {
   "level": "Atención"
  },
  "parana-sannicolas": {
-  "level": "Atención"
- },
- "uruguay-colon": {
   "level": "Atención"
  },
  "parana-sanpedro": {
