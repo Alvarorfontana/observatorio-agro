@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-26T11:08+00:00",
+ "updated": "2026-12-26T17:45+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 3,
-  "Atención": 9,
-  "Alerta": 3,
-  "Evacuación": 11
+  "Normal": 2,
+  "Atención": 7,
+  "Alerta": 5,
+  "Evacuación": 12
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 9.24
+  "height": 9.38
  },
  "alertas": [
   {
@@ -25,18 +25,6 @@
   {
    "id": "parana-ituzaingo",
    "place": "Ituzaingó",
-   "river": "Paraná",
-   "level": "Evacuación"
-  },
-  {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
-   "level": "Evacuación"
-  },
-  {
-   "id": "parana-corrientes",
-   "place": "Corrientes",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -53,8 +41,26 @@
    "level": "Evacuación"
   },
   {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "level": "Evacuación"
+  },
+  {
+   "id": "parana-corrientes",
+   "place": "Corrientes",
+   "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
    "id": "parana-goya",
    "place": "Goya",
+   "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
+   "id": "parana-reconquista",
+   "place": "Reconquista",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -71,8 +77,8 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-reconquista",
-   "place": "Reconquista",
+   "id": "parana-esquina",
+   "place": "Esquina",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -83,9 +89,9 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-esquina",
-   "place": "Esquina",
-   "river": "Paraná",
+   "id": "uruguay-cdeluruguay",
+   "place": "Concepción del Uruguay",
+   "river": "Uruguay",
    "level": "Alerta"
   },
   {
@@ -95,8 +101,20 @@
    "level": "Alerta"
   },
   {
-   "id": "parana-eldorado",
-   "place": "Eldorado",
+   "id": "uruguay-concordia",
+   "place": "Concordia · Salto",
+   "river": "Uruguay",
+   "level": "Alerta"
+  },
+  {
+   "id": "uruguay-colon",
+   "place": "Colón",
+   "river": "Uruguay",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-rosario",
+   "place": "Rosario",
    "river": "Paraná",
    "level": "Alerta"
   }
@@ -109,7 +127,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-26T11:08+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 26/12/2026 11:08 UTC",
-  "bytes": 6594
+  "subject": "DOTS · El Niño y crecidas · 26/12/2026 17:45 UTC",
+  "bytes": 6596
  }
 }
