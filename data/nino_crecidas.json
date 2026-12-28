@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28T07:02+00:00",
+ "updated": "2026-12-28T19:15+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 2,
-  "Atención": 7,
-  "Alerta": 2,
+  "Normal": 3,
+  "Atención": 5,
+  "Alerta": 3,
   "Evacuación": 15
  },
  "peor": {
@@ -13,7 +13,7 @@
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 9.49
+  "height": 9.57
  },
  "alertas": [
   {
@@ -41,21 +41,15 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-corrientes",
-   "place": "Corrientes",
-   "river": "Paraná",
-   "level": "Evacuación"
-  },
-  {
    "id": "parana-goya",
    "place": "Goya",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
+   "id": "parana-corrientes",
+   "place": "Corrientes",
+   "river": "Paraná",
    "level": "Evacuación"
   },
   {
@@ -65,15 +59,15 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-santafe",
-   "place": "Santa Fe · Paraná",
-   "river": "Paraná",
-   "level": "Evacuación"
-  },
-  {
    "id": "uruguay-cdeluruguay",
    "place": "Concepción del Uruguay",
    "river": "Uruguay",
+   "level": "Evacuación"
+  },
+  {
+   "id": "parana-santafe",
+   "place": "Santa Fe · Paraná",
+   "river": "Paraná",
    "level": "Evacuación"
   },
   {
@@ -89,20 +83,26 @@
    "level": "Evacuación"
   },
   {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "level": "Evacuación"
+  },
+  {
    "id": "uruguay-colon",
    "place": "Colón",
    "river": "Uruguay",
    "level": "Evacuación"
   },
   {
-   "id": "parana-diamante",
-   "place": "Diamante",
+   "id": "parana-lapaz",
+   "place": "La Paz",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "parana-lapaz",
-   "place": "La Paz",
+   "id": "parana-diamante",
+   "place": "Diamante",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -117,6 +117,12 @@
    "place": "Rosario",
    "river": "Paraná",
    "level": "Alerta"
+  },
+  {
+   "id": "parana-zarate",
+   "place": "Zárate",
+   "river": "Paraná",
+   "level": "Alerta"
   }
  ],
  "enso": {
@@ -125,9 +131,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2026-12-27T09:01+00:00",
+ "pdf_el": "2026-12-28T19:15+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 28/12/2026 07:02 UTC",
-  "bytes": 6597
+  "subject": "DOTS · El Niño y crecidas · 28/12/2026 19:15 UTC",
+  "bytes": 6595
  }
 }
