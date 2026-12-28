@@ -1,43 +1,35 @@
 {
- "actualizado": "2026-12-27T19:12Z",
+ "actualizado": "2026-12-28T23:58Z",
  "fuente": "OPS/PAHO · Monitoreo de Amenazas Naturales (resume partes oficiales de cada país)",
  "nota": "Cifras tal como las informó cada organismo. DOTS no estima evacuados; un día sin parte queda sin dato.",
  "ultimo_por_pais": {
   "Paraguay": {
-   "fecha_informe": "2026-12-18",
+   "fecha_informe": "2026-12-28",
    "pais": "Paraguay",
-   "texto": "En el municipio de Nanawa, aproximadamente el 95% de sus 6.000 habitantes fueron evacuados debido a las inundaciones, trasladándose algunas familias a José Falcón y otras a Clorinda, Argentina.",
+   "texto": "En Asunción, 41.276 personas han sido desplazadas tras el desbordamiento del río Paraguay.",
    "cifras": [
     {
-     "cantidad": 6000,
-     "unidad": "habitantes"
+     "cantidad": 41276,
+     "unidad": "personas"
     }
    ],
    "organismo": null,
    "fuente": "OPS · Monitoreo de Amenazas Naturales",
-   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-18-diciembre-2026"
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-28-diciembre-2026"
   },
   "Argentina": {
-   "fecha_informe": "2026-12-08",
+   "fecha_informe": "2026-12-28",
    "pais": "Argentina",
-   "texto": "Argentina (Actualización) El 8 de diciembre del 2026, medios de comunicación, citando el boletín oficial provincial, informaron que 1.695 personas de 592 hogares permanecían evacuadas en la provincia de Chaco, de las cuales 121, pertenecientes a 38 familias, se encontraban alojadas en tres centros de contención provinciales.",
+   "texto": "Adicionalmente, más de 2.800 personas han sido evacuadas y 1.600 permanecen aisladas en la provincia del Chaco.",
    "cifras": [
     {
-     "cantidad": 1695,
+     "cantidad": 2800,
      "unidad": "personas"
-    },
-    {
-     "cantidad": 592,
-     "unidad": "hogares"
-    },
-    {
-     "cantidad": 38,
-     "unidad": "familias"
     }
    ],
    "organismo": null,
    "fuente": "OPS · Monitoreo de Amenazas Naturales",
-   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-8-diciembre-2026"
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-28-diciembre-2026"
   },
   "Brasil": {
    "fecha_informe": "2026-12-03",
@@ -59,6 +51,34 @@
   }
  },
  "partes": [
+  {
+   "fecha_informe": "2026-12-28",
+   "pais": "Paraguay",
+   "texto": "En Asunción, 41.276 personas han sido desplazadas tras el desbordamiento del río Paraguay.",
+   "cifras": [
+    {
+     "cantidad": 41276,
+     "unidad": "personas"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-28-diciembre-2026"
+  },
+  {
+   "fecha_informe": "2026-12-28",
+   "pais": "Argentina",
+   "texto": "Adicionalmente, más de 2.800 personas han sido evacuadas y 1.600 permanecen aisladas en la provincia del Chaco.",
+   "cifras": [
+    {
+     "cantidad": 2800,
+     "unidad": "personas"
+    }
+   ],
+   "organismo": null,
+   "fuente": "OPS · Monitoreo de Amenazas Naturales",
+   "url": "https://www.paho.org/es/monitoreo-amenazas-naturales/monitoreo-amenazas-naturales-28-diciembre-2026"
+  },
   {
    "fecha_informe": "2026-12-18",
    "pais": "Paraguay",
@@ -428,9 +448,10 @@
   }
  ],
  "dias_revisados": [
+  "2026-12-28",
+  "2026-12-23",
   "2026-12-22",
-  "2026-12-21",
-  "2026-12-18"
+  "2026-12-21"
  ],
  "dias_sin_parte": [
   {
@@ -447,10 +468,6 @@
   },
   {
    "fecha": "2026-12-24",
-   "motivo": "HTTP 404"
-  },
-  {
-   "fecha": "2026-12-23",
    "motivo": "HTTP 404"
   },
   {
