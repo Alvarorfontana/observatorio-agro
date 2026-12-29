@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-29T12:51+00:00",
+ "updated": "2026-12-29T21:23+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 3,
-  "Atención": 5,
-  "Alerta": 3,
+  "Atención": 6,
+  "Alerta": 2,
   "Evacuación": 15
  },
  "peor": {
@@ -13,19 +13,13 @@
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 9.57
+  "height": 9.64
  },
  "alertas": [
   {
    "id": "paraguay-asuncion",
    "place": "Asunción",
    "river": "Paraguay",
-   "level": "Evacuación"
-  },
-  {
-   "id": "parana-ituzaingo",
-   "place": "Ituzaingó",
-   "river": "Paraná",
    "level": "Evacuación"
   },
   {
@@ -41,14 +35,20 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-goya",
-   "place": "Goya",
+   "id": "parana-ituzaingo",
+   "place": "Ituzaingó",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
    "id": "parana-corrientes",
    "place": "Corrientes",
+   "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
+   "id": "parana-goya",
+   "place": "Goya",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -83,15 +83,15 @@
    "level": "Evacuación"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
-   "level": "Evacuación"
-  },
-  {
    "id": "uruguay-colon",
    "place": "Colón",
    "river": "Uruguay",
+   "level": "Evacuación"
+  },
+  {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
    "level": "Evacuación"
   },
   {
@@ -117,12 +117,6 @@
    "place": "Rosario",
    "river": "Paraná",
    "level": "Alerta"
-  },
-  {
-   "id": "parana-zarate",
-   "place": "Zárate",
-   "river": "Paraná",
-   "level": "Alerta"
   }
  ],
  "enso": {
@@ -133,7 +127,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-29T12:51+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 29/12/2026 12:51 UTC",
-  "bytes": 6611
+  "subject": "DOTS · El Niño y crecidas · 29/12/2026 21:23 UTC",
+  "bytes": 6595
  }
 }
