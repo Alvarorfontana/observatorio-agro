@@ -2,19 +2,19 @@
  "paraguay-asuncion": {
   "level": "Evacuación"
  },
- "parana-ituzaingo": {
-  "level": "Evacuación"
- },
  "paraguay-formosa": {
   "level": "Evacuación"
  },
  "paraguay-humaita": {
   "level": "Evacuación"
  },
- "parana-goya": {
+ "parana-ituzaingo": {
   "level": "Evacuación"
  },
  "parana-corrientes": {
+  "level": "Evacuación"
+ },
+ "parana-goya": {
   "level": "Evacuación"
  },
  "parana-reconquista": {
@@ -32,10 +32,10 @@
  "parana-esquina": {
   "level": "Evacuación"
  },
- "iguazu-cataratas": {
+ "uruguay-colon": {
   "level": "Evacuación"
  },
- "uruguay-colon": {
+ "iguazu-cataratas": {
   "level": "Evacuación"
  },
  "parana-lapaz": {
@@ -50,22 +50,22 @@
  "parana-rosario": {
   "level": "Alerta"
  },
- "parana-zarate": {
-  "level": "Alerta"
- },
- "parana-posadas": {
+ "parana-sannicolas": {
   "level": "Atención"
  },
- "parana-sannicolas": {
+ "parana-posadas": {
   "level": "Atención"
  },
  "parana-sanpedro": {
   "level": "Atención"
  },
- "uruguay-libres": {
+ "uruguay-montecaseros": {
   "level": "Atención"
  },
- "uruguay-montecaseros": {
+ "parana-zarate": {
+  "level": "Atención"
+ },
+ "uruguay-libres": {
   "level": "Atención"
  },
  "parana-eldorado": {
