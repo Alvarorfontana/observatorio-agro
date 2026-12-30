@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-30T12:01+00:00",
+ "updated": "2026-12-30T19:45+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
   "Normal": 3,
   "Atención": 6,
-  "Alerta": 2,
-  "Evacuación": 15
+  "Alerta": 3,
+  "Evacuación": 14
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 9.64
+  "height": 9.68
  },
  "alertas": [
   {
@@ -32,12 +32,6 @@
    "id": "paraguay-humaita",
    "place": "Humaitá",
    "river": "Paraguay",
-   "level": "Evacuación"
-  },
-  {
-   "id": "parana-ituzaingo",
-   "place": "Ituzaingó",
-   "river": "Paraná",
    "level": "Evacuación"
   },
   {
@@ -65,14 +59,14 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-santafe",
-   "place": "Santa Fe · Paraná",
+   "id": "parana-ituzaingo",
+   "place": "Ituzaingó",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "parana-bellavista",
-   "place": "Bella Vista",
+   "id": "parana-santafe",
+   "place": "Santa Fe · Paraná",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -83,15 +77,15 @@
    "level": "Evacuación"
   },
   {
-   "id": "uruguay-colon",
-   "place": "Colón",
-   "river": "Uruguay",
+   "id": "parana-bellavista",
+   "place": "Bella Vista",
+   "river": "Paraná",
    "level": "Evacuación"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
+   "id": "uruguay-colon",
+   "place": "Colón",
+   "river": "Uruguay",
    "level": "Evacuación"
   },
   {
@@ -105,6 +99,12 @@
    "place": "Diamante",
    "river": "Paraná",
    "level": "Evacuación"
+  },
+  {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "level": "Alerta"
   },
   {
    "id": "uruguay-concordia",
@@ -127,7 +127,7 @@
  "enviado_el": null,
  "pdf_el": "2026-12-30T12:01+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 30/12/2026 12:01 UTC",
-  "bytes": 6595
+  "subject": "DOTS · El Niño y crecidas · 30/12/2026 19:45 UTC",
+  "bytes": 6591
  }
 }
