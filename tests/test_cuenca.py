@@ -98,17 +98,12 @@ def test_ruta_cuenca_tolera_fallas(monkeypatch):
     cc._CACHE.clear()
 
 
-def test_desfase_y_crecidas_de_retorno():
+def test_crecidas_de_retorno():
     import pytest
     pytest.importorskip("numpy")
     import math, random
     import normales_cuenca as nc
     random.seed(1)
-    n = 3000
-    up = [1000 + 800 * math.sin(i / 9) + 300 * math.sin(i / 2.3) + random.gauss(0, 20) for i in range(n)]
-    down = [2000 + 1.5 * up[i - 6] if i >= 6 else 2000.0 for i in range(n)]   # la onda llega 6 días después
-    r = nc.lag_days(up, down)
-    assert r['days'] == 6 and r['corr'] > 0.9
     t = [f'{2001 + i // 365}-01-01' for i in range(20 * 365)]
     v = [1000 + 100 * (i // 365) for i in range(20 * 365)]
     rp = nc.gumbel(t, v)
@@ -120,12 +115,45 @@ def test_tiempo_de_traslado_y_llegada():
     st = [{'id': 'iguazu-andresito', 'place': 'Andresito', 'river': 'Iguazú', 'peak_date': '2026-10-20', 'peak_danger': 'Alerta'},
           {'id': 'iguazu-cataratas', 'place': 'Cataratas', 'river': 'Iguazú'},
           {'id': 'parana-eldorado', 'place': 'Eldorado', 'river': 'Paraná', 'danger': 'Atención'}]
-    normals = {'lags': {'iguazu-andresito>iguazu-cataratas': {'days': 2, 'corr': 0.7},
-                        'iguazu-cataratas>parana-eldorado': {'days': 4, 'corr': 0.8}}}
-    ch = cc.travel(st, normals)[0]
+    st += [{'id': 'parana-corrientes', 'place': 'Corrientes', 'river': 'Paraná', 'peak_date': '2026-12-31'}]
+    st[1]['peak_date'] = '2026-12-20'
+    t = {'iguazu-cataratas>parana-corrientes': {'days': 5, 'lo': 3, 'hi': 7, 'cases': 39},
+         'parana-corrientes>parana-rosario': {'days': 15, 'lo': 10, 'hi': 26, 'cases': 26}}
+    ch = cc.travel(st, {'travel_times': t})[0]
     rows = {r['id']: r for r in ch['rows']}
-    assert rows['parana-eldorado']['days_from_head'] == 6 and rows['parana-eldorado']['arrival'] == '2026-10-26'
-    assert rows['parana-posadas']['days_from_head'] is None and ch['head_level'] == 'Alerta'
+    assert rows['parana-corrientes']['window'] == ['2026-12-23', '2026-12-27'] and rows['parana-corrientes']['from'] == 'Cataratas'
+    assert rows['parana-rosario']['from'] == 'Corrientes' and rows['parana-rosario']['lo'] == 10       # nunca más 0 días
+    assert rows['parana-goya']['lo'] is None and rows['parana-goya']['window'] is None                 # sin medición: no se inventa
+    assert cc.travel_range('iguazu-cataratas', 'parana-rosario', t)['hi'] == 33
+    b = cc.travel_range('parana-posadas', 'parana-rosario', t)
+    assert (b['kind'], b['lo'], b['hi']) == ('cota', 10, 33)
+    assert cc.travel_range('paraguay-formosa', 'parana-corrientes', t) is None
+
+
+def test_limpieza_de_alturas_conserva_crecidas_reales():
+    import pytest
+    pytest.importorskip('numpy')
+    import normales_cuenca as nc
+    assert nc.clean_heights([3.6, 6.59, 3.5]) == [3.6, None, 3.5]                    # error de un día (Goya, 2017)
+    assert nc.clean_heights([12.5, 28.5, 38.6, 36.1, 29.0]) == [12.5, 28.5, 38.6, 36.1, 29.0]   # Iguazú, junio de 2014
+    assert nc.clean_heights([4.0, 1e12, 4.1]) == [4.0, None, 4.1]
+
+
+def test_tiempo_entre_picos_medidos():
+    import math, pytest
+    pytest.importorskip('numpy')
+    import normales_cuenca as nc
+    up = [3 + sum(3 * math.exp(-((t - c) / 8) ** 2) for c in range(100, 3600, 150)) for t in range(3650)]
+    r = nc.peak_travel(up, [3.0] * 12 + up[:-12], 30)
+    assert r['cases'] >= 20 and r['days'] == 12 and r['lo'] <= 12 <= r['hi']
+    assert nc.peak_travel(up[:400], up[:400], 30) is None                             # pocas crecidas: sin dato
+
+
+def test_localidades_paraguayas_llevan_telefonos_de_paraguay():
+    import cuenca_report as ccr
+    for sid in ('paraguay-asuncion', 'paraguay-pilar', 'paraguay-humaita', 'paraguay-concepcion', 'paraguay-bahianegra'):
+        assert ccr._country(sid) == 'Paraguay'
+    assert ccr._country('paraguay-formosa') == 'Argentina'
 
 
 def test_represas_ons():
@@ -151,8 +179,7 @@ def test_alerta_temprana_por_lluvia_en_cabeceras():
     stations = [{'id': 'iguazu-cataratas', 'place': 'Cataratas', 'river': 'Iguazú', 'level': 'alto'},
                 {'id': 'parana-posadas', 'place': 'Posadas', 'river': 'Paraná'}, {'id': 'parana-corrientes', 'place': 'Corrientes', 'river': 'Paraná'}]
     dams = [{'name': 'Salto Caxias', 'river': 'Iguazú', 'level': 'normal'}]
-    normals = {'lags': {'iguazu-cataratas>parana-eldorado': {'days': 1, 'corr': .7}, 'parana-eldorado>parana-posadas': {'days': 1, 'corr': .7},
-                        'parana-posadas>parana-ituzaingo': {'days': 1, 'corr': .8}, 'parana-ituzaingo>parana-corrientes': {'days': 3, 'corr': .8}}}
+    normals = {'travel_times': {'iguazu-cataratas>parana-corrientes': {'days': 6, 'lo': 6, 'hi': 6, 'cases': 20}}}
     al = cc.early_warning(basins, stations, dams, normals)
     ig = al[0]
     assert ig['basin'] == 'alto-iguazu' and ig['level'] == 'Peligro'           # Alerta por lluvia + río ya alto
@@ -258,7 +285,7 @@ def test_compute_arma_cifras_de_referencia():
     d = nc.compute(cache)
     st = d['stations']['iguazu-cataratas']
     assert st['return_periods']['q2'] < st['return_periods']['q20'] and st['height_record']['value'] > 5
-    assert d['lags']['iguazu-cataratas>parana-eldorado']['days'] == 2
+    assert 'lags' not in d and d['travel_times'] == {}          # sólo con alturas medidas en las dos escalas
     rr = d['rain_rise']['iguazu-cataratas']
     assert rr['discharge']['per10mm'] > 0 and rr['height']['per10mm'] > 0
 
@@ -386,3 +413,23 @@ def test_maps_incluye_crecidas_gibs():
     f = m['flood']
     assert 'MODIS_Combined_Flood_3-Day' in f['layers'][0] and 'VIIRS_Combined_Flood_3-Day' in f['layers'][1]
     assert 'epsg4326' in f['layers'][0] and f['base'] and f['caption']
+
+
+def test_carta_de_recomendaciones():
+    import datetime, re, cuenca_report as cr, recomendaciones as rc
+    st = [{**cc._st(s), 'status': 'sin dato'} for s in cc.STATIONS]
+    by = {s['id']: s for s in st}
+    by['paraguay-humaita']['ina'] = {'height': 8.78, 'date': '2026-12-30', 'level': 'Evacuación', 'alert': 6.5, 'evac': 7}
+    D, hoy = {'rivers': {'stations': st, 'actions': cc.ACTIONS}}, datetime.date(2026, 12, 30)
+    for s in cc.STATIONS:                                    # todas las localidades tienen carta, y ninguna sin medición dice «normal»
+        x = cr.letter_data(D, s['id'], hoy)
+        assert [v['id'] for v in x['cinco']] == ['rio', 'demora', 'norte', 'zona', 'nino'] and all(v['hoy'] and v['hacer'] for v in x['cinco'])
+        assert x['rec']['municipio'] and x['rec']['vecinos'] and x['rec']['lugar']
+        if s['id'] != 'paraguay-humaita':
+            assert 'normal' not in x['level_text'] and 'Confirmar la altura' in x['now']
+    assert 'como en evacuación' in cr.letter_data(D, 'paraguay-pilar', hoy)['level_text']
+    assert cr.letter_data(D, 'paraguay-pilar', hoy)['country'] == 'Paraguay'
+    tsx = open('src/site/CuencaPanel.tsx', encoding='utf8').read()
+    for _, url in rc.GUIA:                                   # cada enlace de la carta tiene su lugar en la página
+        if url.startswith('/alertas#'):
+            assert f'id="{url.split("#")[1]}"' in tsx

@@ -354,7 +354,7 @@ def rivers():
     st_out = merge_ina(st_out, ina)
     return {'stations': st_out, 'normals': bool(normals), 'travel': travel(st_out, allnorm), 'actions': ACTIONS,
             'ina_forecast_issued': ((ina or {}).get('forecast') or {}).get('issued'),
-            'lags_period': allnorm.get('lags_period'), 'source': FLOOD,
+            'travel_period': allnorm.get('travel_period'), 'source': FLOOD,
             'note': 'Caudal simulado por GloFAS (Copernicus) en grilla de ~5 km. Se compara con su propia serie 2001-2020; '
                     'para alturas oficiales en puertos, ver Prefectura Naval e INA.'}
 
@@ -394,29 +394,65 @@ def _add_days(iso, days):
     return (date.fromisoformat(iso) + timedelta(days=round(days))).isoformat()
 
 
+# Tiempos de llegada: alturas medidas del INA, pico contra pico (scripts/normales_cuenca.py → "travel_times").
+# Hasta diciembre de 2026 salían de caudales simulados y sumaban tramos cortos: daban 0 días de Corrientes a Rosario.
+TRAVEL_SKIP = {'parana-posadas', 'parana-ituzaingo', 'parana-zarate'}   # los dominan Yacyretá (los dos primeros) y la marea
+TRAVEL_REFS = {'iguazu-parana': ['iguazu-cataratas', 'parana-corrientes'], 'paraguay': ['paraguay-asuncion'], 'bermejo': [],
+               'uruguay': ['uruguay-soberbio', 'uruguay-santotome']}    # desde dónde se cuentan los días en cada río
+# Aguas abajo de una represa la escala no marca el pico: a lo sumo, lo que tarda desde la escala de más arriba;
+# como mínimo, lo que tarda desde la primera escala libre de más abajo.
+TRAVEL_BOUND = {'parana-posadas': ('iguazu-cataratas', 'parana-corrientes')}
+
+
+def travel_window(u, d):
+    """Días que se buscan río abajo: 30 en el Paraná de llanura, 25 en el Paraguay, 15 en el resto."""
+    low = [x for x in CHAINS[0]['stations'][5:]]
+    return 30 if u in low and d in low else 25 if u.startswith('paraguay-') else 15
+
+
+def travel_range(u, d, times):
+    """{'lo','hi','days','cases','kind'} de u a d, o None si no hay crecidas medidas suficientes.
+    kind: 'medido' (par directo), 'compuesto' (dos tramos medidos) o 'cota' (aguas abajo de una represa: de 0 a lo de más arriba)."""
+    if u == d:
+        return {'lo': 0, 'hi': 0, 'days': 0, 'cases': None, 'kind': 'medido'}
+    if times.get(f'{u}>{d}'):
+        return {**times[f'{u}>{d}'], 'kind': 'medido'}
+    if u in TRAVEL_BOUND:
+        up, dn = TRAVEL_BOUND[u]
+        t = travel_range(up, d, times)
+        return {'lo': 0 if d == dn else (times.get(f'{dn}>{d}') or {}).get('lo', 0), 'hi': t['hi'], 'days': None,
+                'cases': t['cases'], 'kind': 'cota'} if t else None
+    best = None
+    for k, a in times.items():                              # dos tramos medidos: se usa el punto intermedio con más crecidas
+        x, m = k.split('>')
+        b = times.get(f'{m}>{d}')
+        if x == u and b and (best is None or min(a['cases'], b['cases']) > best['cases']):
+            best = {'lo': a['lo'] + b['lo'], 'hi': a['hi'] + b['hi'], 'days': round(a['days'] + b['days'], 1),
+                    'cases': min(a['cases'], b['cases']), 'kind': 'compuesto'}
+    return best
+
+
 def travel(stations_out, normals):
-    """Tiempo acumulado por tramo (de las normales) y llegada estimada del pico de cabecera."""
+    """Por río: días que tarda el pico desde la escala de referencia, y ventana de llegada si esa escala tiene pico pronosticado."""
     by = {s['id']: s for s in stations_out}
-    lags = {k: v for k, v in ((normals or {}).get('lags') or {}).items() if (v.get('corr') or 0) >= 0.3}
+    times = (normals or {}).get('travel_times') or {}
     out = []
     for ch in CHAINS:
-        ids = ch['stations']; acc = 0.0; rows = []
-        head = by.get(ids[0]) or {}
-        ok = True
+        ids = ch['stations']; refs = TRAVEL_REFS.get(ch['id']) or []; rows = []
+        head = by.get(refs[0] if refs else ids[0]) or {}
         for i, sid in enumerate(ids):
-            if i:
-                lg = lags.get(f'{ids[i - 1]}>{sid}')
-                if not lg:
-                    ok = False
-                acc += (lg or {}).get('days', 0)
-            st = by.get(sid) or {}
-            lg = lags.get(f'{ids[i - 1]}>{sid}') if i else None
-            rows.append({'id': sid, 'place': st.get('place') or sid, 'river': st.get('river'),
-                         'days_from_head': round(acc, 1) if ok else None,
-                         'leg_days': (lg or {}).get('days'), 'leg_corr': (lg or {}).get('corr'),
-                         'arrival': _add_days(head['peak_date'], acc) if ok and head.get('peak_date') else None,
+            st = by.get(sid) or {}; tr = ref = None
+            for x in reversed([x for x in refs if ids.index(x) < i]):
+                if times.get(f'{x}>{sid}'):
+                    tr, ref = times[f'{x}>{sid}'], x; break
+            r0 = by.get(ref) or {}
+            rows.append({'id': sid, 'place': st.get('place') or sid, 'river': st.get('river'), 'is_ref': sid in refs,
+                         'from': r0.get('place') or ref, 'days': (tr or {}).get('days'), 'lo': (tr or {}).get('lo'), 'hi': (tr or {}).get('hi'),
+                         'cases': (tr or {}).get('cases'),
+                         'window': _span(r0['peak_date'], tr['lo'], tr['hi']) if tr and r0.get('peak_date') else None,
                          'glofas_peak_date': st.get('peak_date'), 'level_now': st.get('danger'), 'level_peak': st.get('peak_danger')})
-        out.append({'id': ch['id'], 'name': ch['name'], 'head_peak': head.get('peak_date'), 'head_level': head.get('peak_danger'), 'rows': rows})
+        out.append({'id': ch['id'], 'name': ch['name'], 'head_place': head.get('place'), 'head_peak': head.get('peak_date'),
+                    'head_level': head.get('peak_danger'), 'rows': rows})
     return out
 
 
@@ -552,7 +588,7 @@ def _span(iso, lo, hi):
 def early_warning(basins, stations, dams_list=None, normals=None):
     """Para cada cabecera: nivel, motivos y ventana de llegada a cada localidad aguas abajo."""
     st = {s['id']: s for s in stations or []}
-    lags = {k: v for k, v in ((normals or {}).get('lags') or {}).items() if (v.get('corr') or 0) >= 0.3}
+    times = (normals or {}).get('travel_times') or {}
     dams_list = dams_list or []
     out = []
     for b in basins or []:
@@ -606,15 +642,12 @@ def early_warning(basins, stations, dams_list=None, normals=None):
         if lvl != 'Normal' and start:
             arrivals.append({'place': outlet.get('place') or cfg['outlet'], 'river': outlet.get('river'), 'window': _span(start, lo, hi)})
             chain = next((ch['stations'] for ch in CHAINS if cfg['outlet'] in ch['stations']), [])
-            acc = 0.0
-            if chain:
-                for u, dn in zip(chain[chain.index(cfg['outlet']):], chain[chain.index(cfg['outlet']) + 1:]):
-                    lg = lags.get(f'{u}>{dn}')
-                    if not lg:
-                        break
-                    acc += lg['days']
-                    s2 = st.get(dn) or {}
-                    arrivals.append({'place': s2.get('place') or dn, 'river': s2.get('river'), 'window': _span(start, lo + acc, hi + acc)})
+            for dn in chain[chain.index(cfg['outlet']) + 1:] if chain else []:
+                tr = travel_range(cfg['outlet'], dn, times)
+                if not tr:                                  # sin crecidas medidas suficientes: no se pone fecha
+                    continue
+                s2 = st.get(dn) or {}
+                arrivals.append({'place': s2.get('place') or dn, 'river': s2.get('river'), 'window': _span(start, lo + tr['lo'], hi + tr['hi'])})
         out.append({'basin': b['id'], 'group': cfg.get('group'), 'name': b['name'], 'where': b['where'], 'level': lvl, 'why': why, 'prediction': pred,
                     'rain_from': b.get('rain_from'), 'rain_to': b.get('rain_to'), 'median_mm': b.get('median_mm'),
                     'p_ge100': b.get('p_ge100'), 'arrivals': arrivals, 'actions': ACTIONS.get(lvl, [])})
@@ -892,6 +925,11 @@ def analyze():
         except Exception as e:
             out['alerts'] = None; out['errors']['alerts'] = type(e).__name__
         out['maps'] = maps(out.get('alerts'))
+        try:
+            import cinco
+            cinco.agregar(out)
+        except Exception as e:
+            out['errors']['cinco'] = type(e).__name__
         ok = any(out[k] for k in ('nino', 'headwaters', 'rivers', 'dams'))
         return c.envelope(out, 'multi', 'Cuenca del Plata: El Niño, lluvia en cabeceras y ríos',
                           'NOAA CPC · ECMWF · NOAA GFS · Copernicus GloFAS (vía Open-Meteo) · ONS Brasil · temporales y sudestada (Open-Meteo)',

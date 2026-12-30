@@ -3,7 +3,7 @@
 Para cada localidad ribereña:
   - Caudal (GloFAS, Copernicus, 20 años): normal por fecha, crecidas de 2, 5 y 20 años (Gumbel) y máximo con su fecha.
   - Altura (INA, escalas de Prefectura, 20 años): máximo registrado con su fecha.
-  - Días de traslado entre localidades vecinas (desfase que maximiza la correlación de los cambios diarios).
+  - Días que tarda el pico de una crecida entre escalas, con alturas medidas del INA y crecida por crecida.
 Para el río de salida de cada cuenca, con 20 años de lluvia diaria (NASA POWER) en sus subcuencas:
   - cuántos m³/s y cuántos centímetros sube por cada 10 mm de lluvia acumulada en 10 días;
   - cuánta lluvia hizo falta, en la mediana de los casos, para pasar el nivel de alerta y el de evacuación.
@@ -126,24 +126,63 @@ def record(times, values):
     return {'value': round(best[1], 2), 'date': best[0]} if best else None
 
 
-def lag_days(up, down, max_lag=30):
-    """Desfase (días) que maximiza la correlación entre los cambios diarios (suavizados 3 días) de dos estaciones."""
-    import numpy as np
-    a = np.asarray(up, float); b = np.asarray(down, float)
-    k = np.ones(3) / 3
-    da = np.diff(np.convolve(a, k, 'same')); db = np.diff(np.convolve(b, k, 'same'))
-    best = (None, -2.0)
-    for L in range(0, max_lag + 1):
-        x = da[:len(da) - L]; y = db[L:]
-        ok = ~(np.isnan(x) | np.isnan(y))
-        if ok.sum() < 365:
+def clean_heights(series, top=45.0, low=-3.0, jump=2.5):
+    """Alturas en metros sin lecturas imposibles: fuera de rango (el INA trae rellenos como 1e12) o pico de UN solo día que
+    sube y vuelve al mismo lugar. Un salto grande que se sostiene es una crecida real (Iguazú, junio de 2014: +26 m) y queda."""
+    xs = [None if v is None or not low <= v <= top else v for v in series]
+    out = list(xs)
+    for i in range(1, len(xs) - 1):
+        p, v, n = xs[i - 1:i + 2]
+        if None in (p, v, n):
             continue
-        r = float(np.corrcoef(x[ok], y[ok])[0, 1])
-        if r > best[1]:
-            best = (L, r)
-    if best[0] is None:
+        if (v - p) * (v - n) > 0 and min(abs(v - p), abs(v - n)) > jump and abs(p - n) < 0.3 * min(abs(v - p), abs(v - n)):
+            out[i] = None
+    return out
+
+
+def peak_travel(up, down, max_days=15, min_cases=10, pct=75, sep=20, prom=0.8):
+    """Días que tarda el pico de una crecida entre dos escalas, con alturas MEDIDAS (m) y crecida por crecida.
+    Pico río arriba: máximo de ±20 días, sobre el percentil 75 y con al menos 0,8 m de subida y de bajada. Se busca el máximo
+    río abajo entre 3 días antes y `max_days` después, y se acepta si las dos crecidas tienen la misma forma (r ≥ 0,7).
+    Devuelve mediana, 1 de cada 10 (lo), 9 de cada 10 (hi) y casos. Con menos de `min_cases` crecidas, None."""
+    import numpy as np
+    def arr(x):
+        h = np.array([np.nan if v is None else v for v in x], float); ok = np.isfinite(h)
+        if ok.sum() < 365:
+            return None
+        idx = np.arange(len(h)); f = np.interp(idx, idx[ok], h[ok]); i = 0
+        while i < len(h):                                   # huecos de más de 3 días: siguen sin dato
+            if ok[i]:
+                i += 1; continue
+            j = i
+            while j < len(h) and not ok[j]:
+                j += 1
+            if j - i > 3:
+                f[i:j] = np.nan
+            i = j
+        return f
+    n = min(len(up), len(down)); a, b = arr(up[:n]), arr(down[:n])
+    if a is None or b is None:
         return None
-    return {'days': best[0], 'corr': round(best[1], 2)}
+    th = np.nanpercentile(a, pct); days = []
+    for i in range(sep, n - 60):
+        w = a[i - sep:i + sep + 1]
+        if not np.isfinite(a[i]) or a[i] < th or not np.isfinite(w).any() or int(np.nanargmax(w)) != sep:
+            continue
+        if a[i] - np.nanmin(a[max(0, i - 45):i + 1]) < prom or a[i] - np.nanmin(a[i:i + 46]) < prom:
+            continue
+        w = b[i - 3:i + max_days + 1]
+        if np.isnan(w).any() or int(w.argmax()) in (0, len(w) - 1):
+            continue
+        d = float(np.where(w >= w.max() - 0.02)[0].mean()) - 3      # centro de la meseta del pico
+        k = int(round(d)); x, y = a[i - 15:i + 16], b[max(0, i - 15 + k):i + 16 + k]
+        if len(y) != len(x) or np.isnan(x).any() or np.isnan(y).any() or np.corrcoef(x, y)[0, 1] < 0.7:
+            continue
+        days.append(d)
+    if len(days) < min_cases:
+        return None
+    lo, med, hi = (max(0.0, float(v)) for v in np.percentile(days, (10, 50, 90)))
+    return {'days': round(med, 1), 'lo': math.floor(lo), 'hi': math.ceil(hi), 'cases': len(days)}
 
 
 def rain_rise(rain, series, response, thresholds=None, window=10, min_rain=20, scale=1.0):
@@ -288,6 +327,7 @@ def basin_rain_mean(cache, basins, n):
 def compute(cache):
     n_all = max([len(v) for v in list(cache['q'].values()) + list(cache['h'].values())] or [0])
     t = dates(cache['start'], n_all)
+    heights = {k: clean_heights([None if v is None else v / 100 for v in h]) for k, h in cache['h'].items()}
     stations = {}
     for st in cuenca.STATIONS:
         q = cache['q'].get(st['id']); h = cache['h'].get(st['id'])
@@ -297,19 +337,20 @@ def compute(cache):
         if q:
             e['doy'] = doy_percentiles(t[:len(q)], q); e['return_periods'] = gumbel(t[:len(q)], q)
         if h:
-            rec = record(t[:len(h)], [None if v is None else v / 100 for v in h])
+            rec = record(t[:len(h)], heights[st['id']])
             if rec:
                 e['height_record'] = rec
         stations[st['id']] = e
-    lags = {}
+    # tiempos de llegada: todos los pares río abajo con escala medida (no se suman tramos cortos, que redondean a cero)
+    travel = {}
     for ch in cuenca.CHAINS:
-        for u, d in zip(ch['stations'], ch['stations'][1:]):
-            if f'{u}>{d}' not in lags and u in cache['q'] and d in cache['q']:
-                n = min(len(cache['q'][u]), len(cache['q'][d]))
-                r = lag_days([float('nan') if v is None else v for v in cache['q'][u][:n]],
-                             [float('nan') if v is None else v for v in cache['q'][d][:n]])
-                if r and r['corr'] >= 0.3:                       # tramos con relación débil quedan "en cálculo"
-                    lags[f'{u}>{d}'] = r
+        ids = [x for x in ch['stations'] if x in heights and x not in cuenca.TRAVEL_SKIP]
+        for i, u in enumerate(ids):
+            for d in ids[i + 1:]:
+                if f'{u}>{d}' not in travel:
+                    r = peak_travel(heights[u], heights[d], cuenca.travel_window(u, d))
+                    if r:
+                        travel[f'{u}>{d}'] = r
     rise = {}
     for outlet in sorted({b['outlet'] for b in cuenca.BASINS}):
         bs = [b for b in cuenca.BASINS if b['outlet'] == outlet]
@@ -326,13 +367,13 @@ def compute(cache):
         if outlet in cache['h']:
             n = len(cache['h'][outlet])
             sc, alert, evac, _low = cuenca.INA_SITES.get(outlet, (None, None, None, None))
-            r = rain_rise(basin_rain_mean(cache, bs, n), [None if v is None else v / 100 for v in cache['h'][outlet]], resp,
+            r = rain_rise(basin_rain_mean(cache, bs, n), heights[outlet], resp,
                           {'alert': alert, 'evac': evac})
             if r:
                 entry['height'] = r
         if 'discharge' in entry or 'height' in entry:
             rise[outlet] = entry
-    return {'stations': stations, 'lags': lags, 'lags_period': f'{Y0}-{Y1}', 'rain_rise': rise}
+    return {'stations': stations, 'travel_times': travel, 'travel_period': f'{Y0}-{Y1}', 'rain_rise': rise}
 
 
 def main(path):
@@ -393,7 +434,7 @@ def main(path):
     try:
         data = compute(cache)
     except Exception as e:
-        note('cálculo', e); data = {'stations': {}, 'lags': {}, 'rain_rise': {}}
+        note('cálculo', e); data = {'stations': {}, 'travel_times': {}, 'rain_rise': {}}
     basins = prev.get('basins') or {}
     for b in cuenca.BASINS:
         if b['id'] not in basins:
@@ -415,7 +456,7 @@ def main(path):
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
-    print(f"[normales] {data['progress']} · {len(data['lags'])} tramos · {len(data['rain_rise'])} relaciones lluvia-crecida", flush=True)
+    print(f"[normales] {data['progress']} · {len(data['travel_times'])} tramos · {len(data['rain_rise'])} relaciones lluvia-crecida", flush=True)
 
 
 if __name__ == '__main__':

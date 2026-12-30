@@ -93,7 +93,9 @@ def frentes(d, hoy=None):
     nivel = 'Normal'
     for e in ev:
         nivel = peor(nivel, e['nivel'])
-    return {'nivel': nivel, 'eventos': ev, 'pmin': pmin, 'pmin_cuando': hm(t[imin]) if imin >= 0 else '',
+    ll = [(p, i) for i, p in enumerate(dd.get('precipitation_sum') or []) if p is not None and dt[i] >= hoy[:10]][:5]
+    lluvia = {'mm': round(sum(p for p, _ in ll)), 'dias': len(ll), 'max_mm': round(max(ll)[0]), 'max_dia': dt[max(ll)[1]]} if ll else None
+    return {'lluvia': lluvia, 'nivel': nivel, 'eventos': ev, 'pmin': pmin, 'pmin_cuando': hm(t[imin]) if imin >= 0 else '',
             'caida3h': round(c3, 1), 'caida24h': round(c24, 1), 'frente': round(fr, 1), 'rafaga': gmax}
 
 

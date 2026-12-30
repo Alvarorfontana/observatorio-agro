@@ -97,13 +97,13 @@ def summary(block):
             for chain in travels if isinstance(travels, list) else []:
                 if not isinstance(chain, dict):
                     continue
-                out.append(f"Propagación: {chain.get('name') or 'tramo sin nombre'}; pico en cabecera: {chain.get('head_peak') or 'sin dato'}.")
+                out.append(f"Propagación: {chain.get('name') or 'tramo sin nombre'}; pico en {chain.get('head_place') or 'cabecera'}: {chain.get('head_peak') or 'sin dato'}.")
                 for row in chain.get('rows') or []:
-                    if row.get('days_from_head') is not None and row.get('arrival'):
+                    if row.get('lo') is not None and row.get('window'):
                         valid += 1
-                        out.append(f"Llegada orientativa a {row.get('place')}: {row['arrival']} (desfase acumulado {row['days_from_head']} días; estimación basada en correlación histórica).")
+                        out.append(f"Llegada orientativa a {row.get('place')}: del {row['window'][0]} al {row['window'][1]} ({row['lo']} a {row['hi']} días desde {row['from']}; {row['cases']} crecidas medidas).")
             if not valid:
-                out.append('Tiempo de llegada: sin estimación respaldada por desfases históricos y fecha de pico disponible.')
+                out.append('Tiempo de llegada: sin estimación respaldada por crecidas medidas y fecha de pico disponible.')
             out.append('Las fechas de llegada son orientativas, no horarios de evacuación ni pronósticos oficiales.')
             return out
         if tid == 'amenaza':

@@ -21,14 +21,14 @@ export function AvisosBox() {
   return <section className="avisos-box" id="avisos">
     <div className="avisos-head"><span className="section-tag">AVISOS AUTOMÁTICOS</span>
       <h2>Enterate cuando una localidad cambia de nivel.</h2>
-      <p>Cada dos horas DOTS revisa las alturas oficiales del INA en las 34 localidades. Cuando una pasa de Normal a Atención, Alerta o Evacuación, o vuelve a bajar, se publica el aviso y se envía por los canales de abajo. Texto formal, con la altura, los niveles oficiales y la tendencia.</p></div>
+      <p>Varias veces por día DOTS revisa las alturas oficiales del INA en las 34 localidades. Cuando una pasa de Normal a Atención, Alerta o Evacuación, o vuelve a bajar, se publica el aviso y se envía por los canales de abajo. Texto formal, con la altura, los niveles oficiales y la tendencia.</p></div>
     <div className="avisos-grid">
       <article><b>Por correo</b>
         <form onSubmit={sub}><input type="email" required placeholder="tu@correo.com" value={email} onChange={e => setEmail(e.target.value)} aria-label="Correo electrónico" />
           <input className="trap" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} aria-hidden="true" />
           <button disabled={busy}>{busy ? "Registrando…" : "Suscribirme"}</button></form>
         {msg && <p className="small">{msg}</p>}
-        {ch && !ch.email && <p className="small">La lista de correo se activa en estos días; mientras tanto usá Telegram o el feed.</p>}
+        {ch && !ch.email && <p className="small">La lista de correo se activa en estos días; mientras tanto usá ntfy, que está acá al lado.</p>}
         <p className="small">Cada correo trae un enlace para darse de baja.</p></article>
       <article><b>En el teléfono</b>
         <p className="small">Instalá la app gratuita <b>ntfy</b> (Android o iPhone), tocá <b>+</b> y suscribite al tema <b>{ch?.ntfy_topic || "dots-crecidas-cuenca-plata"}</b>. No pide cuenta ni número de teléfono.</p>

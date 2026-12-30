@@ -206,8 +206,8 @@ def build_data(d, images=None, today=None):
         'rivers': [{'name': rn, 'rows': [_ref_row(s) for s in rv.get('stations') or [] if s.get('river') == rn]}
                    for rn in ['Iguazú', 'Paraná', 'Paraguay', 'Bermejo', 'Uruguay'] if any(s.get('river') == rn for s in rv.get('stations') or [])],
         'ina_issued': dm(rv.get('ina_forecast_issued')),
-        'travel': [{'name': ch['name'], 'rows': [{'place': r['place'], 'days': ('cabecera' if i == 0 else f"+{num(r['days_from_head'])} días" if r.get('days_from_head') is not None else 'en cálculo'),
-                                                 'arrival': dm(r.get('arrival')) if r.get('arrival') else '—'} for i, r in enumerate(ch['rows'])]}
+        'travel': [{'name': ch['name'], 'rows': [{'place': r['place'], 'days': travel_text(r),
+                                                 'arrival': f"{dm(r['window'][0])} al {dm(r['window'][1])}" if r.get('window') else '—'} for r in ch['rows']]}
                    for ch in rv.get('travel') or []],
         'actions': rv.get('actions') or cc.ACTIONS,
         'official': [['Argentina', 'INA · Sistema de Alerta (ina.gob.ar/alerta) · Prefectura Naval: alturas por puerto con niveles de alerta y evacuación'],
@@ -240,33 +240,28 @@ PHONES = {'Argentina': [['103', 'Defensa Civil'], ['106', 'Prefectura Naval'], [
 
 
 def _country(sid):
-    return 'Paraguay' if sid in ('paraguay-bahianegra', 'paraguay-concepcion') else 'Uruguay' if sid == 'uruguay-fraybentos' else 'Argentina'
+    return 'Paraguay' if sid in ('paraguay-bahianegra', 'paraguay-concepcion', 'paraguay-asuncion', 'paraguay-pilar', 'paraguay-humaita') else 'Uruguay' if sid == 'uruguay-fraybentos' else 'Argentina'
 
 
 def _graph():
-    """Tramos río abajo (u → dn) de todas las cadenas, con el desfase medio de 20 años cuando es firme."""
-    lags = {k: v for k, v in ((cc.load_normals().get('lags')) or {}).items() if (v.get('corr') or 0) >= 0.3}
+    """Tramos río abajo (u → dn) de todas las cadenas, y los tiempos de llegada medidos entre escalas."""
     edges = {}
     for ch in cc.CHAINS:
         for u, dn in zip(ch['stations'], ch['stations'][1:]):
             edges.setdefault(u, set()).add(dn)
-    return edges, lags
+    return edges, cc.load_normals().get('travel_times') or {}
 
 
-def downstream_days(src, edges=None, lags=None):
-    """{localidad: días desde src} para todo lo que está río abajo de src (None si falta algún tramo)."""
+def downstream_days(src, edges=None, times=None):
+    """{localidad: rango de días desde src} para todo lo que está río abajo (None si no hay crecidas medidas suficientes)."""
     if edges is None:
-        edges, lags = _graph()
-    out, stack = {src: 0.0}, [src]
-    while stack:
-        u = stack.pop()
-        for dn in edges.get(u, ()):
-            if dn in out:
-                continue
-            lg = (lags or {}).get(f'{u}>{dn}')
-            out[dn] = (out[u] + lg['days']) if (lg and out[u] is not None) else None
-            stack.append(dn)
-    return out
+        edges, times = _graph()
+    seen, queue = [src], [src]                    # en orden río abajo
+    while queue:
+        for dn in sorted(edges.get(queue.pop(0), ())):
+            if dn not in seen:
+                seen.append(dn); queue.append(dn)
+    return {d: cc.travel_range(src, d, times or {}) for d in seen}
 
 
 def _trend_txt(t, short=False):
@@ -278,7 +273,19 @@ def _trend_txt(t, short=False):
 
 
 def _days_txt(x):
-    return 'en cálculo' if x is None else 'el mismo día' if x < 0.5 else f'~{num(x)} días'
+    """'2 a 5 días' · sin crecidas medidas suficientes se dice, no se estima."""
+    if x is None:
+        return 'sin medición'
+    if x['hi'] <= 1:
+        return 'hasta 1 día' if x['hi'] else 'el mismo día'
+    txt = f"hasta {num(x['hi'])} días" if not x['lo'] else f"{num(x['lo'])} a {num(x['hi'])} días"
+    return txt + (f" (lo más común, {num(x['days'])})" if x.get('days') and x['hi'] - x['lo'] >= 5 else '')
+
+
+def travel_text(r):
+    if r.get('lo') is None:
+        return 'punto de partida' if r.get('is_ref') else 'sin medición'
+    return f"{_days_txt(r)} desde {r['from']}"
 
 
 def _litoral_nino(phase):
@@ -304,7 +311,7 @@ def local_data(d, sid, today=None):
     lvl = i.get('level') or s.get('danger') or 'Sin dato'
     act_key = {'Evacuación': 'Peligro'}.get(lvl, lvl)
     actions = (rv.get('actions') or cc.ACTIONS).get(act_key) or cc.ACTIONS['Normal']
-    edges, lags = _graph()
+    edges, times = _graph()
     norm_st = (cc.load_normals().get('stations') or {}).get(sid) or {}
 
     # ── crecida en camino (alertas activas que llegan acá)
@@ -324,24 +331,24 @@ def local_data(d, sid, today=None):
     hw = {b['id']: b for b in (d.get('headwaters') or {}).get('basins') or []}
     basins = []
     for cfg in cc.BASINS:
-        reach = downstream_days(cfg['outlet'], edges, lags)
+        reach = downstream_days(cfg['outlet'], edges, times)
         if sid not in reach:
             continue
         b = hw.get(cfg['id']) or {}
-        lag = reach[sid]
+        tr = reach[sid]
         lo, hi = cfg['response']
         lv = (alert_lv.get(cfg['id']) or {}).get('level') or (cc.rain_level(b)[0] if b else None) or ('Normal' if b.get('status') == 'recibido' else '—')
         start = b.get('rain_center') or b.get('rain_from')
-        win = (f"{dm(cc._add_days(start, lo + lag))} al {dm(cc._add_days(start, hi + lag))}" if (start and lag is not None) else '')
+        win = (f"{dm(cc._add_days(start, lo + tr['lo']))} al {dm(cc._add_days(start, hi + tr['hi']))}" if (start and tr) else '')
         basins.append({'name': cfg['name'], 'group': cfg['group'], 'where': cfg['where'],
-                       'travel': (f"{num(lo + lag)}–{num(hi + lag)} días" if lag is not None else f"{num(lo)}–{num(hi)} días a {(st.get(cfg['outlet']) or {}).get('place', '')} + tramo en cálculo"),
-                       'lo': lo + (lag or 0),
+                       'travel': (f"{num(lo + tr['lo'])}–{num(hi + tr['hi'])} días" if tr else f"{num(lo)}–{num(hi)} días a {(st.get(cfg['outlet']) or {}).get('place', '')} + tramo sin medición suficiente"),
+                       'lo': lo + (tr or {}).get('lo', 0),
                        'mm': num(b.get('median_mm')) if b.get('status') == 'recibido' else '—',
                        'range': f"{num(b.get('p10_mm'))}–{num(b.get('p90_mm'))}" if b.get('status') == 'recibido' else '—',
                        'ratio': f"{num(b.get('ratio'), 1)}×" if b.get('ratio') is not None else '—', 'ratio_v': b.get('ratio'),
                        'p100': f"{num(b.get('p_ge100'))} %" if b.get('p_ge100') is not None else '—',
                        'heavy': (f"{dm(b['rain_from'])} al {dm(b['rain_to'])}" if b.get('rain_from') else ''),
-                       'window': win, 'level': lv, 'tone': TONE_H.get(lv, 'idle'), 'median': b.get('median_mm'), 'known': lag is not None})
+                       'window': win, 'level': lv, 'tone': TONE_H.get(lv, 'idle'), 'median': b.get('median_mm'), 'known': tr is not None})
     basins.sort(key=lambda x: (not x['known'], x['lo']))
 
     # ── represas río arriba (ONS, medido)
@@ -349,7 +356,7 @@ def local_data(d, sid, today=None):
     for x in (d.get('dams') or {}).get('dams') or []:
         if x.get('status') != 'recibido' or not x.get('outlet'):
             continue
-        reach = downstream_days(x['outlet'], edges, lags)
+        reach = downstream_days(x['outlet'], edges, times)
         if sid in reach:
             dams.append({'name': x['name'], 'river': x['river'], 'out': num(x.get('outflow')), 'in': num(x.get('inflow')),
                          'change': f"{sign(x.get('change_7d_pct'), 0)} %" if x.get('change_7d_pct') is not None else '—',
@@ -369,12 +376,13 @@ def local_data(d, sid, today=None):
     for u in st:
         if u == sid:
             continue
-        reach = downstream_days(u, edges, lags)
+        reach = downstream_days(u, edges, times)
         if sid in reach:
             ups.append((reach[sid], u))
-    ups.sort(key=lambda t: (t[0] is None, t[0] or 0))
+    order = lambda t: (t[0] is None, (t[0] or {}).get('hi', 0))
+    ups.sort(key=order)
     upstream = [row(u, dd) for dd, u in reversed(ups[:8])]
-    down = sorted(((v, k) for k, v in downstream_days(sid, edges, lags).items() if k != sid), key=lambda t: (t[0] is None, t[0] or 0))
+    down = sorted(((v, k) for k, v in downstream_days(sid, edges, times).items() if k != sid), key=order)
     downstream = [row(k, v) for v, k in down[:5]]
 
     # ── caudal contra la historia (GloFAS)
@@ -467,10 +475,83 @@ def local_data(d, sid, today=None):
         'arrivals': arrivals, 'basins': basins, 'dams': dams, 'upstream': upstream, 'downstream': downstream,
         'flow': flow, 'nino': nino_out, 'actions': actions, 'weather': weather,
         'country': _country(sid), 'phones': PHONES[_country(sid)],
-        'lags_period': (cc.load_normals().get('lags_period') or '20 años'),
+        'travel_period': (cc.load_normals().get('travel_period') or '20 años'),
         'picture': None, 'flood': None,
         'url': 'observatorio-agro.vercel.app/alertas',
     }
+
+
+# ───────────────────────────── carta de recomendaciones ─────────────────────────────
+LETTER_TEMPLATE = os.path.join(BASE, 'carta.typ')
+# Localidades sin nivel oficial: la escala más cercana del mismo río, para no aconsejar como si estuviera todo normal
+LETTER_NEAR = {'paraguay-concepcion': 'paraguay-asuncion', 'paraguay-pilar': 'paraguay-humaita', 'uruguay-soberbio': 'uruguay-santotome',
+               'uruguay-albaposse': 'uruguay-santotome', 'uruguay-fraybentos': 'uruguay-cdeluruguay'}
+
+
+def letter_map(d, sid):
+    """Esquema de la cuenca para la carta: ríos (de escala en escala), nivel de cada ciudad y lluvia pronosticada en el norte."""
+    x0, x1, y0, y1 = -67.0, -43.5, -35.2, -13.0
+    xy = lambda la, lo: [round((lo - x0) / (x1 - x0), 4), round((y1 - la) / (y1 - y0), 4)]
+    st = {s['id']: s for s in d['rivers']['stations']}
+    label = {'parana-posadas', 'parana-corrientes', 'parana-goya', 'parana-santafe', 'parana-rosario', 'paraguay-concepcion', 'paraguay-asuncion',
+             'paraguay-formosa', 'uruguay-libres', 'uruguay-concordia', 'iguazu-cataratas'} | {sid}
+    rain = [(b, next(x for x in cc.BASINS if x['id'] == b['id'])['points']) for b in (d.get('headwaters') or {}).get('basins') or [] if b.get('median_mm') is not None]
+    return {'rivers': [[xy(st[k]['lat'], st[k]['lon']) for k in ch['stations'] if k in st] for ch in cc.CHAINS],
+            'places': [{'p': xy(s['lat'], s['lon']), 'tone': TONE_H.get((s.get('ina') or {}).get('level'), 'idle'), 'name': s['place'].split(' · ')[0] if s['id'] in label else '',
+                        'me': s['id'] == sid} for s in st.values()],
+            'rain': [{'p': xy(sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p)), 'mm': round(b['median_mm'])} for b, p in rain]}
+
+
+def letter_data(d, sid, today=None):
+    """Carta para autoridades y vecinos de una localidad: nivel de hoy, qué hacer, cuánto tarda el agua, fuentes y guía."""
+    import recomendaciones as rc
+    today = today or date.today()
+    s = next((x for x in (d.get('rivers') or {}).get('stations') or [] if x['id'] == sid), None)
+    if not s:
+        raise ValueError('Localidad desconocida')
+    import cinco
+    norm = cc.load_normals()
+    i = s.get('ina') or {}; pais = _country(sid)
+    has = i.get('height') is not None
+    official = i.get('level')
+    lvl, near_txt = rc.nivel_carta(official or 'Normal'), ''
+    if not official:                                        # sin nivel oficial: el peor entre el modelo y la escala vecina, y nunca menos que Atención
+        orden = list(rc.NIVELES)
+        near = next((x for x in d['rivers']['stations'] if x['id'] == LETTER_NEAR.get(sid)), None) or {}
+        ln = (near.get('ina') or {}).get('level')
+        lvl = max(['Atención', rc.nivel_carta(s.get('danger') or 'Normal'), rc.nivel_carta(ln or 'Normal')], key=orden.index)
+        near_txt = f" En {near['place']}, la escala más cercana, el río está en nivel {'de ' if ln == 'Evacuación' else ''}{ln.lower()}." if ln else ''
+    old = has and (today - date.fromisoformat(i['date'])).days > 3
+    now = ''
+    if has:
+        g = i.get('gauge')
+        now = f"Altura{f' ({g})' if g else ''}: {m2(i['height'])} el {dm(i['date'])}."
+        if old:
+            now += ' La lectura tiene más de tres días: confirmar la altura antes de decidir.'
+    elif s.get('ratio') is not None:
+        now = f"DOTS no tiene una altura medida acá. El caudal calculado por un modelo es {num(s['ratio'], 1)} veces lo normal para la fecha."
+    else:
+        now = 'DOTS no tiene una altura medida acá.'
+    if not official:
+        now += near_txt + ' Confirmar la altura con el organismo local.'
+    rec = (norm.get('stations') or {}).get(sid, {}).get('height_record') or {}
+    beyond = bool(has and rec.get('value') and i['height'] > rec['value'])
+    if beyond:
+        now += f" Es más alta que cualquier altura registrada entre 2005 y 2024 ({m2(rec['value'])} en {my(rec['date'])})."
+    actions = (d.get('rivers') or {}).get('actions') or cc.ACTIONS
+    farm = [a for a in actions['Peligro' if lvl == 'Evacuación' else lvl] if 'Defensa Civil' not in a]
+    return {'title': f"Recomendaciones para {s['place']} · DOTS y Diario Federal", 'generated': f'{today.day} de {MONTHS[today.month - 1]} de {today.year}',
+            'place': s['place'], 'level_text': (f"Río {s['river']}: nivel de {lvl.lower()}" if lvl != 'Normal' else f"Río {s['river']}: nivel normal") if official else f"Río {s['river']}: sin nivel oficial acá. Prepararse como en {lvl.lower()}",
+            'tone': TONE_H.get(lvl, 'idle'), 'now': now, 'rec': rc.recomendaciones(sid, lvl, pais), 'farm': farm,
+            'cinco': cinco.cinco(d, sid), 'mapa': letter_map(d, sid), 'period': (norm.get('travel_period') or '2005-2024').replace('-', ' a '), 'beyond': beyond,
+            'sources': rc.FUENTES, 'guide': rc.GUIA, 'site': 'observatorio-agro.vercel.app',
+            'country': pais, 'phones': ' · '.join(f'{b} {a}' for a, b in PHONES[pais])}
+
+
+def letter_pdf(d, sid, today=None):
+    import typst
+    data = json.dumps(letter_data(d, sid, today), ensure_ascii=False, default=str)
+    return typst.compile(LETTER_TEMPLATE, root=BASE, font_paths=[FONTS], ignore_system_fonts=True, sys_inputs={'data': data})
 
 
 # ───────────────────────────── foto satelital de la localidad ─────────────────────────────

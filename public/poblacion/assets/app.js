@@ -239,6 +239,7 @@ $('flood-place').addEventListener('change',async()=>{const id=$('flood-place').v
       const circle=L.circle([lat,lon],{radius:rad,color:'#0f9fa6',weight:2,fill:false}).addTo(m);
       const dlat=rad/111320,dlon=rad/(111320*Math.max(Math.cos(lat*Math.PI/180),.2));
       const box4=[[lat-dlat,lon-dlon],[lat+dlat,lon+dlon]];
+      m.fitBounds(box4,{padding:[20,20]});        // con el recuadro: circle.getBounds() falla si el mapa todavía no tiene vista
       let overlay=null;
       const marker=L.marker([lat,lon]).addTo(m).bindPopup('<b>'+String(d.place).replace(/[&<>"']/g,'')+'</b><br>Escala del río '+String(d.river).replace(/[&<>"']/g,''));
       function people(t){const b=(d.bands||[]).find(x=>x.up_to_m===t);return b?number(b.people):'Sin dato';}
@@ -255,7 +256,6 @@ $('flood-place').addEventListener('change',async()=>{const id=$('flood-place').v
       for(const t of [1,2,3,5,10]){const btn=make('button','Hasta '+t+' m');btn.type='button';btn.className='secondary';btn.dataset.m=t;
         const sc=(d.scenarios||[]).find(x=>x.band_m===t);if(sc)btn.textContent+=' · '+sc.label.replace('Nivel de ','');
         btn.addEventListener('click',()=>draw(t));pick.append(btn);}
-      m.fitBounds(circle.getBounds(),{padding:[20,20]});
       setTimeout(()=>m.invalidateSize(),100);
       draw(band);
     }

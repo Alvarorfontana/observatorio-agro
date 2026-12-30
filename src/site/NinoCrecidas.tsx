@@ -77,7 +77,7 @@ export function NinoCrecidas() {
     finally { setPdfBusy(false); }
   };
 
-  return <section className="cp-block ncr" aria-label="Amenaza de crecida por período de retorno">
+  return <section className="cp-block ncr" id="hasta-donde" aria-label="Amenaza de crecida por período de retorno">
     <h3>Amenaza de crecida por período de retorno <small>JRC Global River Flood Hazard Maps v2.1 (Copernicus EMS) · LISFLOOD-FP · 90 m</small></h3>
     <p className="cp-note">Hasta dónde llega el agua del río según el modelo del JRC, para crecidas que ocurren cada 10, 20, 50, 75, 100, 200 y 500 años. Se cruza con la población que vive en 10 km a la redonda (WorldPop 2020) y con las crecidas observadas por satélite entre 2000 y 2018 (Global Flood Database).</p>
 

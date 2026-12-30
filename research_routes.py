@@ -390,17 +390,10 @@ def research_data(name):
         if a not in ids or b not in ids: return jsonify({'status':'sin dato','error':'Localidad desconocida'}),400
         reach=ccr.downstream_days(a)
         if b not in reach: return jsonify({'status':'sin dato','error':f"{ids[b]['place']} no está río abajo de {ids[a]['place']}"}),200
-        edges,lags=ccr._graph()
-        # camino tramo por tramo
-        path=[b]
-        while path[-1]!=a:
-            prev=next((u for u,ds in edges.items() if path[-1] in ds and u in reach),None)
-            if prev is None: break
-            path.append(prev)
-        path=path[::-1]
-        tramos=[{'desde':ids[u]['place'],'hasta':ids[v]['place'],'dias':(lags.get(f'{u}>{v}') or {}).get('days'),'corr':(lags.get(f'{u}>{v}') or {}).get('corr')} for u,v in zip(path,path[1:])]
-        return jsonify({'status':'recibido','data':{'desde':ids[a]['place'],'hasta':ids[b]['place'],'dias':reach[b],'tramos':tramos,
-                        'periodo':cca.load_normals().get('lags_period')}})
+        t=reach[b]
+        if not t: return jsonify({'status':'sin dato','error':'No hay crecidas medidas suficientes entre esas dos localidades'}),200
+        return jsonify({'status':'recibido','data':{'desde':ids[a]['place'],'hasta':ids[b]['place'],'dias':t['days'],'dias_min':t['lo'],'dias_max':t['hi'],
+                        'crecidas':t['cases'],'metodo':t['kind'],'texto':ccr._days_txt(t),'periodo':cca.load_normals().get('travel_period')}})
     if name=='carbono-suelo':
         try:
             lat=float(request.args.get('lat','')); lon=float(request.args.get('lon',''))
@@ -490,16 +483,17 @@ def research_data(name):
     if name=='alertas-resumen':
         try: return jsonify(cca.resumen())
         except Exception as e: return _upstream_error(e)
-    if name=='localidad-informe':
+    if name in ('localidad-informe','localidad-carta'):
         sid=request.args.get('id','')
         if sid not in {x['id'] for x in cca.STATIONS}:return jsonify({'status':'sin dato','error':'Localidad desconocida'}),400
         try:
             res=cca.analyze()
             if res.get('status')!='recibido':return jsonify({'status':'sin dato','error':res.get('error') or 'Sin datos de la cuenca'}),502
-            out=ccr.local_pdf(res['data'],sid)
+            carta=name=='localidad-carta'
+            out=(ccr.letter_pdf if carta else ccr.local_pdf)(res['data'],sid)
             place=next(x['place'] for x in cca.STATIONS if x['id']==sid)
             safe=''.join(ch if ch.isalnum() else '-' for ch in place.encode('ascii','ignore').decode()).strip('-')
-            fname=f"DOTS-Alerta-{safe}-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.pdf"
+            fname=f"DOTS-{'Recomendaciones' if carta else 'Alerta'}-{safe}-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.pdf"
             return Response(out,mimetype='application/pdf',headers={'Content-Disposition':f'attachment; filename="{fname}"','Cache-Control':'no-store'})
         except Exception as e: return _upstream_error(e)
     if name=='cuenca-informe':

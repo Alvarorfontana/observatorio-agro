@@ -1,4 +1,5 @@
 // Panel "Cuenca del Plata": El Niño semanal, lluvia en las cabeceras, ríos, tiempos de traslado y qué hacer.
+import { GuiaVariables } from "./GuiaVariables";
 import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 
@@ -76,7 +77,7 @@ const EMERGENCY: Record<string, [string, string][]> = {
   Paraguay: [["Emergencias", "911"]],
   Uruguay: [["Emergencias", "911"]],
 };
-const COUNTRY = (id: string) => id === "paraguay-bahianegra" || id === "paraguay-concepcion" ? "Paraguay" : id === "uruguay-fraybentos" ? "Uruguay" : "Argentina";
+const COUNTRY = (id: string) => ["paraguay-bahianegra", "paraguay-concepcion", "paraguay-asuncion", "paraguay-pilar", "paraguay-humaita"].includes(id) ? "Paraguay" : id === "uruguay-fraybentos" ? "Uruguay" : "Argentina";
 const levelOf = (s: Data) => s?.ina?.level || s?.danger || null;
 
 // Resumen de la cuenca: cuántos puertos en cada nivel y cuántos subiendo
@@ -260,7 +261,15 @@ async function shareCard(s: Data, arrivals: Data[], wx?: Data | null) {
 }
 
 // ¿Cómo está mi localidad?
-function Locality({ stations, alerts, actions, weather }: { stations: Data[]; alerts: Data[]; actions: Data; weather?: Data | null }) {
+// Las cinco variables de una localidad y la contingencia de cada una (se calculan en cinco.py)
+function Cinco({ xs, place }: { xs: Data[]; place: string }) {
+  return <div className="cinco" id="cinco"><h4>Las cinco variables para {place}</h4><ol>
+    {xs.map(x => <li key={x.id} className={x.tono} id={x.id === "zona" ? "lluvia-zona" : undefined}>
+      <b>{x.titulo}</b><p>{x.hoy}</p><p className="cinco-hacer"><strong>Contingencia:</strong> {x.hacer}</p></li>)}
+  </ol></div>;
+}
+
+function Locality({ stations, alerts, actions, weather, cinco }: { stations: Data[]; alerts: Data[]; actions: Data; weather?: Data | null; cinco?: Data | null }) {
   const order = ["Evacuación", "Alerta", "Atención"];
   const initial = useMemo(() => {
     let id = ""; try { id = localStorage.getItem("dots-localidad") || ""; } catch { /* sin almacenamiento */ }
@@ -278,7 +287,7 @@ function Locality({ stations, alerts, actions, weather }: { stations: Data[]; al
   const pick = (id: string) => { setSel(id); try { localStorage.setItem("dots-localidad", id); } catch { /* sin almacenamiento */ } };
   const wx: Data | null = weather?.stations?.[s.id] || null;
   const wa = `https://wa.me/?text=${encodeURIComponent(shareText(s, arrivals, act, wx))}`;
-  return <div className="cp-block cp-local">
+  return <div className="cp-block cp-local" id="mi-ciudad">
     <h3>¿Cómo está mi localidad? <small>Elegí tu ciudad: altura de hoy, niveles oficiales, tendencia y qué hacer</small></h3>
     <div className="cp-local-card">
       <div className="cp-local-head">
@@ -288,6 +297,7 @@ function Locality({ stations, alerts, actions, weather }: { stations: Data[]; al
         {lvl && <span className={`cp-big-level ${LEVEL_TONE[lvl]}`}>{lvl}</span>}
         <div className="cp-share">
           <a className="cp-pdf-local" href={`/api/fuentes/localidad-informe?id=${s.id}`} download>Informe de {s.place} · PDF</a>
+          <a className="cp-pdf-local cp-carta" href={`/api/fuentes/localidad-carta?id=${s.id}`} download>Qué hacer en {s.place} · carta en PDF</a>
           <a className="cp-pdf-local" href={`/poblacion?localidad=${s.id}#crecidas`}>Personas en la zona baja de {s.place} →</a>
           <a className="cp-wa" href={wa} target="_blank" rel="noreferrer">Enviar parte por WhatsApp</a>
           <button className="cp-img" onClick={() => void shareCard(s, arrivals, wx)}>Compartir imagen</button>
@@ -304,6 +314,7 @@ function Locality({ stations, alerts, actions, weather }: { stations: Data[]; al
         <HeightChart i={i} />
         <p className="cp-legend"><i className="l-obs" /> altura medida (INA) <i className="l-fc" /> pronóstico INA y rango <i className="l-alert" /> alerta <i className="l-evac" /> evacuación</p>
       </> : <p className="cp-note">Esta localidad no tiene escala del INA. Nivel según el caudal (GloFAS): {s.discharge != null ? `${nf(s.discharge)} m³/s${s.ratio != null ? `, ${nf(s.ratio, 1)} veces lo normal` : ""}` : "sin dato"}.</p>}
+      {cinco?.[s.id] && <Cinco xs={cinco[s.id]} place={s.place} />}
       {arrivals.length > 0 && <div className="cp-local-arrivals"><b>Crecida en camino</b>{arrivals.map(a => <p key={a.name}><span className={`cp-chip ${LEVEL_TONE[a.level]}`}>{a.level}</span> lluvia en {a.name}: repunte esperado entre el <strong>{dm(a.window[0])}</strong> y el <strong>{dm(a.window[1])}</strong>.</p>)}</div>}
       {wx && <div className={`cp-local-wx ${wx.nivel === "Alerta" ? "risk" : wx.nivel === "Atención" ? "alert" : "ok"}`}><b>Temporales y frentes · próximos 5 días</b>
         {wx.eventos.length ? wx.eventos.map((e: Data) => <p key={e.tipo}><span className={`cp-chip ${e.nivel === "Alerta" ? "risk" : "alert"}`}>{e.nivel}</span> <b>{e.tipo}</b> ({e.cuando}): {e.texto}</p>)
@@ -317,7 +328,17 @@ function Locality({ stations, alerts, actions, weather }: { stations: Data[]; al
 }
 
 // Mapa de alertas: localidades pintadas por nivel
-function AlertMap({ stations, onPick }: { stations: Data[]; onPick?: (id: string) => void }) {
+type Vista = "rio" | "demora" | "norte" | "zona";
+const VISTAS: [Vista, string, string][] = [
+  ["rio", "Río hoy", "Cada ciudad, pintada por el nivel oficial de su escala. Tocá un punto para ver el detalle."],
+  ["demora", "Cuánto demora", "Días que tarda el pico de una crecida, contados desde las ciudades marcadas como «salida». Acercá el mapa para ver más ciudades. El rango reúne a 8 de cada 10 crecidas medidas."],
+  ["norte", "Lluvia en el norte", "Milímetros que esperan los modelos en 15 días en cada zona que aporta agua. Tocá un círculo para ver el nombre. Azul más oscuro: más lluvia que lo normal para la época."],
+  ["zona", "Lluvia en la zona", "Milímetros pronosticados en cada ciudad para los próximos 5 días. Tocá un círculo para ver el nombre."],
+];
+const azul = (x: number) => x >= 1 ? "#0b3c6f" : x >= .66 ? "#1f6fb2" : x >= .33 ? "#64a7d8" : "#b5d4ea";
+
+function AlertMap({ stations, onPick, basins = [], travel = [], weather }: { stations: Data[]; onPick?: (id: string) => void; basins?: Data[]; travel?: Data[]; weather?: Data | null }) {
+  const [vista, setVista] = useState<Vista>("rio");
   const ref = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const floodRef = useRef<L.TileLayer.WMS | null>(null);
@@ -344,19 +365,51 @@ function AlertMap({ stations, onPick }: { stations: Data[]; onPick?: (id: string
     map.on("zoomend", showAll);
     map.createPane("flood"); map.getPane("flood")!.style.zIndex = "350";
     const pts: L.LatLngExpression[] = [];
-    stations.forEach(s => {
+    // Otras vistas: un círculo con el número al lado
+    const punto = (la: number, lo: number, color: string, radio: number, texto: string, detalle: string, id?: string, adentro = false) => {
+      const m = L.circleMarker([la, lo], { radius: radio, color: "#fff", weight: 2, fillColor: color, fillOpacity: .92 }).addTo(map);
+      m.bindTooltip(texto, adentro ? { permanent: true, direction: "center", className: "cp-num" } : { permanent: true, direction: "right", offset: [radio - 1, 0], className: "cp-lbl" }); m.bindPopup(detalle);
+      if (id && onPick) m.on("dblclick", () => onPick(id));
+      pts.push([la, lo]);
+    };
+    if (vista === "norte") basins.forEach(b => {
+      if (b.lat == null || b.median_mm == null) return;
+      punto(b.lat, b.lon, azul(((b.ratio ?? 1) - .8) / 1), Math.min(21, 13 + b.median_mm / 30), nf(b.median_mm),
+        `<b>${b.name}</b><br>${b.where}<br>${nf(b.median_mm)} mm en 15 días${b.ratio != null ? ` · ${nf(b.ratio, 1)} veces lo normal` : ""}`, undefined, true);
+    });
+    if (vista === "zona") stations.forEach(s => {
+      const ll = weather?.stations?.[s.id]?.lluvia; if (s.lat == null || !ll) return;
+      punto(s.lat, s.lon, azul(ll.mm / 60), 12 + Math.min(8, ll.mm / 12), nf(ll.mm), `<b>${s.place}</b><br>${nf(ll.mm)} mm en ${ll.dias} días. Día más fuerte: ${dm(ll.max_dia)}, ${nf(ll.max_mm)} mm`, s.id, true);
+    });
+    if (vista === "demora") travel.forEach(ch => ch.rows.forEach((x: Data) => {
+      const s = stations.find(y => y.id === x.id); if (s?.lat == null) return;
+      if (x.lo != null) punto(s.lat, s.lon, azul(1 - x.hi / 30), 8, `${s.place}: ${x.lo > 0 ? `${nf(x.lo)} a ` : "hasta "}${nf(x.hi)} días`, `<b>${s.place}</b><br>${x.lo > 0 ? `De ${nf(x.lo)} a` : "Hasta"} ${nf(x.hi)} días desde ${x.from}<br>${nf(x.cases)} crecidas medidas`, s.id);
+      else if (x.is_ref) punto(s.lat, s.lon, "#10222b", 9, `${s.place}: salida`, `<b>${s.place}</b><br>Desde acá se cuentan los días`, s.id);
+    }));
+    if (vista === "rio") stations.forEach(s => {
       if (s.lat == null) return;
-      const lvl = levelOf(s) || "Normal"; const i = s.ina || {};
-      const m = L.circleMarker([s.lat, s.lon], { radius: lvl === "Normal" ? 6 : 9, color: "#fff", weight: 2, fillColor: LEVEL_COLOR[lvl] || "#98a2b3", fillOpacity: 0.95 }).addTo(map);
+      const lvl = levelOf(s) || "Sin dato"; const i = s.ina || {}; const leve = lvl === "Normal" || lvl === "Sin dato";
+      const m = L.circleMarker([s.lat, s.lon], { radius: leve ? 6 : 9, color: "#fff", weight: 2, fillColor: LEVEL_COLOR[lvl] || "#98a2b3", fillOpacity: 0.95 }).addTo(map);
       m.bindPopup(`<b>${s.place}</b> · río ${s.river}<br>${lvl}${i.height != null ? ` · ${nf(i.height, 2)} m (alerta ${nf(i.alert, 2)})` : ""}`);
-      m.bindTooltip(s.place, { permanent: true, direction: "right", offset: [8, 0], className: `cp-lbl${lvl === "Normal" ? " cp-lbl-normal" : ""}` });
+      m.bindTooltip(s.place, { permanent: true, direction: "right", offset: [8, 0], className: `cp-lbl${leve ? " cp-lbl-normal" : ""}` });
       if (onPick) m.on("click", () => onPick(s.id));
       pts.push([s.lat, s.lon]);
     });
     if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.15));
     showAll();
+    // Carteles que se pisan: queda el primero; al acercar el mapa aparecen los demás
+    const despejar = () => {
+      const libres: DOMRect[] = [];
+      ref.current?.querySelectorAll<HTMLElement>(".cp-lbl, .cp-num").forEach(el => {
+        el.style.visibility = "";
+        const a = el.getBoundingClientRect(); if (!a.width) return;
+        if (libres.some(b => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)) el.style.visibility = "hidden"; else libres.push(a);
+      });
+    };
+    map.on("zoomend moveend", () => setTimeout(despejar, 60));
+    setTimeout(despejar, 120);
     return () => { map.remove(); mapRef.current = null; floodRef.current = null; };
-  }, [stations]);
+  }, [stations, vista, basins, travel, weather]);
   // Agua de crecida de Copernicus GFM: el navegador pide el mapa directo a EODC
   useEffect(() => {
     const map = mapRef.current;
@@ -365,10 +418,12 @@ function AlertMap({ stations, onPick }: { stations: Data[]; onPick?: (id: string
     const opts: any = { layers: gfm.flood, format: "image/png", transparent: true, opacity: 0.85, pane: "flood", attribution: "Copernicus GFM (EMS) · EODC" };
     if (gfm.date) opts.time = gfm.date;
     floodRef.current = L.tileLayer.wms(gfm.wms, opts).addTo(map);
-  }, [gfm, showFlood, stations]);
-  return <div className="cp-block">
-    <h3>Mapa de alertas <small>34 localidades pintadas por nivel · acercá para ver todos los nombres · tocá un punto para ver el detalle</small></h3>
-    <div className="cp-mapbox"><div ref={ref} className="cp-leaflet" /><div className="cp-map-legend">{["Normal", "Atención", "Alerta", "Evacuación"].map(l => <span key={l}><i style={{ background: LEVEL_COLOR[l] }} />{l}</span>)}</div></div>
+  }, [gfm, showFlood, stations, vista, basins, travel, weather]);
+  return <div className="cp-block" id="mapa">
+    <h3>El mapa de la crecida <small>Elegí qué querés ver</small></h3>
+    <div className="cp-vistas" role="group" aria-label="Qué mostrar en el mapa">{VISTAS.map(([k, t]) => <button key={k} type="button" aria-pressed={vista === k} onClick={() => setVista(k)}>{t}</button>)}</div>
+    <p className="cp-note cp-vista-txt">{VISTAS.find(x => x[0] === vista)![2]}</p>
+    <div className="cp-mapbox"><div ref={ref} className="cp-leaflet" />{vista === "rio" && <div className="cp-map-legend">{["Normal", "Atención", "Alerta", "Evacuación", "Sin dato"].map(l => <span key={l}><i style={{ background: LEVEL_COLOR[l] || "#98a2b3" }} />{l}</span>)}</div>}</div>
     {gfm?.flood && <p className="cp-note"><label style={{ cursor: "pointer" }}><input type="checkbox" checked={showFlood} onChange={e => setShowFlood(e.target.checked)} /> Mostrar agua de crecida detectada por radar (Copernicus GFM{gfm.date ? `, ${dm(gfm.date)}` : ""})</label>. Acercá el mapa para verla: marca el agua fuera de su lugar habitual a 20 m de resolución.</p>}
   </div>;
 }
@@ -439,7 +494,7 @@ export function AlertasTeaser() {
   </section>;
 }
 
-// Tránsito de una crecida entre dos puertos (desfases medios de 20 años)
+// Tránsito de una crecida entre dos puertos (crecidas medidas por el INA)
 function Transito({ stations }: { stations: Data[] }) {
   const [a, setA] = useState("parana-corrientes"), [b, setB] = useState("parana-rosario"), [r, setR] = useState<Data | null>(null), [busy, setBusy] = useState(false);
   const calc = async () => {
@@ -449,15 +504,12 @@ function Transito({ stations }: { stations: Data[] }) {
   };
   const opts = (id: string, set: (v: string) => void) => <select value={id} onChange={e => { set(e.target.value); setR(null); }}>{RIVER_ORDER.map(rn => <optgroup key={rn} label={`Río ${rn}`}>{stations.filter(x => x.river === rn).map(x => <option key={x.id} value={x.id}>{x.place}</option>)}</optgroup>)}</select>;
   const d = r?.data;
-  return <div className="cp-block">
-    <h3>¿Cuándo llega la crecida? <small>Elegí un puerto de origen y uno río abajo · desfase medio entre puertos</small></h3>
+  return <div className="cp-block" id="cuanto-tarda">
+    <h3>¿Cuándo llega la crecida? <small>Elegí un puerto de origen y uno río abajo · según crecidas medidas</small></h3>
     <div className="cp-transit"><label>Desde {opts(a, setA)}</label><label>Hasta {opts(b, setB)}</label><button className="cult-go" onClick={() => void calc()} disabled={busy}>{busy ? "Calculando…" : "Calcular"}</button></div>
     {r && (r.status !== "recibido" ? <p className="cp-note">{r.error || "Sin dato."}</p> : <>
-      <p className="cp-transit-res">Lo que hoy pasa por <b>{d.desde}</b> llega a <b>{d.hasta}</b> en {d.dias == null ? <b>— (hay tramos todavía en cálculo)</b> : <b>{d.dias < 0.5 ? "el mismo día" : `unos ${nf(d.dias)} días`}</b>}.</p>
-      <div className="cp-table-wrap"><table className="cp-table"><thead><tr><th>Tramo</th><th>Días</th><th>Ajuste</th></tr></thead><tbody>
-        {d.tramos.map((t: Data) => <tr key={t.desde + t.hasta}><td>{t.desde} → {t.hasta}</td><td>{t.dias == null ? "en cálculo" : nf(t.dias)}</td><td>{t.corr == null ? "—" : t.corr >= 0.7 ? "firme" : t.corr >= 0.5 ? "aceptable" : "débil"}</td></tr>)}
-      </tbody></table></div>
-      <p className="cp-note">Desfase que maximiza la correlación entre los caudales diarios de cada par de puertos ({d.periodo || "20 años"}). Es un promedio: con el río muy alto la onda puede viajar distinto, y las represas cambian los tiempos. Orientativo.</p>
+      <p className="cp-transit-res">El pico de una crecida que pasa por <b>{d.desde}</b> llega a <b>{d.hasta}</b> en <b>{d.texto}</b>.</p>
+      <p className="cp-note">{d.metodo === "medido" ? `Medido en ${nf(d.crecidas)} crecidas reales con alturas del INA (${d.periodo || "20 años"}): el rango reúne a 8 de cada 10.` : d.metodo === "compuesto" ? `Suma de dos tramos medidos con alturas del INA (${d.periodo || "20 años"}).` : "Estimación amplia: la represa Yacyretá regula este tramo y no deja ver el pico."} Las crecidas grandes suelen tardar más; la lluvia local u otro río pueden adelantarlas. No fija la hora de una evacuación: la ordena Defensa Civil.</p>
     </>)}
   </div>;
 }
@@ -499,7 +551,7 @@ function Temporales({ stations, weather }: { stations: Data[]; weather?: Data | 
   }, [stations, weather]);
   const con = rows?.filter(r => r.a.nivel !== "Normal") || [];
   const ver = all ? rows || [] : con;
-  return <div className="cp-block">
+  return <div className="cp-block" id="tormentas">
     <h3>Temporales y frentes <small>Presión, cambios bruscos de temperatura, ráfagas y calor · próximos 5 días en las 34 localidades</small></h3>
     {err && <p className="cp-note">{err}</p>}
     {!rows && !err && <p className="cp-note">Analizando el pronóstico hora por hora…</p>}
@@ -532,6 +584,7 @@ function Sudestada({ data }: { data?: Data | null }) {
   </div>;
 }
 
+const SIN: Data[] = [];
 export function CuencaPanel() {
   const [res, setRes] = useState<Data | null>(null), [err, setErr] = useState(""), [pickKey, setPickKey] = useState(0);
   useEffect(() => {
@@ -554,12 +607,14 @@ export function CuencaPanel() {
       <a className="cp-pdf" href="/api/fuentes/cuenca-informe" download>Informe general de la cuenca · PDF ↓</a>
       <p>Las crecidas del Paraná y del Uruguay nacen en las cabeceras: el sur de Brasil, el Alto Paraná y el Pantanal. El Niño carga de lluvia esa zona en primavera y verano. Acá se sigue la cadena completa: el océano, la lluvia que viene, los ríos hoy y cuánto tarda el agua en llegar.</p>
     </div>
+    <GuiaVariables listo={!!res} />
     {err && <p className="rp-error">{err} No se muestran valores supuestos.</p>}
     {!res && !err && <p className="cp-loading">Consultando NOAA, ECMWF, GFS y GloFAS…</p>}
 
     {rv?.stations && <Summary stations={rv.stations} />}
-    {rv?.stations && <Locality key={pickKey} stations={rv.stations} alerts={al} actions={rv.actions} weather={res?.weather} />}
-    {res?.alerts && <div className="cp-block cp-alerts">
+    {rv?.stations && <Locality key={pickKey} stations={rv.stations} alerts={al} actions={rv.actions} weather={res?.weather} cinco={res?.cinco} />}
+    {rv?.stations && <AlertMap stations={rv.stations} basins={hw?.basins || SIN} travel={rv.travel || SIN} weather={res?.weather} onPick={id => { try { localStorage.setItem("dots-localidad", id); } catch { /* sin almacenamiento */ } setPickKey(k => k + 1); document.querySelector(".cp-local")?.scrollIntoView({ behavior: "smooth" }); }} />}
+    {res?.alerts && <div className="cp-block cp-alerts" id="viene-agua">
       <h3>Alertas activas · lluvia en las cabeceras <small>Se recalcula con cada pronóstico · lluvia ECMWF + GFS, estado del río y represas</small></h3>
       {active.length ? <div className="cp-alert-list">{active.map(a => <article key={a.basin} className={LEVEL_TONE[a.level]}>
         <div className="cp-head"><span className={`cp-chip ${LEVEL_TONE[a.level]}`}>{a.level}</span><b>{a.name}</b><small>{a.where}</small></div>
@@ -567,8 +622,8 @@ export function CuencaPanel() {
         {a.prediction && <div className="cp-pred"><span>Cálculo lluvia → crecida</span><p>{predText(a.prediction)}</p>
           <small>{a.prediction.kind === "altura" ? `${nf(a.prediction.per10mm_m, 2)} m por cada 10 mm` : `${nf(a.prediction.per10mm_q)} m³/s por cada 10 mm`} · {a.prediction.cases} episodios en 20 años{a.prediction.rain_alert_mm ? ` · en el pasado, con ~${nf(a.prediction.rain_alert_mm)} mm pasó el nivel de alerta` : ""}{a.prediction.rain_evac_mm ? ` y con ~${nf(a.prediction.rain_evac_mm)} mm el de evacuación` : ""}.</small></div>}
         <ul className="cp-why">{a.why.map((w: string) => <li key={w}>{w}</li>)}</ul>
-        {a.arrivals?.length > 0 && <div className="cp-arrivals"><span>Cuándo llegaría la crecida</span>
-          <ol>{a.arrivals.map((x: Data) => <li key={x.place}><b>{x.place}</b><em>{x.window ? `${dm(x.window[0])} al ${dm(x.window[1])}` : "—"}</em></li>)}</ol></div>}
+        {a.arrivals?.length > 0 && <details className="cp-arrivals"><summary>Cuándo llegaría la crecida a {a.arrivals.length === 1 ? a.arrivals[0].place : `${a.arrivals.length} ciudades`}</summary>
+          <ol>{a.arrivals.map((x: Data) => <li key={x.place}><b>{x.place}</b><em>{x.window ? `${dm(x.window[0])} al ${dm(x.window[1])}` : "—"}</em></li>)}</ol></details>}
       </article>)}</div>
         : <p className="cp-calm">Sin alertas: el pronóstico no muestra lluvias fuera de lo común en las cabeceras para los próximos 15 días.</p>}
       {al.filter(a => a.level === "Normal").length > 0 && <p className="cp-note">Sin alerta: {al.filter(a => a.level === "Normal").map(a => a.name).join(" · ")}.</p>}
@@ -580,13 +635,12 @@ export function CuencaPanel() {
       <p className="cp-note">Qué hacer en cada nivel: ver "Qué hacer según el nivel" más abajo. Cómo se calcula: probabilidad de superar 100 y 200 mm en 15 días y lluvia contra la normal de la época. Si el río de salida ya viene alto o las represas sueltan mucho, la alerta sube un escalón. La ventana de llegada suma la respuesta típica de cada cuenca y los días de traslado aguas abajo. Es orientativo: no reemplaza las alertas del INA, la Prefectura ni Defensa Civil.</p>
     </div>}
 
-    {rv?.stations && <AlertMap stations={rv.stations} onPick={id => { try { localStorage.setItem("dots-localidad", id); } catch { /* sin almacenamiento */ } setPickKey(k => k + 1); document.querySelector(".cp-local")?.scrollIntoView({ behavior: "smooth" }); }} />}
     {rv?.stations && <Transito stations={rv.stations} />}
     {rv?.stations && <Temporales stations={rv.stations} weather={res?.weather} />}
       <Sudestada data={res?.weather?.sudestada} />
     <Extremos />
 
-    {nino && <div className="cp-block">
+    {nino && <div className="cp-block" id="el-nino">
       <h3>El Niño esta semana <small>NOAA CPC · semana del {dm(nino.week)} · anomalía contra 1991–2020</small></h3>
       <div className={res?.maps?.sst ? "cp-nino-wrap" : ""}>
       {res?.maps?.sst && <div><GibsImg m={res.maps.sst} alt="Anomalía de temperatura del mar en el Pacífico" />
@@ -602,7 +656,7 @@ export function CuencaPanel() {
       <p className="cp-note">Niño 3.4 es la referencia oficial. Niño 1+2 es el "Niño costero", frente a Perú y Ecuador. Cuando se calienta fuerte, suele anticipar más lluvia en el Litoral. {nino.note}</p>
     </div>}
 
-    {hw && <div className="cp-block">
+    {hw && <div className="cp-block" id="lluvia-arriba">
       <h3>Lluvia en las 21 subcuencas que aportan · próximos 15 días <small>{hw.models} · {hw.basins?.find((b: Data) => b.members)?.members || ""} corridas · mediana y probabilidad</small></h3>
       <div className="cp-groups">
         {GROUPS.map(g => { const bs = hw.basins.filter((b: Data) => b.group === g); if (!bs.length) return null;
@@ -619,13 +673,13 @@ export function CuencaPanel() {
       <p className="cp-note">Cada subcuenca se representa con puntos del pronóstico dentro de ella; la lluvia es el promedio. "≥100" es la probabilidad de superar 100 mm en 15 días entre las {hw.basins?.find((b: Data) => b.members)?.members || 82} corridas.</p>
     </div>}
 
-    {res?.maps && (res.maps.zone || res.maps.rain) && <div className="cp-block">
+    {res?.maps && (res.maps.zone || res.maps.rain) && <div className="cp-block" id="satelite">
       <h3>Imágenes de la zona <small>NASA GIBS · día anterior · las nubes pueden tapar el suelo</small></h3>
       <div className="cp-maps2"><GibsImg m={res.maps.zone} alt="Imagen satelital de la zona en alerta" /><GibsImg m={res.maps.flood} alt="Agua detectada por satélite en los últimos 3 días" /><GibsImg m={res.maps.rain} alt="Lluvia satelital sobre la Cuenca del Plata" /></div>
       {res.maps.flood && <div className="cp-swatches" aria-label="Leyenda del mapa de crecidas">{FLOOD_CLASSES.map(([c, l]) => <span key={l}><i style={{ background: c }} />{l}</span>)}</div>}
     </div>}
 
-    {dm2?.dams && <div className="cp-block">
+    {dm2?.dams && <div className="cp-block" id="represas">
       <h3>Represas de Brasil · agua medida <small>ONS (Operador Nacional do Sistema Elétrico) · datos abiertos diarios · m³/s</small></h3>
       <div className="cp-dams">
         {dm2.dams.map((d: Data) => <article key={d.id}>
@@ -642,7 +696,7 @@ export function CuencaPanel() {
       <p className="cp-note">{dm2.note} Es la señal más temprana medida: lo que sueltan Salto Caxias e Itaipú llega a Cataratas y Posadas en uno o dos días.</p>
     </div>}
 
-    {rv && <div className="cp-block">
+    {rv && <div className="cp-block" id="alturas">
       <h3>Cifras de referencia por localidad <small>Altura del río (INA, escalas de Prefectura) contra los niveles oficiales · caudal (GloFAS) contra lo normal · {rv.stations.length} localidades</small></h3>
       {RIVER_ORDER.map(rn => { const rows = rv.stations.filter((s: Data) => s.river === rn); if (!rows.length) return null;
         return <div className="cp-table-wrap cp-ref" key={rn}><table className="cp-table">
@@ -663,21 +717,21 @@ export function CuencaPanel() {
     </div>}
 
     {rv?.travel && <div className="cp-block">
-      <h3>¿Cuánto tarda en llegar el agua? <small>Desfase estadístico entre estaciones · GloFAS {rv.lags_period || "2001–2020"}</small></h3>
+      <h3>¿Cuánto tarda en llegar el agua? <small>Crecidas medidas por el INA · {rv.travel_period || "2005-2024"}</small></h3>
       <div className="cp-chains">
         {rv.travel.map((ch: Data) => <article key={ch.id}>
-          <div className="cp-head"><b>{ch.name}</b>{ch.head_peak && <span>Pico de cabecera pronosticado: {dm(ch.head_peak)}</span>}</div>
-          <ol>{ch.rows.map((r: Data, i: number) => <li key={r.id}>
+          <div className="cp-head"><b>{ch.name}</b>{ch.head_peak && <span>Pico pronosticado en {ch.head_place}: {dm(ch.head_peak)}</span>}</div>
+          <ol>{ch.rows.map((r: Data) => <li key={r.id}>
             <i className={`cp-dot ${LEVEL_TONE[r.level_peak || r.level_now] || ""}`} />
-            <div><b>{r.place}</b><span>{i === 0 ? "cabecera" : r.days_from_head != null ? `+${nf(r.days_from_head)} días${r.leg_corr != null ? ` · confianza ${r.leg_corr >= 0.6 ? "alta" : r.leg_corr >= 0.35 ? "media" : "baja"}` : ""}` : "en cálculo"}</span></div>
-            <em>{r.arrival ? `llegaría ~${dm(r.arrival)}` : r.glofas_peak_date ? `pico GloFAS ${dm(r.glofas_peak_date)}` : ""}</em>
+            <div><b>{r.place}</b><span>{r.lo != null ? `${r.lo > 0 ? `${nf(r.lo)} a ` : "hasta "}${nf(r.hi)} ${r.hi === 1 ? "día" : "días"} desde ${r.from} · ${nf(r.cases)} crecidas medidas` : r.is_ref ? "punto de partida" : "sin medición suficiente"}</span></div>
+            <em>{r.window ? `llegaría del ${dm(r.window[0])} al ${dm(r.window[1])}` : r.glofas_peak_date ? `pico GloFAS ${dm(r.glofas_peak_date)}` : ""}</em>
           </li>)}</ol>
         </article>)}
       </div>
-      <p className="cp-note">El tiempo de cada tramo es el desfase en días en que lo que sube aguas arriba mejor se repite aguas abajo, medido en 20 años. La onda se atenúa al bajar y se suma con otros ríos: la fecha es orientativa. El pronóstico GloFAS de cada estación ya incluye ese recorrido.</p>
+      <p className="cp-note">Días entre el pico de una crecida en la escala de partida y el pico en cada ciudad, según alturas medidas. El rango reúne a 8 de cada 10 crecidas; las más grandes suelen tardar más. Si llueve en la zona o crece otro río, el agua puede adelantarse: no sirve para fijar la hora de una evacuación, que la ordena Defensa Civil. "Sin medición suficiente": no hay escala o hubo pocas crecidas para comparar.</p>
     </div>}
 
-    {rv?.actions && <div className="cp-block">
+    {rv?.actions && <div className="cp-block" id="que-hacer">
       <h3>Qué hacer según el nivel <small>Umbrales: crecidas de 2, 5 y 20 años del propio río (los que usa GloFAS)</small></h3>
       <div className="cp-actions">
         {["Normal", "Atención", "Alerta", "Peligro"].map(l => <article key={l} className={`${LEVEL_TONE[l]} ${worst === l ? "now" : ""}`}>

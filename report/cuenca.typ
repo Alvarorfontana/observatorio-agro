@@ -231,7 +231,7 @@
 
 // ───────────────────────────── 7. traslado y acciones ─────────────────────────────
 #if d.travel.len() > 0 [
-  #section("¿Cuánto tarda en llegar el agua?", sub: [Desfase estadístico entre estaciones (20 años de GloFAS) y llegada estimada del pico de cabecera pronosticado])
+  #section("¿Cuánto tarda en llegar el agua?", sub: [Días que tardó el pico entre escalas en crecidas medidas por el INA (2005–2024) y ventana de llegada])
   #grid(columns: d.travel.map(_ => 1fr), column-gutter: 10pt,
     ..d.travel.map(ch => card(inset: 8pt, {
       text(weight: "semibold")[#ch.name]
@@ -239,7 +239,7 @@
       table(columns: (1fr, auto, auto), stroke: (x, y) => (top: if y > 0 { 0.4pt + line-c } else { none }), inset: (x: 2pt, y: 3.5pt),
         ..ch.rows.map(r => (r.place, text(fill: muted, size: 7.5pt)[#r.days], text(weight: "semibold", fill: alert-c)[#r.arrival])).flatten())
     })))
-  #note[La onda se atenúa al bajar y se suma con otros ríos: la fecha es orientativa.]
+  #note[El rango reúne a 8 de cada 10 crecidas; las más grandes suelen tardar más. Si se suma lluvia local o crece otro río, puede adelantarse. "Sin medición": no hay crecidas medidas suficientes.]
 ]
 #section("Qué hacer según el nivel", sub: [Orientativo para el campo · los niveles oficiales de alerta y evacuación los fijan Prefectura e INA])
 #grid(columns: (1fr, 1fr, 1fr, 1fr), column-gutter: 8pt,

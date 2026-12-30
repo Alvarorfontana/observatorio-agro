@@ -165,7 +165,7 @@ const SECCIONES: Seccion[] = [
       ["Temporales", "Caídas de presión, frentes fríos, ráfagas, calor extremo y sudestada en el Río de la Plata", "Open-Meteo"],
       ["Eventos extremos", "Ciclones activos en el Atlántico Sur y alertas internacionales en la región", "NOAA IBTrACS y GDACS"],
     ] }],
-    nota: "Cada dos horas DOTS revisa el nivel de cada localidad y, si cambia de estado, avisa en la web, por Telegram, por correo y por RSS, con texto formal. Los avisos son orientativos: las alertas oficiales son del INA, Prefectura, el SMN y Defensa Civil.",
+    nota: "Varias veces por día DOTS revisa el nivel de cada localidad y, si cambia de estado, avisa en la web, por Telegram, por correo y por RSS, con texto formal. Los avisos son orientativos: las alertas oficiales son del INA, Prefectura, el SMN y Defensa Civil.",
     ir: ["Ver las alertas", "/alertas"],
   },
   {
@@ -225,7 +225,7 @@ const INDICE: Record<string, string> = {
 
 const FRECUENCIAS: [string, string][] = [
   ["Cada 30 minutos", "Rayos detectados por el satélite GOES-19"],
-  ["Cada 2 horas", "Avisos de crecidas y resumen de El Niño y crecidas"],
+  ["Varias veces por día", "Avisos de crecidas y resumen de El Niño y crecidas"],
   ["Todos los días", "El Niño día por día, pronósticos y avisos de El Niño, heladas de la última noche, normales de la Cuenca del Plata y un chequeo del sitio en vivo"],
   ["Dos veces por semana", "Boyas del Pacífico ecuatorial (TAO)"],
   ["Cada lunes", "Procesamiento semanal de los lotes guardados"],

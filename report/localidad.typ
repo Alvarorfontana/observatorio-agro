@@ -231,7 +231,7 @@
       text(size: 7.6pt, fill: ink2)[#b.where #if b.heavy != "" [#linebreak() lluvia fuerte #b.heavy]],
       [#b.mm mm], text(size: 8pt)[#b.range], b.ratio, b.p100,
       text(size: 8pt)[#b.travel #if b.window != "" [#linebreak() #text(fill: ink, weight: "semibold")[#b.window]]])).flatten())
-  #note[Pronóstico por conjunto ECMWF (51 corridas) y GFS (31) para los próximos #d.rain_days días (lo que hoy publican los modelos), promediado sobre puntos de cada cabecera. "vs normal": veces la lluvia normal de esos 15 días (NASA POWER). Los tiempos suman la respuesta de la cuenca y el desfase medio entre puertos (#d.lags_period).]
+  #note[Pronóstico por conjunto ECMWF (51 corridas) y GFS (31) para los próximos #d.rain_days días (lo que hoy publican los modelos), promediado sobre puntos de cada cabecera. "vs normal": veces la lluvia normal de esos 15 días (NASA POWER). Los tiempos suman la respuesta de la cuenca y el desfase medio entre puertos (#d.travel_period).]
 ]
 
 #if d.dams.len() > 0 [
@@ -251,7 +251,7 @@
     ..hd("Localidad", "Altura", "% alerta", "Nivel", "Tendencia", "Caudal", "Llega acá"),
     ..d.upstream.map(u => ([#text(weight: "medium")[#u.place] #text(size: 7pt, fill: muted)[#u.river]], u.h, text(size: 8pt)[#u.pct],
       if u.level == "—" [—] else { pill(u.level, tone(u.tone)) }, text(size: 8pt)[#u.trend], text(size: 8pt)[#u.q], text(size: 8pt)[#u.days])).flatten())
-  #note[Lo que pasa río arriba llega acá en esos días (desfase medio #d.lags_period; orientativo). "Caudal": veces lo normal para la fecha (GloFAS).]
+  #note[Lo que pasa río arriba llega acá en esos días (8 de cada 10 crecidas medidas por el INA, #d.travel_period; orientativo). "Caudal": veces lo normal para la fecha (GloFAS).]
 ]
 
 #if d.downstream.len() > 0 [

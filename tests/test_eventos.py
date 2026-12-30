@@ -33,9 +33,11 @@ def test_extremos_y_ruta(monkeypatch):
     assert d['near'][0]['name'] == 'Akara' and d['gdacs'][0]['distance_km'] == 0
     from api.index import app
     cl = app.test_client()
+    t = {'parana-corrientes>parana-goya': {'days': 2.5, 'lo': 1, 'hi': 6, 'cases': 38}}
+    monkeypatch.setattr('cuenca.load_normals', lambda: {'travel_times': t, 'travel_period': '2005-2024'})
     j = cl.get('/api/fuentes/transito-crecida?desde=parana-corrientes&hasta=parana-goya').get_json()
-    assert j['status'] == 'recibido' and [t['hasta'] for t in j['data']['tramos']] == ['Bella Vista', 'Goya']
+    assert j['status'] == 'recibido' and j['data']['dias_max'] >= j['data']['dias_min'] >= 1 and 'días' in j['data']['texto']
     j = cl.get('/api/fuentes/transito-crecida?desde=parana-goya&hasta=parana-corrientes').get_json()
     assert j['status'] == 'sin dato'
     j = cl.get('/api/fuentes/transito-crecida?desde=paraguay-asuncion&hasta=parana-goya').get_json()
-    assert j['data']['tramos'][0]['desde'] == 'Asunción' and j['data']['tramos'][-1]['hasta'] == 'Goya'
+    assert j['status'] == 'sin dato' and 'data' not in j        # sin crecidas medidas suficientes no se inventa un plazo

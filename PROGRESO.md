@@ -14,6 +14,26 @@ Las reglas de trabajo están en `CLAUDE.md`. El detalle de cada versión está e
 
 ## Registro
 
+### 2026-12-30
+- **Tiempos de llegada de la crecida rehechos.** Salían de caudales simulados (GloFAS) sumando tramos cortos y daban 0 días de
+  Corrientes a Rosario. Ahora: alturas medidas del INA 2005-2024, pico contra pico, crecida por crecida (`peak_travel`), con rango
+  (8 de cada 10) y casos. Corrientes a Rosario: 10 a 26 días, lo más común 15 (26 crecidas). Se probó por separado 2005-2014 y 2015-2024:
+  misma mediana. Sin crecidas medidas suficientes dice «sin medición» (río Paraguay al sur de Formosa, Bermejo, Zárate). Aguas abajo
+  de Yacyretá se da una cota amplia. Orientativo.
+- **Alturas imposibles:** el INA trae rellenos (1e12) en El Soberbio y Santo Tomé y errores de un día. Se limpian (`clean_heights`) sin
+  tocar crecidas reales; eso también recupera el cálculo lluvia → crecida de esas dos ciudades, que estaba anulado.
+- Asunción, Pilar y Humaitá figuraban como Argentina (teléfonos equivocados). Corregido.
+- El mapa de la zona baja en `/poblacion` quedaba en blanco. Corregido.
+- «Avisos cada dos horas»: GitHub los corre cada 5 a 9 horas. Los textos ahora dicen «varias veces por día».
+- **Guía de variables y mapas** arriba de `/alertas` (`GuiaVariables.tsx`): una entrada por variable y un grupo con los mapas de la crecida.
+- **Las cinco variables** (`cinco.py`): río, demora, lluvia en el norte, lluvia en la zona y El Niño, con una contingencia cada una. En la
+  ciudad elegida de `/alertas` y en la carta. El mapa de `/alertas` cambia con botones: río, demora, lluvia en el norte, lluvia en la zona.
+- **Carta de recomendaciones por localidad** en PDF (`recomendaciones.py`, `report/carta.typ`, `/api/fuentes/localidad-carta?id=`): qué hacer
+  según el nivel y el lugar, cuánto tarda el agua, de dónde salen los datos y dónde mirar cada cosa. Reglas fijas, sin IA.
+- Pendiente: la población en zona baja no cuenta defensas y exagera (Corrientes, Rosario); Puerto Iguazú sale muy baja. No ofrecerla a
+  gobiernos hasta revisarla. Faltan escalas propias de Barranqueras (Chaco), ciudad de Santa Fe y Paso de la Patria.
+  Suscripción por correo sin activar.
+
 ### 2026-11-16
 - **Anegamientos en Corrientes con métodos de astronomía** (idea: cómo se separa una galaxia del fondo del cielo).
   Cada miércoles, en 8 zonas ribereñas (capital, Santa Lucía, Bella Vista, Goya, Esquina, Ituzaingó, Paso de los
