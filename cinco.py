@@ -33,14 +33,18 @@ def cinco(d, sid):
     out.append({'id': 'rio', 'titulo': 'Cómo está el río', 'hoy': hoy, 'hacer': hacer, 'tono': {'Evacuación': 'risk', 'Alerta': 'alert', 'Atención': 'warn', 'Normal': 'ok'}.get(lvl, 'idle')})
 
     # 2 · la demora
-    times = cc.load_normals().get('travel_times') or {}
-    rs = [(u, times[f'{u}>{sid}']) for u in DESDE.get(s['river'], []) if times.get(f'{u}>{sid}')]
+    times = cc.travel_now(cc.load_normals().get('travel_times'), st.values())
+    rs = [(u, t) for u in DESDE.get(s['river'], []) if u != sid and (times.get(f'{u}>{sid}') or f'{u}>parana-corrientes' in times)
+          and (t := cc.travel_range(u, sid, times))]
     if rs:
         lo = min(t['lo'] for _, t in rs)
         names = {x['id']: x['place'] for x in cc.STATIONS}
         hoy = ' '.join(f"Desde {names[u]}, {_days_txt(t)}." for u, t in rs)
         hacer = ('Hay poco margen: tener todo listo antes de que llegue el aviso.' if lo <= UMBRAL['poco_margen']
                  else f"Planificar con el plazo más corto, {num(lo)} días, y no con el promedio.")
+        if any(t.get('estado') == 'alta' for _, t in rs):
+            hoy += ' El río está sobre el alerta: se derrama en el valle y la crecida va más lento.'
+            hacer = 'Ese plazo es para el punto más alto. El agua empieza a subir antes: no esperar esa fecha para actuar.'
         tono = 'alert' if lo <= UMBRAL['poco_margen'] else 'warn'
     else:
         hoy, hacer, tono = 'No hay crecidas medidas suficientes para dar un plazo confiable.', 'No esperar una fecha: seguir la altura de las ciudades de río arriba todos los días.', 'idle'

@@ -403,6 +403,27 @@ TRAVEL_REFS = {'iguazu-parana': ['iguazu-cataratas', 'parana-corrientes'], 'para
 # como mínimo, lo que tarda desde la primera escala libre de más abajo.
 TRAVEL_BOUND = {'parana-posadas': ('iguazu-cataratas', 'parana-corrientes')}
 
+# Nivel de alerta oficial (INA/Prefectura, dic. 2026) de cada escala de partida: separa la crecida encauzada de la que se derrama en el valle.
+TRAVEL_CUT = {'iguazu-cataratas': 25, 'parana-corrientes': 6.5, 'parana-bellavista': 6, 'parana-goya': 5.2, 'parana-reconquista': 5.1,
+              'parana-esquina': 5, 'parana-lapaz': 5.8, 'parana-santafe': 4.7, 'parana-diamante': 5.3, 'parana-rosario': 5,
+              'uruguay-santotome': 11.5, 'uruguay-libres': 7.5, 'uruguay-montecaseros': 7.5, 'uruguay-concordia': 11, 'uruguay-colon': 7.1}
+
+
+def travel_now(times, stations):
+    """Los tiempos de llegada que corresponden al río de HOY: si la escala de partida está en su nivel de alerta o más, los de las crecidas
+    grandes ('alta'); si está por debajo, los de las chicas ('baja'). Sin altura de hoy quedan los de todas las crecidas."""
+    h = {s['id']: (s.get('ina') or {}).get('height') for s in stations or []}
+    out = {}
+    for k, t in (times or {}).items():
+        hu = h.get(k.split('>')[0]); est = None if hu is None or not t.get('corte') else 'alta' if hu >= t['corte'] else 'baja'
+        out[k] = {**t[est], 'estado': est} if est and t.get(est) else t
+    mid = 'parana-corrientes'                       # con el valle lleno, lo que baja del Iguazú también se frena al sur de Corrientes
+    for k in list(out):
+        u, d = k.split('>')
+        if u.startswith(('iguazu-', 'parana-eldorado')) and out.get(f'{mid}>{d}', {}).get('estado') == 'alta' and out.get(f'{u}>{mid}'):
+            del out[k]                              # travel_range suma los dos tramos
+    return out
+
 
 def travel_window(u, d):
     """Días que se buscan río abajo: 30 en el Paraná de llanura, 25 en el Paraguay, 15 en el resto."""
@@ -426,16 +447,17 @@ def travel_range(u, d, times):
     for k, a in times.items():                              # dos tramos medidos: se usa el punto intermedio con más crecidas
         x, m = k.split('>')
         b = times.get(f'{m}>{d}')
-        if x == u and b and (best is None or min(a['cases'], b['cases']) > best['cases']):
+        rank = ('alta' in (a.get('estado'), b.get('estado')), min(a['cases'], b['cases'])) if b else None    # primero los de río alto
+        if x == u and b and (best is None or rank > (best['estado'] == 'alta', best['cases'])):
             best = {'lo': a['lo'] + b['lo'], 'hi': a['hi'] + b['hi'], 'days': round(a['days'] + b['days'], 1),
-                    'cases': min(a['cases'], b['cases']), 'kind': 'compuesto'}
+                    'cases': min(a['cases'], b['cases']), 'kind': 'compuesto', 'estado': b.get('estado') or a.get('estado')}
     return best
 
 
 def travel(stations_out, normals):
     """Por río: días que tarda el pico desde la escala de referencia, y ventana de llegada si esa escala tiene pico pronosticado."""
     by = {s['id']: s for s in stations_out}
-    times = (normals or {}).get('travel_times') or {}
+    times = travel_now((normals or {}).get('travel_times'), stations_out)
     out = []
     for ch in CHAINS:
         ids = ch['stations']; refs = TRAVEL_REFS.get(ch['id']) or []; rows = []
@@ -448,7 +470,7 @@ def travel(stations_out, normals):
             r0 = by.get(ref) or {}
             rows.append({'id': sid, 'place': st.get('place') or sid, 'river': st.get('river'), 'is_ref': sid in refs,
                          'from': r0.get('place') or ref, 'days': (tr or {}).get('days'), 'lo': (tr or {}).get('lo'), 'hi': (tr or {}).get('hi'),
-                         'cases': (tr or {}).get('cases'),
+                         'cases': (tr or {}).get('cases'), 'estado': (tr or {}).get('estado'),
                          'window': _span(r0['peak_date'], tr['lo'], tr['hi']) if tr and r0.get('peak_date') else None,
                          'glofas_peak_date': st.get('peak_date'), 'level_now': st.get('danger'), 'level_peak': st.get('peak_danger')})
         out.append({'id': ch['id'], 'name': ch['name'], 'head_place': head.get('place'), 'head_peak': head.get('peak_date'),
@@ -588,7 +610,7 @@ def _span(iso, lo, hi):
 def early_warning(basins, stations, dams_list=None, normals=None):
     """Para cada cabecera: nivel, motivos y ventana de llegada a cada localidad aguas abajo."""
     st = {s['id']: s for s in stations or []}
-    times = (normals or {}).get('travel_times') or {}
+    times = travel_now((normals or {}).get('travel_times'), stations)
     dams_list = dams_list or []
     out = []
     for b in basins or []:

@@ -20,6 +20,12 @@ Las reglas de trabajo están en `CLAUDE.md`. El detalle de cada versión está e
   (8 de cada 10) y casos. Corrientes a Rosario: 10 a 26 días, lo más común 15 (26 crecidas). Se probó por separado 2005-2014 y 2015-2024:
   misma mediana. Sin crecidas medidas suficientes dice «sin medición» (río Paraguay al sur de Formosa, Bermejo, Zárate). Aguas abajo
   de Yacyretá se da una cota amplia. Orientativo.
+- **La demora depende del nivel del río** (corrección del punto anterior, observada por Álvaro). El 10 a 26 días mezclaba crecidas chicas y
+  grandes y buscaba hasta 30 días, así que dejaba afuera a las grandes. Ahora se separa por el nivel de alerta oficial de la escala de partida
+  (`wave_travel`, `TRAVEL_CUT`, `travel_now`) y DOTS usa la que toca según la altura de hoy. Corrientes a Rosario: 10 a 19 días con el río bajo
+  6,50 m (22 crecidas) y 26 a 39 en alerta (8 crecidas). Causa: al desbordar, el valle guarda agua y frena la onda (Garcia, Basile y
+  Riccardi, Cuadernos del CURIHAM 16, 2010, para Diamante-Ramallo). El plazo es del pico: el agua empieza a subir antes, y así lo dicen los textos.
+  Pendiente: son pocas crecidas grandes y la de hoy (8,36 m) supera a todas las de 2005-2024 (7,47 m).
 - **Alturas imposibles:** el INA trae rellenos (1e12) en El Soberbio y Santo Tomé y errores de un día. Se limpian (`clean_heights`) sin
   tocar crecidas reales; eso también recupera el cálculo lluvia → crecida de esas dos ciudades, que estaba anulado.
 - Asunción, Pilar y Humaitá figuraban como Argentina (teléfonos equivocados). Corregido.

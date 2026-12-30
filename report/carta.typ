@@ -40,7 +40,7 @@
     text(size: 15pt, weight: "bold", fill: tono(x.tono))[#(n + 1)],
     [#text(weight: "bold")[#x.titulo.] #x.hoy \ #text(weight: "semibold", fill: dark)[Contingencia:] #x.hacer]))
 ]
-#text(size: 9.5pt, fill: muted)[La demora sale de crecidas medidas de #d.period: el rango reúne a 8 de cada 10. #if d.beyond [La de hoy es más alta que todas las de esos años, así que puede tardar distinto.] else [Las más grandes suelen tardar más.]]
+#text(size: 9.5pt, fill: muted)[La demora sale de crecidas medidas de #d.period: el rango reúne a 8 de cada 10. #if d.beyond [La de hoy es más alta que todas las de esos años, así que puede tardar distinto.] else [Con el río sobre el alerta tarda más, porque el agua se derrama en el valle.] El plazo es para el punto más alto: el agua empieza a subir antes.]
 
 = Qué conviene hacer ahora
 #text(weight: "semibold")[El municipio y Defensa Civil]

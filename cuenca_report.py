@@ -243,13 +243,13 @@ def _country(sid):
     return 'Paraguay' if sid in ('paraguay-bahianegra', 'paraguay-concepcion', 'paraguay-asuncion', 'paraguay-pilar', 'paraguay-humaita') else 'Uruguay' if sid == 'uruguay-fraybentos' else 'Argentina'
 
 
-def _graph():
-    """Tramos río abajo (u → dn) de todas las cadenas, y los tiempos de llegada medidos entre escalas."""
+def _graph(stations=None):
+    """Tramos río abajo (u → dn) de todas las cadenas, y los tiempos de llegada medidos entre escalas (según el nivel de hoy, si se pasan las localidades)."""
     edges = {}
     for ch in cc.CHAINS:
         for u, dn in zip(ch['stations'], ch['stations'][1:]):
             edges.setdefault(u, set()).add(dn)
-    return edges, cc.load_normals().get('travel_times') or {}
+    return edges, cc.travel_now(cc.load_normals().get('travel_times'), stations)
 
 
 def downstream_days(src, edges=None, times=None):
@@ -311,7 +311,7 @@ def local_data(d, sid, today=None):
     lvl = i.get('level') or s.get('danger') or 'Sin dato'
     act_key = {'Evacuación': 'Peligro'}.get(lvl, lvl)
     actions = (rv.get('actions') or cc.ACTIONS).get(act_key) or cc.ACTIONS['Normal']
-    edges, times = _graph()
+    edges, times = _graph(rv.get('stations'))
     norm_st = (cc.load_normals().get('stations') or {}).get(sid) or {}
 
     # ── crecida en camino (alertas activas que llegan acá)

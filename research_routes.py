@@ -392,7 +392,9 @@ def research_data(name):
         if b not in reach: return jsonify({'status':'sin dato','error':f"{ids[b]['place']} no está río abajo de {ids[a]['place']}"}),200
         t=reach[b]
         if not t: return jsonify({'status':'sin dato','error':'No hay crecidas medidas suficientes entre esas dos localidades'}),200
-        return jsonify({'status':'recibido','data':{'desde':ids[a]['place'],'hasta':ids[b]['place'],'dias':t['days'],'dias_min':t['lo'],'dias_max':t['hi'],
+        nv=(cca.load_normals().get('travel_times') or {}).get(f'{a}>{b}') or {}
+        niveles=[{'estado':k,'corte':nv['corte'],'texto':ccr._days_txt(nv[k]),'crecidas':nv[k]['cases']} for k in ('baja','alta') if nv.get(k)]
+        return jsonify({'status':'recibido','data':{'niveles':niveles,'desde':ids[a]['place'],'hasta':ids[b]['place'],'dias':t['days'],'dias_min':t['lo'],'dias_max':t['hi'],
                         'crecidas':t['cases'],'metodo':t['kind'],'texto':ccr._days_txt(t),'periodo':cca.load_normals().get('travel_period')}})
     if name=='carbono-suelo':
         try:

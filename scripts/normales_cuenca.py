@@ -185,6 +185,50 @@ def peak_travel(up, down, max_days=15, min_cases=10, pct=75, sep=20, prom=0.8):
     return {'days': round(med, 1), 'lo': math.floor(lo), 'hi': math.ceil(hi), 'cases': len(days)}
 
 
+def wave_travel(up, down, cut, max_days=50, half=25, pct=75, min_low=10, min_high=5):
+    """La demora según la altura del río. Con el río encauzado la crecida va rápido; cuando supera el nivel de alerta (`cut`, m)
+    se derrama en el valle, que guarda agua y la frena. Para cada crecida se busca el corrimiento (0 a `max_days` días) que mejor
+    superpone 51 días de río arriba con los de río abajo (r ≥ 0,8): usa la onda entera, no sólo el día del pico, y sirve con picos chatos.
+    Devuelve {'corte', 'baja', 'alta', 'todas'}, cada una con days/lo/hi/cases (o None si hay pocas crecidas)."""
+    import numpy as np
+    def arr(x):
+        h = np.array([np.nan if v is None else v for v in x], float); ok = np.isfinite(h)
+        if ok.sum() < 365:
+            return None
+        idx = np.arange(len(h)); f = np.interp(idx, idx[ok], h[ok]); f[~ok] = np.nan
+        for i in np.flatnonzero(~ok):                       # huecos de hasta 3 días: se unen
+            a, b = i, i
+            while a > 0 and not ok[a]: a -= 1
+            while b < len(h) - 1 and not ok[b]: b += 1
+            if ok[a] and ok[b] and b - a <= 4:
+                f[i] = h[a] + (h[b] - h[a]) * (i - a) / (b - a)
+        return f
+    n = min(len(up), len(down)); a, b = arr(up[:n]), arr(down[:n])
+    if a is None or b is None:
+        return None
+    th = np.nanpercentile(a, pct); ev = []
+    for i in range(45, n - max_days - half - 1):
+        w = a[i - 20:i + 21]
+        if np.isnan(w).any() or a[i] < th or int(w.argmax()) != 20:
+            continue
+        if a[i] - np.nanmin(a[i - 45:i + 1]) < 0.8 or a[i] - np.nanmin(a[i:i + 46]) < 0.8:
+            continue
+        x, y = a[i - half:i + half + 1], b[i - half:i + max_days + half + 1]
+        if np.isnan(x).any() or np.isnan(y).any():
+            continue
+        rs = [np.corrcoef(x, y[s:s + len(x)])[0, 1] for s in range(max_days + 1)]
+        s = int(np.nanargmax(rs))
+        if rs[s] >= 0.8 and s < max_days:
+            ev.append((float(a[i]), s))
+    def res(v, least):
+        if len(v) < least:
+            return None
+        lo, med, hi = np.percentile(v, (10, 50, 90))
+        return {'days': round(float(med), 1), 'lo': math.floor(lo), 'hi': math.ceil(hi), 'cases': len(v)}
+    return {'corte': cut, 'baja': res([s for h, s in ev if h < cut], min_low), 'alta': res([s for h, s in ev if h >= cut], min_high),
+            'todas': res([s for _, s in ev], min_low)}
+
+
 def rain_rise(rain, series, response, thresholds=None, window=10, min_rain=20, scale=1.0):
     """Relación lluvia → crecida, como se usa con un pronóstico: "si en los próximos 10 días llueven X mm…".
     rain y series: listas diarias alineadas (mm de la cuenca; m³/s o metros en el río de salida).
@@ -349,6 +393,10 @@ def compute(cache):
             for d in ids[i + 1:]:
                 if f'{u}>{d}' not in travel:
                     r = peak_travel(heights[u], heights[d], cuenca.travel_window(u, d))
+                    cut = cuenca.TRAVEL_CUT.get(u)
+                    w = wave_travel(heights[u], heights[d], cut) if cut else None
+                    if w and w['alta'] and w['todas']:      # hay crecidas grandes medidas: la demora se da según el nivel
+                        r = {**w['todas'], 'corte': cut, 'alta': w['alta'], **({'baja': w['baja']} if w['baja'] else {})}
                     if r:
                         travel[f'{u}>{d}'] = r
     rise = {}

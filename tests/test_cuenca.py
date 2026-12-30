@@ -433,3 +433,28 @@ def test_carta_de_recomendaciones():
     for _, url in rc.GUIA:                                   # cada enlace de la carta tiene su lugar en la página
         if url.startswith('/alertas#'):
             assert f'id="{url.split("#")[1]}"' in tsx
+
+
+def test_demora_segun_el_nivel_del_rio():
+    t = {'iguazu-cataratas>parana-corrientes': {'days': 5, 'lo': 3, 'hi': 8, 'cases': 38},
+         'iguazu-cataratas>parana-rosario': {'days': 14, 'lo': 10, 'hi': 20, 'cases': 12},
+         'parana-corrientes>parana-rosario': {'days': 16.5, 'lo': 10, 'hi': 34, 'cases': 30, 'corte': 6.5,
+                                              'baja': {'days': 14, 'lo': 10, 'hi': 19, 'cases': 22}, 'alta': {'days': 31.5, 'lo': 26, 'hi': 39, 'cases': 8}}}
+    st = lambda h: [{'id': 'parana-corrientes', 'ina': {'height': h}}]
+    k = 'parana-corrientes>parana-rosario'
+    assert cc.travel_now(t, st(4.5))[k]['hi'] == 19 and cc.travel_now(t, st(6.5))[k]['lo'] == 26
+    assert cc.travel_now(t, st(None))[k]['hi'] == 34 == cc.travel_now(t, [])[k]['hi']     # sin altura de hoy: todas las crecidas
+    alto = cc.travel_range('iguazu-cataratas', 'parana-rosario', cc.travel_now(t, st(8.3)))
+    assert (alto['lo'], alto['hi'], alto['estado']) == (29, 47, 'alta')                    # el valle lleno frena también lo del Iguazú
+    assert cc.travel_range('iguazu-cataratas', 'parana-rosario', cc.travel_now(t, st(4)))['hi'] == 20
+
+
+def test_onda_entera_distingue_crecidas_altas_y_bajas():
+    import math, pytest
+    pytest.importorskip('numpy')
+    import normales_cuenca as nc
+    ev = [(c, 3 if i % 2 else 6, 10 if i % 2 else 28) for i, c in enumerate(range(150, 7000, 200))]
+    up = [2 + sum(a * math.exp(-((t - c) / 10) ** 2) for c, a, _ in ev) for t in range(7300)]
+    dn = [2 + sum(a * math.exp(-((t - c - d) / 10) ** 2) for c, a, d in ev) for t in range(7300)]
+    r = nc.wave_travel(up, dn, 6.5)
+    assert r['baja']['days'] == 10 and r['alta']['days'] == 28 and r['alta']['cases'] >= 10

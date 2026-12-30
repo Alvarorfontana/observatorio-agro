@@ -508,8 +508,9 @@ function Transito({ stations }: { stations: Data[] }) {
     <h3>¿Cuándo llega la crecida? <small>Elegí un puerto de origen y uno río abajo · según crecidas medidas</small></h3>
     <div className="cp-transit"><label>Desde {opts(a, setA)}</label><label>Hasta {opts(b, setB)}</label><button className="cult-go" onClick={() => void calc()} disabled={busy}>{busy ? "Calculando…" : "Calcular"}</button></div>
     {r && (r.status !== "recibido" ? <p className="cp-note">{r.error || "Sin dato."}</p> : <>
-      <p className="cp-transit-res">El pico de una crecida que pasa por <b>{d.desde}</b> llega a <b>{d.hasta}</b> en <b>{d.texto}</b>.</p>
-      <p className="cp-note">{d.metodo === "medido" ? `Medido en ${nf(d.crecidas)} crecidas reales con alturas del INA (${d.periodo || "20 años"}): el rango reúne a 8 de cada 10.` : d.metodo === "compuesto" ? `Suma de dos tramos medidos con alturas del INA (${d.periodo || "20 años"}).` : "Estimación amplia: la represa Yacyretá regula este tramo y no deja ver el pico."} Las crecidas grandes suelen tardar más; la lluvia local u otro río pueden adelantarlas. No fija la hora de una evacuación: la ordena Defensa Civil.</p>
+      <p className="cp-transit-res">El pico de una crecida que pasa por <b>{d.desde}</b> llega a <b>{d.hasta}</b>{d.niveles?.length === 2 ? ":" : <> en <b>{d.texto}</b>.</>}</p>
+      {d.niveles?.length === 2 && <ul className="cp-transit-niv">{d.niveles.map((n: Data) => <li key={n.estado}>{n.estado === "alta" ? `Río en alerta (${nf(n.corte, 2)} m o más en ${d.desde})` : `Río por debajo de ${nf(n.corte, 2)} m`}: <b>{n.texto}</b> <small>{nf(n.crecidas)} crecidas medidas</small></li>)}</ul>}
+      <p className="cp-note">{d.metodo === "medido" ? `Medido en ${nf(d.crecidas)} crecidas reales con alturas del INA (${d.periodo || "20 años"}): el rango reúne a 8 de cada 10.` : d.metodo === "compuesto" ? `Suma de dos tramos medidos con alturas del INA (${d.periodo || "20 años"}).` : "Estimación amplia: la represa Yacyretá regula este tramo y no deja ver el pico."} Cuánto tarda depende de la altura, la pendiente y el volumen: cuando el río se derrama, el valle guarda agua y frena la crecida. El plazo es para el punto más alto; el agua empieza a subir antes, y la lluvia local u otro río pueden adelantarla. No fija la hora de una evacuación: la ordena Defensa Civil.</p>
     </>)}
   </div>;
 }
@@ -728,7 +729,7 @@ export function CuencaPanel() {
           </li>)}</ol>
         </article>)}
       </div>
-      <p className="cp-note">Días entre el pico de una crecida en la escala de partida y el pico en cada ciudad, según alturas medidas. El rango reúne a 8 de cada 10 crecidas; las más grandes suelen tardar más. Si llueve en la zona o crece otro río, el agua puede adelantarse: no sirve para fijar la hora de una evacuación, que la ordena Defensa Civil. "Sin medición suficiente": no hay escala o hubo pocas crecidas para comparar.</p>
+      <p className="cp-note">Días entre el pico de una crecida en la escala de partida y el pico en cada ciudad, según alturas medidas. El rango reúne a 8 de cada 10 crecidas y se elige según el nivel de hoy: con el río en alerta el agua se derrama en el valle y tarda más. Es el plazo del punto más alto: el agua empieza a subir antes. Si llueve en la zona o crece otro río, el agua puede adelantarse: no sirve para fijar la hora de una evacuación, que la ordena Defensa Civil. "Sin medición suficiente": no hay escala o hubo pocas crecidas para comparar.</p>
     </div>}
 
     {rv?.actions && <div className="cp-block" id="que-hacer">
