@@ -1,0 +1,35 @@
+# Prueba silenciosa del cálculo de crecida por tramos: guarda cada día nuestro pronóstico, el del INA y lo que midió el río.
+# No se muestra en el sitio ni publica la web (escribe sólo en la rama datos).
+name: Crecida por tramos (prueba)
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "47 16 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tramos-prueba
+  cancel-in-progress: false
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt numpy
+      - name: Traer la prueba anterior
+        run: |
+          git fetch -q --depth 1 origin datos
+          mkdir -p data
+          if git cat-file -e FETCH_HEAD:data/tramos_prueba.json 2>/dev/null; then git show FETCH_HEAD:data/tramos_prueba.json > data/tramos_prueba.json; fi
+      - run: python3 scripts/tramos_prueba.py
+      - name: Guardar en la rama datos (no publica la web)
+        run: |
+          cp scripts/datos_rama.sh /tmp/datos_rama.sh && bash /tmp/datos_rama.sh guardar "Prueba de crecida por tramos $(date -u +%Y-%m-%d)" data/tramos_prueba.json

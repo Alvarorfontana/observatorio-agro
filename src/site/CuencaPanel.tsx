@@ -512,6 +512,14 @@ function Transito({ stations }: { stations: Data[] }) {
       {d.niveles?.length === 2 && <ul className="cp-transit-niv">{d.niveles.map((n: Data) => <li key={n.estado}>{n.estado === "alta" ? `Río en alerta (${nf(n.corte, 2)} m o más en ${d.desde})` : `Río por debajo de ${nf(n.corte, 2)} m`}: <b>{n.texto}</b> <small>{nf(n.crecidas)} crecidas medidas</small></li>)}</ul>}
       <p className="cp-note">{d.metodo === "medido" ? `Medido en ${nf(d.crecidas)} crecidas reales con alturas del INA (${d.periodo || "20 años"}): el rango reúne a 8 de cada 10.` : d.metodo === "compuesto" ? `Suma de dos tramos medidos con alturas del INA (${d.periodo || "20 años"}).` : "Estimación amplia: la represa Yacyretá regula este tramo y no deja ver el pico."} Cuánto tarda depende de la altura, la pendiente y el volumen: cuando el río se derrama, el valle guarda agua y frena la crecida. El plazo es para el punto más alto; el agua empieza a subir antes, y la lluvia local u otro río pueden adelantarla. No fija la hora de una evacuación: la ordena Defensa Civil.</p>
     </>)}
+  <div className="cp-vel">
+      <h4>Por qué la misma crecida puede tardar el doble</h4>
+      <div>
+        <p><b>Río dentro del cauce</b><strong>77 a 105 km por día</strong>El agua corre por el canal principal.</p>
+        <p><b>Río desbordado</b><strong>24 a 31 km por día</strong>El agua se derrama en el valle, que la guarda y la devuelve de a poco.</p>
+      </div>
+      <p className="cp-note">Es la velocidad a la que avanza la crecida entre Corrientes y Rosario, no la del agua. En Corrientes empieza a frenarse cerca de los 17.000 m³ por segundo y termina de hacerlo entre 22.000 y 27.000. Sale de un cálculo de DOTS por tramos, con la distancia, la altura y el caudal en Corrientes y el agua que entra por el camino, ajustado con alturas del INA de 2005 a 2024. No sirve para otros ríos ni considera las defensas. Orientativo: para saber qué altura va a tener el río, usar el pronóstico del INA.</p>
+    </div>
   </div>;
 }
 

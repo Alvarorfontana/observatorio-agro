@@ -26,6 +26,13 @@ Las reglas de trabajo están en `CLAUDE.md`. El detalle de cada versión está e
   6,50 m (22 crecidas) y 26 a 39 en alerta (8 crecidas). Causa: al desbordar, el valle guarda agua y frena la onda (Garcia, Basile y
   Riccardi, Cuadernos del CURIHAM 16, 2010, para Diamante-Ramallo). El plazo es del pico: el agua empieza a subir antes, y así lo dicen los textos.
   Pendiente: son pocas crecidas grandes y la de hoy (8,36 m) supera a todas las de 2005-2024 (7,47 m).
+- **Cálculo de la crecida por tramos, en prueba y sin mostrar** (`scripts/tramos_prueba.py`, `tramos_coef.json`, robot «Crecida por tramos (prueba)»).
+  Parte el Paraná en celdas desde Corrientes, con distancia, caudal (curva del INA) y aporte del camino (GloFAS). Ajustado por separado
+  en seis ciudades con 2005-2024: 77 a 105 km/día en el cauce y 24 a 31 desbordado. Eso se explica en `/alertas` («Cuánto demora»).
+  Prueba con Rosario, oct-dic 2026 (datos no usados para ajustar): error a 10 días 15 cm; la regresión simple, 14; suponer que el río queda
+  igual, 33. **No se publica como pronóstico de altura**: el 30/12 daba 5,1-5,3 m para el 5/1 contra 5,65 del INA, y Corrientes supera
+  todo lo ajustado. El robot guarda cada día los tres y lo medido en `data/tramos_prueba.json` (rama datos). Decisión pendiente: revisar
+  `puntaje` después del 12/1/2027. El sitio muestra como pronóstico de altura sólo el del INA.
 - **Alturas imposibles:** el INA trae rellenos (1e12) en El Soberbio y Santo Tomé y errores de un día. Se limpian (`clean_heights`) sin
   tocar crecidas reales; eso también recupera el cálculo lluvia → crecida de esas dos ciudades, que estaba anulado.
 - Asunción, Pilar y Humaitá figuraban como Argentina (teléfonos equivocados). Corregido.

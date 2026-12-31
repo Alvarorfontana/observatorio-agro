@@ -731,6 +731,12 @@
 .cp-transit-niv { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; font-size: 14.5px; }
 .cp-transit-niv li { border-left: 3px solid #cfd8d4; padding: 2px 0 2px 10px; }
 .cp-transit-niv small { color: #52656c; }
+.cp-vel { margin-top: 16px; border-top: 1px solid #dfe6e3; padding-top: 14px; }
+.cp-vel h4 { margin: 0 0 10px; font-size: 15px; color: #10222b; }
+.cp-vel > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.cp-vel > div p { margin: 0; background: #fff; border: 1px solid #dfe6e3; border-radius: 8px; padding: 12px; font-size: 13.5px; color: #52656c; }
+.cp-vel > div b { display: block; color: #10222b; }
+.cp-vel > div strong { display: block; font-size: 19px; color: #10222b; margin: 2px 0 4px; }
 .cp-transit-res { font-size: 15px; color: #10222b; margin: 12px 0 8px; }
 .cp-gdacs { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; font-size: 14px; }
 .cp-chip { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; background: #e6f6ef; color: #027a48; }
