@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T18:59Z",
+ "actualizado": "2027-01-01T19:00Z",
  "cpc": {
   "estado": "recibido",
   "fuente": "NOAA Climate Prediction Center",
@@ -364,11 +364,6 @@
     "river": "Iguazú",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 60.2,
-      "temp_anomalia_c": 1.0
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 51.5,
       "temp_anomalia_c": 1.1
@@ -401,11 +396,6 @@
     "place": "Puerto Iguazú · Cataratas",
     "river": "Iguazú",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 64.7,
-      "temp_anomalia_c": 1.0
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 46.4,
@@ -440,11 +430,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 69.5,
-      "temp_anomalia_c": 0.9
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 47.4,
       "temp_anomalia_c": 0.9
@@ -477,11 +462,6 @@
     "place": "Posadas",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 115.0,
-      "temp_anomalia_c": 0.6
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 64.3,
@@ -516,11 +496,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 102.5,
-      "temp_anomalia_c": 0.4
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 77.3,
       "temp_anomalia_c": 0.3
@@ -553,11 +528,6 @@
     "place": "Corrientes",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 105.7,
-      "temp_anomalia_c": 0.1
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 89.8,
@@ -592,11 +562,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 117.2,
-      "temp_anomalia_c": -0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 77.6,
       "temp_anomalia_c": -0.2
@@ -629,11 +594,6 @@
     "place": "Goya",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 115.4,
-      "temp_anomalia_c": -0.1
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 61.3,
@@ -668,11 +628,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 97.1,
-      "temp_anomalia_c": -0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 60.0,
       "temp_anomalia_c": -0.2
@@ -705,11 +660,6 @@
     "place": "Esquina",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 96.0,
-      "temp_anomalia_c": -0.1
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 57.4,
@@ -744,11 +694,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 84.5,
-      "temp_anomalia_c": -0.3
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 51.1,
       "temp_anomalia_c": -0.3
@@ -781,11 +726,6 @@
     "place": "Santa Fe · Paraná",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 66.3,
-      "temp_anomalia_c": -0.3
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 38.1,
@@ -820,11 +760,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 62.4,
-      "temp_anomalia_c": -0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 34.8,
       "temp_anomalia_c": -0.3
@@ -857,11 +792,6 @@
     "place": "Rosario",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 62.4,
-      "temp_anomalia_c": -0.2
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 27.2,
@@ -896,11 +826,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 59.1,
-      "temp_anomalia_c": -0.2
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 24.6,
       "temp_anomalia_c": -0.4
@@ -933,11 +858,6 @@
     "place": "San Pedro",
     "river": "Paraná",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 61.7,
-      "temp_anomalia_c": 0.0
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 22.7,
@@ -972,11 +892,6 @@
     "river": "Paraná",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 37.4,
-      "temp_anomalia_c": 0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 18.8,
       "temp_anomalia_c": -0.2
@@ -1009,11 +924,6 @@
     "place": "Bahía Negra",
     "river": "Paraguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 45.6,
-      "temp_anomalia_c": 1.6
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 27.0,
@@ -1048,11 +958,6 @@
     "river": "Paraguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 85.4,
-      "temp_anomalia_c": 0.7
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 38.3,
       "temp_anomalia_c": 0.8
@@ -1085,11 +990,6 @@
     "place": "Asunción",
     "river": "Paraguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 112.6,
-      "temp_anomalia_c": 0.5
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 75.0,
@@ -1124,11 +1024,6 @@
     "river": "Paraguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 93.9,
-      "temp_anomalia_c": 0.3
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 70.3,
       "temp_anomalia_c": 0.2
@@ -1161,11 +1056,6 @@
     "place": "Pilar",
     "river": "Paraguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 101.1,
-      "temp_anomalia_c": 0.2
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 87.0,
@@ -1200,11 +1090,6 @@
     "river": "Paraguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 106.9,
-      "temp_anomalia_c": 0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 91.0,
       "temp_anomalia_c": 0.0
@@ -1237,11 +1122,6 @@
     "place": "Embarcación",
     "river": "Bermejo",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": -18.6,
-      "temp_anomalia_c": 1.0
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": -17.6,
@@ -1276,11 +1156,6 @@
     "river": "Bermejo",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 74.2,
-      "temp_anomalia_c": -0.2
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 75.5,
       "temp_anomalia_c": -0.2
@@ -1313,11 +1188,6 @@
     "place": "El Soberbio",
     "river": "Uruguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 57.3,
-      "temp_anomalia_c": 0.8
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 43.0,
@@ -1352,11 +1222,6 @@
     "river": "Uruguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 79.9,
-      "temp_anomalia_c": 0.6
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 59.7,
       "temp_anomalia_c": 0.6
@@ -1389,11 +1254,6 @@
     "place": "Santo Tomé",
     "river": "Uruguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 98.0,
-      "temp_anomalia_c": 0.3
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 60.2,
@@ -1428,11 +1288,6 @@
     "river": "Uruguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 121.7,
-      "temp_anomalia_c": 0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 89.6,
       "temp_anomalia_c": -0.1
@@ -1465,11 +1320,6 @@
     "place": "Monte Caseros",
     "river": "Uruguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 116.7,
-      "temp_anomalia_c": 0.1
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 76.6,
@@ -1504,11 +1354,6 @@
     "river": "Uruguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 87.5,
-      "temp_anomalia_c": 0.0
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 52.1,
       "temp_anomalia_c": -0.2
@@ -1541,11 +1386,6 @@
     "place": "Colón",
     "river": "Uruguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 84.7,
-      "temp_anomalia_c": 0.2
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 42.0,
@@ -1580,11 +1420,6 @@
     "river": "Uruguay",
     "meses": [
      {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 74.0,
-      "temp_anomalia_c": 0.1
-     },
-     {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 40.9,
       "temp_anomalia_c": -0.2
@@ -1617,11 +1452,6 @@
     "place": "Fray Bentos",
     "river": "Uruguay",
     "meses": [
-     {
-      "mes": "2026-12",
-      "lluvia_anomalia_mm": 59.2,
-      "temp_anomalia_c": 0.1
-     },
      {
       "mes": "2027-01",
       "lluvia_anomalia_mm": 37.5,
