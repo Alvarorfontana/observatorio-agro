@@ -1,6 +1,66 @@
 {
  "items": [
   {
+   "id": "iguazu-cataratas",
+   "place": "Puerto Iguazú · Cataratas",
+   "river": "Iguazú",
+   "from": "Alerta",
+   "to": "Normal",
+   "up": false,
+   "height": 22.5,
+   "alert": 25,
+   "evac": 28,
+   "date": "2027-01-02",
+   "trend_m_day": -1.354,
+   "text": "Puerto Iguazú · Cataratas (río Iguazú): el nivel baja de Alerta a Normal. Altura 22,50 m el 2027-01-02; alerta 25,00 m, evacuación 28,00 m. Tendencia -1,35 m por día.",
+   "at": "2027-01-02T15:26+00:00"
+  },
+  {
+   "id": "parana-ituzaingo",
+   "place": "Ituzaingó",
+   "river": "Paraná",
+   "from": "Evacuación",
+   "to": "Atención",
+   "up": false,
+   "height": 3.46,
+   "alert": 3.5,
+   "evac": 4,
+   "date": "2027-01-02",
+   "trend_m_day": -0.215,
+   "text": "Ituzaingó (río Paraná): el nivel baja de Evacuación a Atención. Altura 3,46 m el 2027-01-02; alerta 3,50 m, evacuación 4,00 m. Tendencia -0,21 m por día.",
+   "at": "2027-01-02T15:26+00:00"
+  },
+  {
+   "id": "parana-sanpedro",
+   "place": "San Pedro",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 3.41,
+   "alert": 3.4,
+   "evac": 3.6,
+   "date": "2027-01-02",
+   "trend_m_day": 0.065,
+   "text": "San Pedro (río Paraná): el nivel sube de Atención a Alerta. Altura 3,41 m el 2027-01-02; alerta 3,40 m, evacuación 3,60 m. Tendencia +0,07 m por día.",
+   "at": "2027-01-02T15:26+00:00"
+  },
+  {
+   "id": "parana-sannicolas",
+   "place": "San Nicolás",
+   "river": "Paraná",
+   "from": "Atención",
+   "to": "Alerta",
+   "up": true,
+   "height": 4.2,
+   "alert": 4.2,
+   "evac": 5,
+   "date": "2027-01-02",
+   "trend_m_day": 0.051,
+   "text": "San Nicolás (río Paraná): el nivel sube de Atención a Alerta. Altura 4,20 m el 2027-01-02; alerta 4,20 m, evacuación 5,00 m. Tendencia +0,05 m por día.",
+   "at": "2027-01-02T15:26+00:00"
+  },
+  {
    "id": "parana-zarate",
    "place": "Zárate",
    "river": "Paraná",
@@ -2386,5 +2446,5 @@
    "at": "2026-10-15T18:22+00:00"
   }
  ],
- "updated": "2026-12-31T17:57+00:00"
+ "updated": "2027-01-02T15:26+00:00"
 }
