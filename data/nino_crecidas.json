@@ -1,19 +1,19 @@
 {
- "updated": "2027-01-02T06:50+00:00",
+ "updated": "2027-01-02T15:33+00:00",
  "version": 1,
  "fuente": "https://observatorio-agro.vercel.app",
  "niveles": {
-  "Normal": 3,
-  "Atención": 5,
-  "Alerta": 3,
-  "Evacuación": 15
+  "Normal": 4,
+  "Atención": 4,
+  "Alerta": 4,
+  "Evacuación": 14
  },
  "peor": {
   "id": "paraguay-asuncion",
   "place": "Asunción",
   "river": "Paraguay",
   "level": "Evacuación",
-  "height": 9.71
+  "height": 9.8
  },
  "alertas": [
   {
@@ -41,8 +41,8 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-corrientes",
-   "place": "Corrientes",
+   "id": "parana-santafe",
+   "place": "Santa Fe · Paraná",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -53,14 +53,8 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-santafe",
-   "place": "Santa Fe · Paraná",
-   "river": "Paraná",
-   "level": "Evacuación"
-  },
-  {
-   "id": "parana-zarate",
-   "place": "Zárate",
+   "id": "parana-corrientes",
+   "place": "Corrientes",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -89,20 +83,20 @@
    "level": "Evacuación"
   },
   {
-   "id": "parana-ituzaingo",
-   "place": "Ituzaingó",
+   "id": "parana-diamante",
+   "place": "Diamante",
+   "river": "Paraná",
+   "level": "Evacuación"
+  },
+  {
+   "id": "parana-zarate",
+   "place": "Zárate",
    "river": "Paraná",
    "level": "Evacuación"
   },
   {
    "id": "parana-lapaz",
    "place": "La Paz",
-   "river": "Paraná",
-   "level": "Evacuación"
-  },
-  {
-   "id": "parana-diamante",
-   "place": "Diamante",
    "river": "Paraná",
    "level": "Evacuación"
   },
@@ -119,9 +113,15 @@
    "level": "Alerta"
   },
   {
-   "id": "iguazu-cataratas",
-   "place": "Puerto Iguazú · Cataratas",
-   "river": "Iguazú",
+   "id": "parana-sannicolas",
+   "place": "San Nicolás",
+   "river": "Paraná",
+   "level": "Alerta"
+  },
+  {
+   "id": "parana-sanpedro",
+   "place": "San Pedro",
+   "river": "Paraná",
    "level": "Alerta"
   }
  ],
@@ -131,9 +131,9 @@
   "oni": 2.73
  },
  "enviado_el": null,
- "pdf_el": "2027-01-01T16:49+00:00",
+ "pdf_el": "2027-01-02T15:33+00:00",
  "newsletter": {
-  "subject": "DOTS · El Niño y crecidas · 02/01/2027 06:50 UTC",
-  "bytes": 6580
+  "subject": "DOTS · El Niño y crecidas · 02/01/2027 15:33 UTC",
+  "bytes": 6581
  }
 }
